@@ -35,7 +35,7 @@ export type NavItem = NavLeaf | NavGroup;
 export type NavSection = { sectionKey: string; labelKey?: string; items: NavItem[] };
 
 // Balcão (PDV) não é um item da lista: é um sistema à parte, com botão de
-// destaque próprio logo abaixo do "+ Novo" na sidebar. Continua buscável no
+// destaque próprio no topo da sidebar, acima do "+ Novo". Continua buscável no
 // Command Palette via CONTEXTUAL_NAV_ITEMS.
 export const BALCAO_NAV_ITEM: NavLeaf = {
   key: "balcao",
