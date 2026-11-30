@@ -60,6 +60,7 @@ import {
   useMarkAllNotificationsReadMutation,
 } from "@/hooks/apiHooks/useNotifications";
 import {
+  BALCAO_NAV_ITEM,
   BOTTOM_SECTION_KEYS,
   NAV_PLAN_REQUIREMENTS,
   NAV_SECTIONS,
@@ -563,8 +564,29 @@ function SidebarNav({
         </div>
       </div>
 
-      <div className={cn("px-4 pb-1 md:pb-2", collapsed && "px-2")}>
+      <div className={cn("flex flex-col gap-1.5 px-4 pb-1 md:gap-2 md:pb-2", collapsed && "px-2")}>
         <QuickCreateMenu menuAllow={menuAllow} collapsed={collapsed} />
+        {/* Balcão (PDV) é um sistema à parte, não um item da lista: botão
+            sólido de destaque logo abaixo do "+ Novo". */}
+        {menuAllow.has(BALCAO_NAV_ITEM.key) && (
+          <NavTooltip collapsed={collapsed} label={t(BALCAO_NAV_ITEM.labelKey)}>
+            <Link
+              href={navHref(BALCAO_NAV_ITEM.key, BALCAO_NAV_ITEM.href)}
+              onClick={() => onNavigate?.()}
+              prefetch={false}
+              aria-current={activeKey === BALCAO_NAV_ITEM.key ? "page" : undefined}
+              className={cn(
+                "flex w-full items-center justify-center gap-1.5 rounded-wa bg-white py-1.75 text-[13.5px] font-semibold text-wa-brand-700 shadow-sm transition-colors duration-150 hover:bg-white/90 md:py-2.25",
+                activeKey === BALCAO_NAV_ITEM.key && "ring-2 ring-white/40 ring-offset-2 ring-offset-wa-brand-600",
+                collapsed && "px-0",
+                isNavItemLocked(BALCAO_NAV_ITEM.key) && "opacity-50",
+              )}
+            >
+              <BALCAO_NAV_ITEM.icon className="size-3.5 shrink-0" />
+              {!collapsed && <span>{t(BALCAO_NAV_ITEM.labelKey)}</span>}
+            </Link>
+          </NavTooltip>
+        )}
       </div>
 
       <ScrollArea className="flex-1 min-h-0 overflow-y-auto py-2 ">
