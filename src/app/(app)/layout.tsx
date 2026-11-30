@@ -565,9 +565,9 @@ function SidebarNav({
       </div>
 
       <div className={cn("flex flex-col gap-1.5 px-4 pb-1 md:gap-2 md:pb-2", collapsed && "px-2")}>
-        <QuickCreateMenu menuAllow={menuAllow} collapsed={collapsed} />
         {/* Balcão (PDV) é um sistema à parte, não um item da lista: botão
-            sólido de destaque logo abaixo do "+ Novo". */}
+            sólido de destaque no topo, acima do "+ Novo" (o mais forte vem
+            primeiro; o "+ Novo" fica colado na lista, que é o que ele cria). */}
         {menuAllow.has(BALCAO_NAV_ITEM.key) && (
           <NavTooltip collapsed={collapsed} label={t(BALCAO_NAV_ITEM.labelKey)}>
             <Link
@@ -587,6 +587,7 @@ function SidebarNav({
             </Link>
           </NavTooltip>
         )}
+        <QuickCreateMenu menuAllow={menuAllow} collapsed={collapsed} />
       </div>
 
       <ScrollArea className="flex-1 min-h-0 overflow-y-auto py-2 ">
