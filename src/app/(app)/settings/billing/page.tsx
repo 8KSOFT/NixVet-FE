@@ -1,8 +1,7 @@
 'use client';
 
-import { urlDePagamentoSegura } from '@/lib/url-pagamento';
+import { reservarAbaDePagamento, urlDePagamentoSegura } from '@/lib/url-pagamento';
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import {
   CreditCard,
@@ -17,6 +16,7 @@ import {
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { CentralDePlano } from '@/components/billing/CentralDePlano';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import {
   useBillingStatusQuery,
@@ -24,6 +24,7 @@ import {
   usePaymentLinkMutation,
   useCancelBillingMutation,
 } from '@/hooks/apiHooks/useBilling';
+import { usePodeGerirAssinatura } from '@/hooks/usePodeGerirAssinatura';
 import { usePlanFullLabel } from '@/lib/i18n/plans';
 import { useCurrencyFormatter } from '@/lib/i18n/currency';
 
@@ -42,25 +43,38 @@ export default function BillingSettingsPage() {
   const fmt = useCurrencyFormatter();
   const [confirmCancel, setConfirmCancel] = useState(false);
 
-  const { data: billing, isLoading: loadingStatus } = useBillingStatusQuery();
-  const { data: invoices = [], isLoading: loadingInvoices } = useBillingInvoicesQuery();
+  const [aguardandoPagamento, setAguardandoPagamento] = useState(false);
+  const { data: billing, isLoading: loadingStatus } = useBillingStatusQuery({ aguardandoPagamento });
+  const podeGerir = usePodeGerirAssinatura() === true;
+  const { data: invoices = [], isLoading: loadingInvoices } = useBillingInvoicesQuery({ enabled: podeGerir });
   const paymentLinkMutation = usePaymentLinkMutation();
   const cancelMutation = useCancelBillingMutation();
   const paying = paymentLinkMutation.isPending;
   const cancelling = cancelMutation.isPending;
 
   const handlePayPending = async () => {
+    const aba = reservarAbaDePagamento();
     try {
       const data = await paymentLinkMutation.mutateAsync();
       const destino = urlDePagamentoSegura(data?.paymentUrl);
       if (destino) {
-        window.location.href = destino;
-      } else if (data?.paymentUrl) {
+        setAguardandoPagamento(true);
+        if (!aba.abrir(destino)) {
+          // Pop-up bloqueado: o clique no aviso é um gesto novo e passa.
+          toast.info(t('billingUpgrade.waiting.blocked'), {
+            action: { label: t('billingUpgrade.waiting.open'), onClick: () => window.open(destino, '_blank', 'noopener,noreferrer') },
+          });
+        }
+        return;
+      }
+      aba.fechar();
+      if (data?.paymentUrl) {
         toast.error(t('settingsBilling.getChargeError'));
       } else {
         toast.info(t('settingsBilling.noPendingCharge'));
       }
     } catch (error: unknown) {
+      aba.fechar();
       toast.error(getApiErrorMessage(error, t('settingsBilling.getChargeError')));
     }
   };
@@ -124,136 +138,108 @@ export default function BillingSettingsPage() {
               )}
             </div>
 
-            <div className="flex flex-col gap-2">
-              {(billing.status === 'trial' || billing.status === 'trial_expired' || billing.status === 'overdue') && (
-                <Link href="/billing/upgrade">
-                  <Button size="sm" className="w-full sm:w-auto">
-                    <CreditCard className="mr-2 size-4" />
-                    {billing.status === 'overdue' ? t('settingsBilling.regularizePayment') : t('settingsBilling.choosePlan')}
-                  </Button>
-                </Link>
-              )}
-
-              {(billing.status === 'active' || billing.status === 'overdue') && (
-                <Button size="sm" onClick={handlePayPending} disabled={paying}>
-                  {paying ? <Loader2 className="mr-2 size-4 animate-spin" /> : <CreditCard className="mr-2 size-4" />}
-                  {t('settingsBilling.payPendingCharge')}
-                </Button>
-              )}
-
-              {billing.status === 'active' && !cancelAtDate && (
-                <Link href="/billing/upgrade">
-                  <Button size="sm" variant="outline" className="w-full sm:w-auto">
-                    {t('settingsBilling.changePlan')}
-                  </Button>
-                </Link>
-              )}
-
-              {billing.status === 'active' && !cancelAtDate && (
-                <>
-                  {!confirmCancel ? (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="border-red-200 text-red-600 hover:bg-red-50"
-                      onClick={() => setConfirmCancel(true)}
-                    >
-                      {t('settingsBilling.cancelSubscription')}
-                    </Button>
-                  ) : (
-                    <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-                      <p className="mb-3 font-medium">{t('settingsBilling.confirmCancelTitle')}</p>
-                      <p className="mb-3 text-xs text-red-700">
-                        {t('settingsBilling.confirmCancelDescription')}
-                      </p>
-                      <div className="flex gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="flex-1"
-                          onClick={() => setConfirmCancel(false)}
-                          disabled={cancelling}
-                        >
-                          {t('settingsBilling.keepPlan')}
-                        </Button>
-                        <Button
-                          size="sm"
-                          className="flex-1 bg-red-600 hover:bg-red-700"
-                          onClick={handleCancel}
-                          disabled={cancelling}
-                        >
-                          {cancelling ? <Loader2 className="mr-1 size-3 animate-spin" /> : null}
-                          {t('settingsBilling.confirmCancelButton')}
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
+            {podeGerir && billing.hasSubscription && ['active', 'overdue', 'read_only'].includes(billing.status) && (
+              <Button size="sm" variant={billing.status === 'active' ? 'outline' : 'default'} onClick={handlePayPending} disabled={paying}>
+                {paying ? <Loader2 className="mr-2 size-4 animate-spin" /> : <CreditCard className="mr-2 size-4" />}
+                {billing.status === 'active' ? t('settingsBilling.payPendingCharge') : t('settingsBilling.regularizePayment')}
+              </Button>
+            )}
           </div>
         </Card>
       ) : null}
 
-      {/* Invoices */}
+      {/* Planos: escolher e pagar sem sair da tela */}
       <div>
-        <h2 className="mb-3 text-base font-semibold text-slate-800">{t('settingsBilling.invoicesTitle')}</h2>
-        <p className="text-xs text-slate-500 mb-3">
-          {t('settingsBilling.invoicesDescription')}
-        </p>
-        {loadingInvoices ? (
-          <div className="flex items-center gap-2 text-sm text-slate-400">
-            <Loader2 className="size-4 animate-spin" /> {t('settingsBilling.loading')}
-          </div>
-        ) : invoices.length === 0 ? (
-          <Card className="flex flex-col items-center gap-2 p-8 text-center">
-            <FileText className="size-8 text-slate-200" />
-            <p className="text-sm text-slate-400">{t('settingsBilling.noInvoices')}</p>
-          </Card>
-        ) : (
-          <Card className="divide-y overflow-hidden">
-            {invoices.map((inv, i) => {
-              const hasNfse = inv.status === 'DONE' && (inv.pdfUrl || inv.invoiceUrl);
-              return (
-                <div key={i} className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-slate-800">
-                      {new Date(inv.date).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}
-                    </p>
-                    <p className="text-xs text-slate-400">
-                      {inv.status === 'DONE' ? t('settingsBilling.nfseIssued') : inv.status === 'PENDING' ? t('settingsBilling.notePending') : inv.status}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-sm font-semibold text-slate-700">
-                      {fmt(inv.value)}
-                    </span>
-                    {hasNfse ? (
-                      <a
-                        href={inv.pdfUrl ?? inv.invoiceUrl ?? '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1 rounded-md bg-green-50 border border-green-200 text-green-700 px-2 py-1 text-xs font-medium hover:bg-green-100 transition-colors"
-                      >
-                        <FileText className="size-3" /> {t('settingsBilling.downloadNfse')} <ExternalLink className="size-3" />
-                      </a>
-                    ) : (inv.invoiceUrl || inv.pdfUrl) ? (
-                      <a
-                        href={inv.pdfUrl ?? inv.invoiceUrl ?? '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1 text-xs text-primary hover:underline"
-                      >
-                        {t('settingsBilling.viewInvoice')} <ExternalLink className="size-3" />
-                      </a>
-                    ) : null}
-                  </div>
-                </div>
-              );
-            })}
-          </Card>
-        )}
+        <h2 className="mb-1 text-base font-semibold text-slate-800">{t('settingsBilling.plansTitle')}</h2>
+        <p className="mb-3 text-xs text-slate-500">{t('settingsBilling.plansDescription')}</p>
+        <CentralDePlano />
       </div>
+
+      {/* Invoices */}
+      {podeGerir && (
+        <div>
+          <h2 className="mb-3 text-base font-semibold text-slate-800">{t('settingsBilling.invoicesTitle')}</h2>
+          <p className="text-xs text-slate-500 mb-3">
+            {t('settingsBilling.invoicesDescription')}
+          </p>
+          {loadingInvoices ? (
+            <div className="flex items-center gap-2 text-sm text-slate-400">
+              <Loader2 className="size-4 animate-spin" /> {t('settingsBilling.loading')}
+            </div>
+          ) : invoices.length === 0 ? (
+            <Card className="flex flex-col items-center gap-2 p-8 text-center">
+              <FileText className="size-8 text-slate-200" />
+              <p className="text-sm text-slate-400">{t('settingsBilling.noInvoices')}</p>
+            </Card>
+          ) : (
+            <Card className="divide-y overflow-hidden">
+              {invoices.map((inv, i) => {
+                const hasNfse = inv.status === 'DONE' && (inv.pdfUrl || inv.invoiceUrl);
+                return (
+                  <div key={i} className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-slate-800">
+                        {new Date(inv.date).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}
+                      </p>
+                      <p className="text-xs text-slate-400">
+                        {inv.status === 'DONE' ? t('settingsBilling.nfseIssued') : inv.status === 'PENDING' ? t('settingsBilling.notePending') : inv.status}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="text-sm font-semibold text-slate-700">
+                        {fmt(inv.value)}
+                      </span>
+                      {hasNfse ? (
+                        <a
+                          href={inv.pdfUrl ?? inv.invoiceUrl ?? '#'}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1 rounded-md bg-green-50 border border-green-200 text-green-700 px-2 py-1 text-xs font-medium hover:bg-green-100 transition-colors"
+                        >
+                          <FileText className="size-3" /> {t('settingsBilling.downloadNfse')} <ExternalLink className="size-3" />
+                        </a>
+                      ) : (inv.invoiceUrl || inv.pdfUrl) ? (
+                        <a
+                          href={inv.pdfUrl ?? inv.invoiceUrl ?? '#'}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1 text-xs text-primary hover:underline"
+                        >
+                          {t('settingsBilling.viewInvoice')} <ExternalLink className="size-3" />
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                );
+              })}
+            </Card>
+          )}
+        </div>
+      )}
+
+      {podeGerir && billing?.status === 'active' && billing.hasSubscription && !cancelAtDate && (
+        <div className="border-t pt-4">
+          {!confirmCancel ? (
+            <Button size="sm" variant="ghost" className="text-red-600 hover:bg-red-50 hover:text-red-700" onClick={() => setConfirmCancel(true)}>
+              {t('settingsBilling.cancelSubscription')}
+            </Button>
+          ) : (
+            <div className="max-w-md rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              <p className="mb-3 font-medium">{t('settingsBilling.confirmCancelTitle')}</p>
+              <p className="mb-3 text-xs text-red-700">{t('settingsBilling.confirmCancelDescription')}</p>
+              <div className="flex gap-2">
+                <Button size="sm" variant="outline" className="flex-1" onClick={() => setConfirmCancel(false)} disabled={cancelling}>
+                  {t('settingsBilling.keepPlan')}
+                </Button>
+                <Button size="sm" className="flex-1 bg-red-600 hover:bg-red-700" onClick={handleCancel} disabled={cancelling}>
+                  {cancelling ? <Loader2 className="mr-1 size-3 animate-spin" /> : null}
+                  {t('settingsBilling.confirmCancelButton')}
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

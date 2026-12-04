@@ -112,7 +112,8 @@
   "userMenu": {
     "profile": "Meu Perfil",
     "settings": "Configurações",
-    "logout": "Sair"
+    "logout": "Sair",
+    "plan": "Plano e assinatura"
   },
   "notifications": {
     "title": "Notificações",
@@ -1228,10 +1229,8 @@
     "name": "Nome completo",
     "email": "E-mail",
     "newPassword": "Nova senha (opcional)",
-    "passwordPlaceholder": "Deixe em branco para manter a atual",
     "passwordMin": "Mínimo 8 caracteres",
     "currentPassword": "Senha atual",
-    "currentPasswordHint": "Necessária para trocar o e-mail ou a senha.",
     "currentPasswordRequired": "Informe a senha atual para trocar o e-mail ou a senha.",
     "crmv": "CRMV",
     "sipeagro": "Nº SIPEAGRO",
@@ -1240,7 +1239,22 @@
     "save": "Salvar alterações",
     "saved": "Perfil atualizado",
     "loadError": "Erro ao carregar perfil",
-    "saveError": "Erro ao salvar perfil"
+    "saveError": "Erro ao salvar perfil",
+    "access": "Acesso à conta",
+    "password": "Senha",
+    "changeEmail": "Alterar e-mail",
+    "changePassword": "Alterar senha",
+    "newEmail": "Novo e-mail",
+    "confirmPassword": "Confirmar nova senha",
+    "emailHint": "O login passa a ser com o novo e-mail, que precisa ser confirmado.",
+    "passwordHint": "Os outros aparelhos conectados com esta conta serão desconectados.",
+    "passwordMismatch": "As senhas não conferem",
+    "emailInvalid": "Informe um e-mail válido",
+    "sameEmail": "Este já é o seu e-mail atual",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "emailChanged": "E-mail alterado. Confirme o novo endereço pelo aviso no topo.",
+    "passwordChanged": "Senha alterada"
   },
   "dashboardHome": {
     "title": "Visão geral",
@@ -1715,6 +1729,10 @@
       "featureOfPlan": "{{feature}} é um recurso do plano {{plan}}",
       "upgradeHint": "Faça upgrade para desbloquear {{feature}} e outros recursos avançados para a sua clínica.",
       "viewPlans": "Ver planos"
+    },
+    "shortcut": {
+      "plan": "Plano {{plan}}",
+      "choose": "Escolher um plano"
     }
   },
   "financeiroReceitas": {
@@ -3278,9 +3296,7 @@
     "daysCount_other": "{{count}} dias",
     "cancelScheduledPrefix": "⚠️ Cancelamento agendado — acesso até",
     "regularizePayment": "Regularizar pagamento",
-    "choosePlan": "Escolher plano",
     "payPendingCharge": "Pagar cobrança pendente",
-    "changePlan": "Trocar de plano",
     "cancelSubscription": "Cancelar assinatura",
     "confirmCancelTitle": "Confirmar cancelamento?",
     "confirmCancelDescription": "Seu acesso continuará ativo até o fim do período pago. Após isso, a conta será suspensa.",
@@ -3296,7 +3312,9 @@
     "nfseIssued": "✅ NFS-e emitida",
     "notePending": "⏳ Nota pendente",
     "downloadNfse": "Baixar NFS-e",
-    "viewInvoice": "Ver nota"
+    "viewInvoice": "Ver nota",
+    "plansTitle": "Planos",
+    "plansDescription": "Escolha ou troque de plano aqui mesmo."
   },
   "chatbotWorkflows": {
     "header": {
@@ -3520,11 +3538,9 @@
     "loading": "Carregando..."
   },
   "billingUpgrade": {
-    "changeTitle": "Trocar de plano",
     "chooseTitle": "Escolha seu plano",
     "changeSubtitle": "Ao confirmar, sua assinatura atual é cancelada no Asaas e a nova começa imediatamente.",
     "chooseSubtitle": "Selecione o plano ideal para a sua clínica e continue usando o NixVet.",
-    "clickHint": "Clique em um plano abaixo para selecioná-lo.",
     "current": "Plano atual",
     "popular": "Mais popular",
     "perMonth": "/mês",
@@ -3532,22 +3548,39 @@
     "cpfPlaceholder": "000.000.000-00 ou 00.000.000/0001-00",
     "cpfHint": "Necessário para emissão de nota fiscal.",
     "paymentMethod": "Forma de pagamento",
-    "select": "Selecione",
     "methods": {
       "CREDIT_CARD": "Cartão de crédito",
       "BOLETO": "Boleto bancário",
       "PIX": "PIX"
     },
-    "changing": "Trocando...",
-    "activating": "Ativando...",
-    "confirmChange": "Confirmar troca",
-    "confirmChangeTo": "Confirmar troca para {{plan}}",
-    "activate": "Ativar plano",
-    "activatePlan": "Ativar plano {{plan}}",
-    "selectPlanError": "Selecione um plano para continuar.",
     "cpfRequiredError": "Informe seu CPF ou CNPJ para continuar.",
     "paymentOpenError": "Não foi possível abrir o pagamento. Tente novamente.",
-    "activateError": "Erro ao ativar plano. Tente novamente."
+    "activateError": "Erro ao ativar plano. Tente novamente.",
+    "adminOnly": "Só o administrador da clínica pode assinar ou mudar o plano.",
+    "waiting": {
+      "title": "Pagamento aberto em outra aba",
+      "blocked": "O navegador não abriu a aba de pagamento.",
+      "hint": "Conclua o pagamento no Asaas. Esta tela se atualiza sozinha quando ele for confirmado; boleto pode levar até um dia útil.",
+      "open": "Abrir pagamento",
+      "confirmedTitle": "Pagamento confirmado",
+      "confirmedHint": "Seu plano já está ativo.",
+      "done": "Concluir",
+      "close": "Fechar"
+    },
+    "actions": {
+      "atual": "Plano atual",
+      "assinar": "Assinar",
+      "upgrade": "Fazer upgrade",
+      "downgrade": "Mudar para este"
+    },
+    "dialogTitle": "Assinar o plano {{plan}}",
+    "changeDialogTitle": "Mudar para o plano {{plan}}",
+    "dialogHint": "Confira e siga para o pagamento, que abre em outra aba.",
+    "firstChargeTrial": "A primeira cobrança vence no fim do período de teste.",
+    "firstChargeNow": "A primeira cobrança vence amanhã.",
+    "cancel": "Voltar",
+    "goToPayment": "Ir para o pagamento",
+    "created": "Assinatura criada."
   },
   "plans": {
     "essencial": {

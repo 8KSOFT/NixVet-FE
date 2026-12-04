@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getStoredMenuKeys, getStoredUserRole } from './role-permissions';
+import { getStoredMenuKeys, getStoredUserRole, podeGerirAssinatura } from './role-permissions';
 
 describe('getStoredMenuKeys', () => {
   it('lê o que o servidor gravou no login', () => {
@@ -22,5 +22,15 @@ describe('getStoredUserRole', () => {
     expect(getStoredUserRole()).toBe('doctor');
     localStorage.setItem('user', '{quebrado');
     expect(getStoredUserRole()).toBeNull();
+  });
+});
+
+describe('podeGerirAssinatura', () => {
+  it('só admin e superadmin', () => {
+    expect(podeGerirAssinatura('admin')).toBe(true);
+    expect(podeGerirAssinatura('superadmin')).toBe(true);
+    for (const papel of ['manager', 'reception', 'doctor', '', null, undefined]) {
+      expect(podeGerirAssinatura(papel)).toBe(false);
+    }
   });
 });

@@ -112,7 +112,8 @@
   "userMenu": {
     "profile": "Mi perfil",
     "settings": "Configuración",
-    "logout": "Salir"
+    "logout": "Salir",
+    "plan": "Plan y suscripción"
   },
   "notifications": {
     "title": "Notificaciones",
@@ -1228,10 +1229,8 @@
     "name": "Nombre completo",
     "email": "Correo",
     "newPassword": "Nueva contraseña (opcional)",
-    "passwordPlaceholder": "Dejar en blanco para mantener la actual",
     "passwordMin": "Mínimo 8 caracteres",
     "currentPassword": "Contraseña actual",
-    "currentPasswordHint": "Necesaria para cambiar el correo o la contraseña.",
     "currentPasswordRequired": "Ingrese la contraseña actual para cambiar el correo o la contraseña.",
     "crmv": "CRMV",
     "sipeagro": "N.º SIPEAGRO",
@@ -1240,7 +1239,22 @@
     "save": "Guardar cambios",
     "saved": "Perfil actualizado",
     "loadError": "Error al cargar el perfil",
-    "saveError": "Error al guardar el perfil"
+    "saveError": "Error al guardar el perfil",
+    "access": "Acceso a la cuenta",
+    "password": "Contraseña",
+    "changeEmail": "Cambiar correo",
+    "changePassword": "Cambiar contraseña",
+    "newEmail": "Nuevo correo",
+    "confirmPassword": "Confirmar nueva contraseña",
+    "emailHint": "Iniciará sesión con el nuevo correo, que debe ser confirmado.",
+    "passwordHint": "Los demás dispositivos conectados a esta cuenta serán desconectados.",
+    "passwordMismatch": "Las contraseñas no coinciden",
+    "emailInvalid": "Ingrese un correo válido",
+    "sameEmail": "Este ya es su correo actual",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "emailChanged": "Correo cambiado. Confirme la nueva dirección con el aviso superior.",
+    "passwordChanged": "Contraseña cambiada"
   },
   "dashboardHome": {
     "title": "Resumen",
@@ -1715,6 +1729,10 @@
       "featureOfPlan": "{{feature}} es una función del plan {{plan}}",
       "upgradeHint": "Actualice para desbloquear {{feature}} y otras funciones avanzadas para su clínica.",
       "viewPlans": "Ver planes"
+    },
+    "shortcut": {
+      "plan": "Plan {{plan}}",
+      "choose": "Elegir un plan"
     }
   },
   "financeiroReceitas": {
@@ -3278,9 +3296,7 @@
     "daysCount_other": "{{count}} días",
     "cancelScheduledPrefix": "⚠️ Cancelación programada — acceso hasta",
     "regularizePayment": "Regularizar pago",
-    "choosePlan": "Elegir plan",
     "payPendingCharge": "Pagar cobro pendiente",
-    "changePlan": "Cambiar de plan",
     "cancelSubscription": "Cancelar suscripción",
     "confirmCancelTitle": "¿Confirmar cancelación?",
     "confirmCancelDescription": "Tu acceso seguirá activo hasta el final del período pagado. Después, la cuenta será suspendida.",
@@ -3296,7 +3312,9 @@
     "nfseIssued": "✅ Factura emitida",
     "notePending": "⏳ Factura pendiente",
     "downloadNfse": "Descargar factura",
-    "viewInvoice": "Ver factura"
+    "viewInvoice": "Ver factura",
+    "plansTitle": "Planes",
+    "plansDescription": "Elija o cambie de plan aquí mismo."
   },
   "chatbotWorkflows": {
     "header": {
@@ -3520,11 +3538,9 @@
     "loading": "Cargando..."
   },
   "billingUpgrade": {
-    "changeTitle": "Cambiar de plan",
     "chooseTitle": "Elija su plan",
     "changeSubtitle": "Al confirmar, su suscripción actual se cancela en Asaas y la nueva comienza de inmediato.",
     "chooseSubtitle": "Seleccione el plan ideal para su clínica y siga usando NixVet.",
-    "clickHint": "Haga clic en un plan para seleccionarlo.",
     "current": "Plan actual",
     "popular": "Más popular",
     "perMonth": "/mes",
@@ -3532,22 +3548,39 @@
     "cpfPlaceholder": "000.000.000-00 o 00.000.000/0001-00",
     "cpfHint": "Necesario para emitir la factura.",
     "paymentMethod": "Forma de pago",
-    "select": "Seleccione",
     "methods": {
       "CREDIT_CARD": "Tarjeta de crédito",
       "BOLETO": "Boleto bancario",
       "PIX": "PIX"
     },
-    "changing": "Cambiando...",
-    "activating": "Activando...",
-    "confirmChange": "Confirmar cambio",
-    "confirmChangeTo": "Confirmar cambio a {{plan}}",
-    "activate": "Activar plan",
-    "activatePlan": "Activar plan {{plan}}",
-    "selectPlanError": "Seleccione un plan para continuar.",
     "cpfRequiredError": "Ingrese su CPF o CNPJ para continuar.",
     "paymentOpenError": "No fue posible abrir el pago. Inténtelo de nuevo.",
-    "activateError": "Error al activar el plan. Inténtelo de nuevo."
+    "activateError": "Error al activar el plan. Inténtelo de nuevo.",
+    "adminOnly": "Solo el administrador de la clínica puede suscribirse o cambiar el plan.",
+    "waiting": {
+      "title": "Pago abierto en otra pestaña",
+      "blocked": "El navegador no abrió la pestaña de pago.",
+      "hint": "Complete el pago en Asaas. Esta pantalla se actualiza sola cuando se confirme; el boleto puede tardar un día hábil.",
+      "open": "Abrir pago",
+      "confirmedTitle": "Pago confirmado",
+      "confirmedHint": "Su plan ya está activo.",
+      "done": "Listo",
+      "close": "Cerrar"
+    },
+    "actions": {
+      "atual": "Plan actual",
+      "assinar": "Suscribirse",
+      "upgrade": "Mejorar plan",
+      "downgrade": "Cambiar a este"
+    },
+    "dialogTitle": "Suscribirse al plan {{plan}}",
+    "changeDialogTitle": "Cambiar al plan {{plan}}",
+    "dialogHint": "Revise y continúe al pago, que se abre en otra pestaña.",
+    "firstChargeTrial": "El primer cobro vence al terminar el período de prueba.",
+    "firstChargeNow": "El primer cobro vence mañana.",
+    "cancel": "Volver",
+    "goToPayment": "Ir al pago",
+    "created": "Suscripción creada."
   },
   "plans": {
     "essencial": {
