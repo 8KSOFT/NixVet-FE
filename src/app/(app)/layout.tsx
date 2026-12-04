@@ -7,6 +7,7 @@ import type { TFunction } from "i18next";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import {
+  CreditCard,
   Settings,
   LogOut,
   Bell,
@@ -49,6 +50,7 @@ import { fetchPublicBranding } from "@/lib/branding";
 import { useMinhasPermissoesQuery } from '@/hooks/apiHooks/useMinhasPermissoes';
 import { useBillingStatus } from "@/hooks/useBillingStatus";
 import { TrialBanner } from "@/components/billing/TrialBanner";
+import { AtalhoDoPlano } from "@/components/billing/AtalhoDoPlano";
 import { EmailConfirmationBanner } from "@/components/onboarding/EmailConfirmationBanner";
 import { SetupChecklistWidget } from "@/components/onboarding/SetupChecklistWidget";
 import { useOnboardingStatusQuery } from "@/hooks/apiHooks/useOnboarding";
@@ -596,6 +598,10 @@ function SidebarNav({
         </nav>
       </ScrollArea>
 
+      {menuAllow.has("settings") && !isSuperAdmin && (
+        <AtalhoDoPlano billingPlan={billingPlan} collapsed={collapsed} onNavigate={onNavigate} blocked={blocked} />
+      )}
+
       {/* superadmin/configurações — bloco fixo ancorado no rodapé da sidebar
           (fora da área de scroll), como no mockup. pb generoso + safe-area p/
           o último item não ficar sob a barra do navegador/home indicator no mobile. */}
@@ -980,6 +986,14 @@ export default function DashboardLayout({
                     {t("userMenu.profile")}
                   </Link>
                 </DropdownMenuItem>
+                {menuAllow.has("settings") && (headerRole === "admin" || headerRole === "superadmin") && (
+                  <DropdownMenuItem asChild>
+                    <Link href="/settings/billing" className="flex items-center gap-2">
+                      <CreditCard className="size-4" />
+                      {t("userMenu.plan")}
+                    </Link>
+                  </DropdownMenuItem>
+                )}
                 {menuAllow.has("settings") && (
                   <DropdownMenuItem asChild>
                     <Link

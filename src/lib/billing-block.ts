@@ -37,6 +37,23 @@ export function isBillingBlockCode(valor: unknown): valor is BillingBlockCode {
   return typeof valor === 'string' && CODIGOS.includes(valor as BillingBlockCode);
 }
 
+/**
+ * Status que mandam a clínica para a tela de planos ou deixam a conta sem
+ * escrita. É o que a consulta de cobrança vigia: enquanto durar, ela se
+ * atualiza sozinha, para a liberação feita pelo superadmin chegar sem F5.
+ */
+const STATUS_BLOQUEADOS: ReadonlySet<string> = new Set([
+  'trial_expired',
+  'onboarding_expired',
+  'suspended',
+  'cancelled',
+  'read_only',
+]);
+
+export function statusBloqueado(status: string | undefined | null): boolean {
+  return !!status && STATUS_BLOQUEADOS.has(status);
+}
+
 let ultimo: BillingBlock | null = null;
 const ouvintes = new Set<(bloqueio: BillingBlock) => void>();
 

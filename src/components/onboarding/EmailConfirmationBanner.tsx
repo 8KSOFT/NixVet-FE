@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Mail } from 'lucide-react';
 import { Trans, useTranslation } from 'react-i18next';
+import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,7 +11,8 @@ import {
   useConfirmEmailMutation,
   useRequestEmailConfirmationMutation,
 } from '@/hooks/apiHooks/useOnboarding';
-import { useProfileQuery } from '@/hooks/apiHooks/useUsers';
+import { userKeys, useProfileQuery } from '@/hooks/apiHooks/useUsers';
+import type { TeamUserRow } from '@/app/types/team-user';
 
 interface StoredUser {
   email_confirmed_at?: string | null;
@@ -41,13 +43,16 @@ export function EmailConfirmationBanner() {
   // O e-mail não mora mais no localStorage (lib/session.ts); o perfil já é
   // buscado pelo layout, então isto sai do cache do React Query.
   const { data: profile } = useProfileQuery();
+  const queryClient = useQueryClient();
   const email = profile?.email ?? '';
 
   useEffect(() => {
     setUser(readStoredUser());
   }, []);
 
-  if (!user || user.email_confirmed_at) return null;
+  // O perfil do servidor manda: trocar o e-mail faz o aviso voltar sem novo login.
+  const confirmadoEm = profile && profile.email_confirmed_at !== undefined ? profile.email_confirmed_at : user?.email_confirmed_at;
+  if (!user || confirmadoEm) return null;
 
   const handleResend = () => {
     requestMutation.mutate(undefined, {
@@ -69,6 +74,11 @@ export function EmailConfirmationBanner() {
         const updated = { ...user, email_confirmed_at: new Date().toISOString() };
         localStorage.setItem('user', JSON.stringify(updated));
         setUser(updated);
+        setShowCodeInput(false);
+        setCode('');
+        queryClient.setQueryData<TeamUserRow>(userKeys.profile(), (atual) =>
+          atual ? { ...atual, email_confirmed_at: updated.email_confirmed_at } : atual,
+        );
         toast.success(t('emailConfirmation.confirmed'));
       },
       onError: () => toast.error(t('emailConfirmation.invalid')),

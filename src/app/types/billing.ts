@@ -3,6 +3,8 @@ export interface BillingStatus {
   trialEndsAt: string | null;
   billingPlan: string | null;
   cancelAt?: string | null;
+  /** Há assinatura no Asaas: clínica liberada à mão fica `active` sem ela. */
+  hasSubscription?: boolean;
 }
 
 export interface Invoice {

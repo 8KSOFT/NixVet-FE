@@ -1,5 +1,19 @@
 import { describe, expect, it, vi } from 'vitest';
-import { getLastBillingBlock, isBillingBlockCode, publishBillingBlock, subscribeBillingBlock } from './billing-block';
+import { getLastBillingBlock, isBillingBlockCode, publishBillingBlock, statusBloqueado, subscribeBillingBlock } from './billing-block';
+
+describe('statusBloqueado', () => {
+  it('marca os estados que prendem a clínica na tela de planos', () => {
+    for (const s of ['trial_expired', 'onboarding_expired', 'suspended', 'cancelled', 'read_only']) {
+      expect(statusBloqueado(s)).toBe(true);
+    }
+  });
+
+  it('não marca estados liberados, desconhecidos ou ausentes', () => {
+    for (const s of ['active', 'trial', 'exempt', 'overdue', 'unknown', '', undefined, null]) {
+      expect(statusBloqueado(s)).toBe(false);
+    }
+  });
+});
 
 describe('isBillingBlockCode', () => {
   it('reconhece os códigos do BillingActiveGuard', () => {

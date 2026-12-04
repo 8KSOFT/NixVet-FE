@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/axios';
+import { statusBloqueado } from '@/lib/billing-block';
 import type {
   ActivateBillingPayload,
   ActivateBillingResponse,
@@ -16,18 +17,28 @@ export const billingKeys = {
   invoices: () => [...billingKeys.all, 'invoices'] as const,
 };
 
-export function useBillingStatusQuery() {
+export function useBillingStatusQuery({ aguardandoPagamento = false } = {}) {
   return useQuery({
     queryKey: billingKeys.status(),
     queryFn: async () => {
       const { data } = await api.get<BillingStatus>('/billing/status');
       return data;
     },
+    // Só enquanto bloqueada (descobre a liberação do superadmin sem recarregar)
+    // ou com o checkout aberto em outra aba. Fora disso nada muda (o padrão do
+    // app é não refazer ao voltar para a aba).
+    refetchInterval: (query) => {
+      if (aguardandoPagamento) return 5_000;
+      return statusBloqueado(query.state.data?.status) ? 30_000 : false;
+    },
+    refetchOnWindowFocus: (query) =>
+      aguardandoPagamento ? 'always' : statusBloqueado(query.state.data?.status),
   });
 }
 
-export function useBillingInvoicesQuery() {
+export function useBillingInvoicesQuery({ enabled = true } = {}) {
   return useQuery({
+    enabled,
     queryKey: billingKeys.invoices(),
     queryFn: async () => {
       const { data } = await api.get<Invoice[]>('/billing/invoices');
