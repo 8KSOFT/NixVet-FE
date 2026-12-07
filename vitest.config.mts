@@ -21,12 +21,15 @@ const config = defineConfig({
       include: ['src/lib/**', 'src/hooks/**', 'src/components/**'],
       exclude: ['src/**/*.test.{ts,tsx}', 'src/components/ui/**', 'src/locales/**'],
       // Piso que só sobe (mesmo padrão do teto de lint): ao cobrir mais, aumente o número no mesmo PR.
-      // Hoje: total 12,8% (components/ e hooks/ quase sem teste), lib/ 96%.
+      // Recalibrado em 07/12/2026 na troca do vitest 3 para o 5: o remapeamento do v8 passou a contar as
+      // funções e desvios dos arquivos sem teste (antes ficavam de fora), então os números mudaram de escala.
+      // Hoje: statements 23,9%, lines 22,9%, functions 12,6%, branches 38,9% (components/ e hooks/ quase sem
+      // teste), lib/ 95,4% (com o teste dos hooks de `lib/i18n/plans.ts`, que antes nem entrava na conta).
       thresholds: {
-        statements: 12,
-        lines: 12,
-        functions: 85,
-        branches: 85,
+        statements: 23,
+        lines: 22,
+        functions: 12,
+        branches: 38,
         'src/lib/**': { statements: 94, lines: 94 },
       },
     },
