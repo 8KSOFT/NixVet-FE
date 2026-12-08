@@ -12,6 +12,7 @@ import {
   HelpCircle,
   LifeBuoy,
   ShoppingCart,
+  ReceiptText,
 } from "lucide-react";
 import { MenuIconsWhite } from "@/components/MenuIconsWhite";
 import type { PlanId } from "@/lib/plans";
@@ -216,6 +217,12 @@ export const NAV_SECTIONS: NavSection[] = [
         icon: Wallet,
         href: "/superadmin/finance",
         labelKey: "nav.financeAdmin",
+      },
+      {
+        key: "nfse-admin",
+        icon: ReceiptText,
+        href: "/superadmin/finance/nota-fiscal",
+        labelKey: "nav.nfseAdmin",
       },
       {
         key: "support-admin",

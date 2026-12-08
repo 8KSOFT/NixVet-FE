@@ -12,8 +12,23 @@ export interface Invoice {
   value: number;
   invoiceUrl: string | null;
   pdfUrl: string | null;
-  status: string;
+  status: SituacaoNfse;
+  /** Motivo, quando a nota deu erro ou não foi pedida. */
+  statusDetail: string | null;
 }
+
+/**
+ * Situação da NFS-e, já normalizada pelo servidor (`situacao-nfse.ts` no BE).
+ * NOT_REQUESTED: a nota não foi pedida e não vai sair sozinha. AWAITING:
+ * pagamento registrado e nota ainda não criada.
+ */
+export type SituacaoNfse =
+  | 'ISSUED'
+  | 'PROCESSING'
+  | 'ERROR'
+  | 'CANCELLED'
+  | 'NOT_REQUESTED'
+  | 'AWAITING';
 
 export interface CancelBillingResponse {
   message?: string;

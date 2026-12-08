@@ -43,7 +43,8 @@
     "budgets": "Orçamentos",
     "financeiroReceita": "Análise de Receita",
     "help": "Ajuda",
-    "supportAdmin": "Suporte (global)"
+    "supportAdmin": "Suporte (global)",
+    "nfseAdmin": "Nota fiscal (global)"
   },
   "header": {
     "greeting": "Olá,",
@@ -3309,12 +3310,18 @@
     "invoicesDescription": "As Notas Fiscais de Serviço (NFS-e) são emitidas automaticamente após confirmação de cada pagamento via Asaas.",
     "loading": "Carregando...",
     "noInvoices": "Nenhum pagamento registrado ainda.",
-    "nfseIssued": "✅ NFS-e emitida",
-    "notePending": "⏳ Nota pendente",
     "downloadNfse": "Baixar NFS-e",
     "viewInvoice": "Ver nota",
     "plansTitle": "Planos",
-    "plansDescription": "Escolha ou troque de plano aqui mesmo."
+    "plansDescription": "Escolha ou troque de plano aqui mesmo.",
+    "nfseStatus": {
+      "ISSUED": "NFS-e emitida",
+      "PROCESSING": "NFS-e em emissão",
+      "ERROR": "Erro na emissão da NFS-e",
+      "CANCELLED": "NFS-e cancelada",
+      "NOT_REQUESTED": "NFS-e não solicitada",
+      "AWAITING": "Aguardando a NFS-e"
+    }
   },
   "chatbotWorkflows": {
     "header": {
@@ -4493,6 +4500,55 @@
           }
         }
       }
+    }
+  },
+  "superadminNfse": {
+    "title": "Nota fiscal (NFS-e)",
+    "subtitle": "Serviço e alíquotas usados na emissão automática das notas das assinaturas, pelo Asaas.",
+    "back": "Financeiro",
+    "loading": "Carregando...",
+    "loadError": "Não foi possível carregar a configuração da nota fiscal.",
+    "retry": "Tentar de novo",
+    "originEnv": "Estes valores vêm das variáveis do servidor. Ao salvar, passam a valer os desta tela.",
+    "updatedAt": "Alterado em {{date}}.",
+    "noIss": "Sem alíquota de ISS nenhuma nota é pedida ao Asaas, e as faturas mostram \"NFS-e não solicitada\".",
+    "serviceTitle": "Serviço",
+    "serviceCode": "Código do serviço municipal",
+    "serviceCodeHint": "Código de tributação do município, informado pela contabilidade.",
+    "serviceDescription": "Descrição do serviço na nota",
+    "taxesTitle": "Alíquotas",
+    "taxesHint": "Em porcentagem, como a contabilidade informar. Deixe 0 no imposto que não se aplica.",
+    "taxes": {
+      "iss": "ISS",
+      "pis": "PIS",
+      "cofins": "COFINS",
+      "csll": "CSLL",
+      "inss": "INSS",
+      "ir": "IR"
+    },
+    "invalidRate": "Informe um número de 0 a 100, com até duas casas.",
+    "retainIss": "ISS retido pelo tomador",
+    "save": "Salvar",
+    "saveHint": "Vale na hora para as assinaturas novas.",
+    "applyTitle": "Assinaturas existentes",
+    "applyDescription_one": "O Asaas guarda uma cópia da configuração em cada assinatura. Há {{count}} assinatura que só recebe a configuração nova se você aplicar.",
+    "applyDescription_other": "O Asaas guarda uma cópia da configuração em cada assinatura. Há {{count}} assinaturas que só recebem a configuração nova se você aplicar.",
+    "apply": "Aplicar às assinaturas",
+    "applyNeedsSave": "Salve as alterações antes de aplicar.",
+    "applyNeedsIss": "Informe e salve a alíquota de ISS antes de aplicar.",
+    "result": "{{updated}} de {{total}} assinaturas atualizadas.",
+    "confirmTitle": "Aplicar a configuração às assinaturas?",
+    "confirmDescription_one": "A configuração salva vai para {{count}} assinatura no Asaas. Vale para as próximas cobranças; notas já emitidas não mudam.",
+    "confirmDescription_other": "A configuração salva vai para {{count}} assinaturas no Asaas. Vale para as próximas cobranças; notas já emitidas não mudam.",
+    "cancel": "Cancelar",
+    "toasts": {
+      "saved": "Configuração da nota fiscal salva.",
+      "saveError": "Não foi possível salvar a configuração.",
+      "applied_one": "{{count}} assinatura atualizada.",
+      "applied_other": "{{count}} assinaturas atualizadas.",
+      "appliedWithFailures_one": "{{count}} assinatura recusou a configuração. Veja o motivo abaixo.",
+      "appliedWithFailures_other": "{{count}} assinaturas recusaram a configuração. Veja os motivos abaixo.",
+      "applyError": "Não foi possível aplicar a configuração."
     }
   }
 }
