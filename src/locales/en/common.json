@@ -43,7 +43,8 @@
     "budgets": "Budgets",
     "financeiroReceita": "Revenue Analysis",
     "help": "Help",
-    "supportAdmin": "Support (global)"
+    "supportAdmin": "Support (global)",
+    "nfseAdmin": "Service invoice (global)"
   },
   "header": {
     "greeting": "Hello,",
@@ -3309,12 +3310,18 @@
     "invoicesDescription": "Invoices are issued automatically after confirmation of each payment via Asaas.",
     "loading": "Loading...",
     "noInvoices": "No payments recorded yet.",
-    "nfseIssued": "✅ Invoice issued",
-    "notePending": "⏳ Invoice pending",
     "downloadNfse": "Download invoice",
     "viewInvoice": "View invoice",
     "plansTitle": "Plans",
-    "plansDescription": "Choose or change your plan right here."
+    "plansDescription": "Choose or change your plan right here.",
+    "nfseStatus": {
+      "ISSUED": "Service invoice issued",
+      "PROCESSING": "Service invoice being issued",
+      "ERROR": "Service invoice failed",
+      "CANCELLED": "Service invoice cancelled",
+      "NOT_REQUESTED": "Service invoice not requested",
+      "AWAITING": "Waiting for the service invoice"
+    }
   },
   "chatbotWorkflows": {
     "header": {
@@ -4493,6 +4500,55 @@
           }
         }
       }
+    }
+  },
+  "superadminNfse": {
+    "title": "Service invoice (NFS-e)",
+    "subtitle": "Service and tax rates used when Asaas issues invoices for subscriptions automatically.",
+    "back": "Finance",
+    "loading": "Loading...",
+    "loadError": "Could not load the invoice settings.",
+    "retry": "Try again",
+    "originEnv": "These values come from the server variables. Once you save, the values on this screen take over.",
+    "updatedAt": "Changed on {{date}}.",
+    "noIss": "Without an ISS rate no invoice is requested from Asaas, and invoices show \"Service invoice not requested\".",
+    "serviceTitle": "Service",
+    "serviceCode": "Municipal service code",
+    "serviceCodeHint": "The city tax code, provided by the accountant.",
+    "serviceDescription": "Service description on the invoice",
+    "taxesTitle": "Tax rates",
+    "taxesHint": "As percentages, as provided by the accountant. Leave 0 for taxes that do not apply.",
+    "taxes": {
+      "iss": "ISS",
+      "pis": "PIS",
+      "cofins": "COFINS",
+      "csll": "CSLL",
+      "inss": "INSS",
+      "ir": "IR"
+    },
+    "invalidRate": "Enter a number from 0 to 100, with up to two decimals.",
+    "retainIss": "ISS withheld by the customer",
+    "save": "Save",
+    "saveHint": "Applies right away to new subscriptions.",
+    "applyTitle": "Existing subscriptions",
+    "applyDescription_one": "Asaas keeps a copy of the settings in each subscription. There is {{count}} subscription that only gets the new settings if you apply them.",
+    "applyDescription_other": "Asaas keeps a copy of the settings in each subscription. There are {{count}} subscriptions that only get the new settings if you apply them.",
+    "apply": "Apply to subscriptions",
+    "applyNeedsSave": "Save your changes before applying.",
+    "applyNeedsIss": "Enter and save the ISS rate before applying.",
+    "result": "{{updated}} of {{total}} subscriptions updated.",
+    "confirmTitle": "Apply the settings to subscriptions?",
+    "confirmDescription_one": "The saved settings go to {{count}} subscription in Asaas. They apply to upcoming charges; invoices already issued do not change.",
+    "confirmDescription_other": "The saved settings go to {{count}} subscriptions in Asaas. They apply to upcoming charges; invoices already issued do not change.",
+    "cancel": "Cancel",
+    "toasts": {
+      "saved": "Invoice settings saved.",
+      "saveError": "Could not save the settings.",
+      "applied_one": "{{count}} subscription updated.",
+      "applied_other": "{{count}} subscriptions updated.",
+      "appliedWithFailures_one": "{{count}} subscription rejected the settings. See the reason below.",
+      "appliedWithFailures_other": "{{count}} subscriptions rejected the settings. See the reasons below.",
+      "applyError": "Could not apply the settings."
     }
   }
 }

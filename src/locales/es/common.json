@@ -43,7 +43,8 @@
     "budgets": "Presupuestos",
     "financeiroReceita": "Análisis de Ingresos",
     "help": "Ayuda",
-    "supportAdmin": "Soporte (global)"
+    "supportAdmin": "Soporte (global)",
+    "nfseAdmin": "Factura de servicio (global)"
   },
   "header": {
     "greeting": "Hola,",
@@ -3309,12 +3310,18 @@
     "invoicesDescription": "Las facturas se emiten automáticamente tras la confirmación de cada pago vía Asaas.",
     "loading": "Cargando...",
     "noInvoices": "Aún no hay pagos registrados.",
-    "nfseIssued": "✅ Factura emitida",
-    "notePending": "⏳ Factura pendiente",
     "downloadNfse": "Descargar factura",
     "viewInvoice": "Ver factura",
     "plansTitle": "Planes",
-    "plansDescription": "Elija o cambie de plan aquí mismo."
+    "plansDescription": "Elija o cambie de plan aquí mismo.",
+    "nfseStatus": {
+      "ISSUED": "Factura de servicio emitida",
+      "PROCESSING": "Factura de servicio en emisión",
+      "ERROR": "Error al emitir la factura de servicio",
+      "CANCELLED": "Factura de servicio cancelada",
+      "NOT_REQUESTED": "Factura de servicio no solicitada",
+      "AWAITING": "Esperando la factura de servicio"
+    }
   },
   "chatbotWorkflows": {
     "header": {
@@ -4493,6 +4500,55 @@
           }
         }
       }
+    }
+  },
+  "superadminNfse": {
+    "title": "Factura de servicio (NFS-e)",
+    "subtitle": "Servicio y alícuotas usados en la emisión automática de las facturas de las suscripciones, por Asaas.",
+    "back": "Finanzas",
+    "loading": "Cargando...",
+    "loadError": "No fue posible cargar la configuración de la factura.",
+    "retry": "Intentar de nuevo",
+    "originEnv": "Estos valores vienen de las variables del servidor. Al guardar, pasan a valer los de esta pantalla.",
+    "updatedAt": "Modificado el {{date}}.",
+    "noIss": "Sin alícuota de ISS no se pide ninguna factura a Asaas, y las facturas muestran \"Factura de servicio no solicitada\".",
+    "serviceTitle": "Servicio",
+    "serviceCode": "Código del servicio municipal",
+    "serviceCodeHint": "Código tributario del municipio, informado por la contabilidad.",
+    "serviceDescription": "Descripción del servicio en la factura",
+    "taxesTitle": "Alícuotas",
+    "taxesHint": "En porcentaje, como informe la contabilidad. Deje 0 en el impuesto que no se aplica.",
+    "taxes": {
+      "iss": "ISS",
+      "pis": "PIS",
+      "cofins": "COFINS",
+      "csll": "CSLL",
+      "inss": "INSS",
+      "ir": "IR"
+    },
+    "invalidRate": "Informe un número de 0 a 100, con hasta dos decimales.",
+    "retainIss": "ISS retenido por el tomador",
+    "save": "Guardar",
+    "saveHint": "Vale de inmediato para las suscripciones nuevas.",
+    "applyTitle": "Suscripciones existentes",
+    "applyDescription_one": "Asaas guarda una copia de la configuración en cada suscripción. Hay {{count}} suscripción que solo recibe la configuración nueva si usted la aplica.",
+    "applyDescription_other": "Asaas guarda una copia de la configuración en cada suscripción. Hay {{count}} suscripciones que solo reciben la configuración nueva si usted la aplica.",
+    "apply": "Aplicar a las suscripciones",
+    "applyNeedsSave": "Guarde los cambios antes de aplicar.",
+    "applyNeedsIss": "Informe y guarde la alícuota de ISS antes de aplicar.",
+    "result": "{{updated}} de {{total}} suscripciones actualizadas.",
+    "confirmTitle": "¿Aplicar la configuración a las suscripciones?",
+    "confirmDescription_one": "La configuración guardada va a {{count}} suscripción en Asaas. Vale para los próximos cobros; las facturas ya emitidas no cambian.",
+    "confirmDescription_other": "La configuración guardada va a {{count}} suscripciones en Asaas. Vale para los próximos cobros; las facturas ya emitidas no cambian.",
+    "cancel": "Cancelar",
+    "toasts": {
+      "saved": "Configuración de la factura guardada.",
+      "saveError": "No fue posible guardar la configuración.",
+      "applied_one": "{{count}} suscripción actualizada.",
+      "applied_other": "{{count}} suscripciones actualizadas.",
+      "appliedWithFailures_one": "{{count}} suscripción rechazó la configuración. Vea el motivo abajo.",
+      "appliedWithFailures_other": "{{count}} suscripciones rechazaron la configuración. Vea los motivos abajo.",
+      "applyError": "No fue posible aplicar la configuración."
     }
   }
 }

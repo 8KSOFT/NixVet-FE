@@ -17,6 +17,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { CentralDePlano } from '@/components/billing/CentralDePlano';
+import { SituacaoNfse } from '@/components/billing/SituacaoNfse';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import {
   useBillingStatusQuery,
@@ -174,16 +175,14 @@ export default function BillingSettingsPage() {
           ) : (
             <Card className="divide-y overflow-hidden">
               {invoices.map((inv, i) => {
-                const hasNfse = inv.status === 'DONE' && (inv.pdfUrl || inv.invoiceUrl);
+                const hasNfse = inv.status === 'ISSUED' && (inv.pdfUrl || inv.invoiceUrl);
                 return (
                   <div key={i} className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <p className="text-sm font-medium text-slate-800">
                         {new Date(inv.date).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}
                       </p>
-                      <p className="text-xs text-slate-400">
-                        {inv.status === 'DONE' ? t('settingsBilling.nfseIssued') : inv.status === 'PENDING' ? t('settingsBilling.notePending') : inv.status}
-                      </p>
+                      <SituacaoNfse status={inv.status} detalhe={inv.statusDetail} />
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
                       <span className="text-sm font-semibold text-slate-700">

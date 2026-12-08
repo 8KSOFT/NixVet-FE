@@ -1,9 +1,16 @@
 'use client';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/axios';
 import { API_PAGE_SIZE, listQueryParams, parseListResponse } from '@/lib/pagination';
-import type { FinanceDashboardData, FinanceFilter, FinanceTenantRow } from '@/app/types/superadmin-finance';
+import type {
+  ConfigNfse,
+  FinanceDashboardData,
+  FinanceFilter,
+  FinanceTenantRow,
+  ResultadoAplicacaoNfse,
+  SalvarConfigNfse,
+} from '@/app/types/superadmin-finance';
 
 export const superadminFinanceKeys = {
   all: ['superadmin-finance'] as const,
@@ -39,5 +46,37 @@ export function useSuperadminFinanceTenantsQuery(
       return parseListResponse<FinanceTenantRow>(data, page);
     },
     placeholderData: keepPreviousData,
+  });
+}
+
+const nfseKey = [...superadminFinanceKeys.all, 'nfse'] as const;
+
+export function useConfigNfseQuery() {
+  return useQuery({
+    queryKey: nfseKey,
+    queryFn: async () => {
+      const { data } = await api.get<ConfigNfse>('/superadmin/finance/nfse');
+      return data;
+    },
+  });
+}
+
+export function useSalvarConfigNfseMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (payload: SalvarConfigNfse) => {
+      const { data } = await api.put<ConfigNfse>('/superadmin/finance/nfse', payload);
+      return data;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: nfseKey }),
+  });
+}
+
+export function useAplicarConfigNfseMutation() {
+  return useMutation({
+    mutationFn: async () => {
+      const { data } = await api.post<ResultadoAplicacaoNfse>('/superadmin/finance/nfse/aplicar');
+      return data;
+    },
   });
 }
