@@ -3,9 +3,11 @@
 import React, { useLayoutEffect, useState, useEffect, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import {
+  CreditCard,
   Settings,
   LogOut,
   Bell,
@@ -48,6 +50,7 @@ import { fetchPublicBranding } from "@/lib/branding";
 import { useMinhasPermissoesQuery } from '@/hooks/apiHooks/useMinhasPermissoes';
 import { useBillingStatus } from "@/hooks/useBillingStatus";
 import { TrialBanner } from "@/components/billing/TrialBanner";
+import { AtalhoDoPlano } from "@/components/billing/AtalhoDoPlano";
 import { EmailConfirmationBanner } from "@/components/onboarding/EmailConfirmationBanner";
 import { SetupChecklistWidget } from "@/components/onboarding/SetupChecklistWidget";
 import { useOnboardingStatusQuery } from "@/hooks/apiHooks/useOnboarding";
@@ -59,6 +62,7 @@ import {
   useMarkAllNotificationsReadMutation,
 } from "@/hooks/apiHooks/useNotifications";
 import {
+  BALCAO_NAV_ITEM,
   BOTTOM_SECTION_KEYS,
   NAV_PLAN_REQUIREMENTS,
   NAV_SECTIONS,
@@ -79,28 +83,28 @@ const FINANCE_CHILD_KEYS = [
   "financeiro-receita",
 ];
 
-function notificationTypeMeta(type: string): {
+function notificationTypeMeta(type: string, t: TFunction): {
   label: string;
   icon: React.ElementType;
   badgeClass: string;
 } {
   if (type === "emergency") {
-    return { label: "Emergência", icon: AlertOctagon, badgeClass: "bg-red-100 text-red-600" };
+    return { label: t("notifications.types.emergency"), icon: AlertOctagon, badgeClass: "bg-red-100 text-red-600" };
   }
   if (type === "human_attention") {
-    return { label: "Atendimento humano", icon: UserRound, badgeClass: "bg-amber-100 text-amber-600" };
+    return { label: t("notifications.types.humanAttention"), icon: UserRound, badgeClass: "bg-amber-100 text-amber-600" };
   }
   if (type === "conversation_alert") {
     return {
-      label: "Conversa aguardando resposta",
+      label: t("notifications.types.conversationAlert"),
       icon: MessageSquare,
       badgeClass: "bg-amber-100 text-amber-600",
     };
   }
   if (type === "low_stock") {
-    return { label: "Estoque baixo", icon: PackageX, badgeClass: "bg-amber-100 text-amber-600" };
+    return { label: t("notifications.types.lowStock"), icon: PackageX, badgeClass: "bg-amber-100 text-amber-600" };
   }
-  return { label: "Notificação", icon: Bell, badgeClass: "bg-primary/10 text-primary" };
+  return { label: t("notifications.types.default"), icon: Bell, badgeClass: "bg-primary/10 text-primary" };
 }
 
 function NotificationsBell() {
@@ -156,7 +160,7 @@ function NotificationsBell() {
                 {t("notifications.title")}
               </SheetTitle>
               <SheetDescription className="sr-only">
-                Painel de notificações
+                {t("shared.notificationsPanel")}
               </SheetDescription>
             </div>
             {list.some((n) => !n.is_read) && (
@@ -182,7 +186,7 @@ function NotificationsBell() {
             ) : (
               <div className="flex flex-col gap-2 p-3">
                 {visibleList.map((n) => {
-                  const meta = notificationTypeMeta(n.type);
+                  const meta = notificationTypeMeta(n.type, t);
                   const Icon = meta.icon;
                   return (
                     <button
@@ -562,7 +566,29 @@ function SidebarNav({
         </div>
       </div>
 
-      <div className={cn("px-4 pb-1 md:pb-2", collapsed && "px-2")}>
+      <div className={cn("flex flex-col gap-1.5 px-4 pb-1 md:gap-2 md:pb-2", collapsed && "px-2")}>
+        {/* Balcão (PDV) é um sistema à parte, não um item da lista: botão
+            sólido de destaque no topo, acima do "+ Novo" (o mais forte vem
+            primeiro; o "+ Novo" fica colado na lista, que é o que ele cria). */}
+        {menuAllow.has(BALCAO_NAV_ITEM.key) && (
+          <NavTooltip collapsed={collapsed} label={t(BALCAO_NAV_ITEM.labelKey)}>
+            <Link
+              href={navHref(BALCAO_NAV_ITEM.key, BALCAO_NAV_ITEM.href)}
+              onClick={() => onNavigate?.()}
+              prefetch={false}
+              aria-current={activeKey === BALCAO_NAV_ITEM.key ? "page" : undefined}
+              className={cn(
+                "flex w-full items-center justify-center gap-1.5 rounded-wa bg-white py-1.75 text-[13.5px] font-semibold text-wa-brand-700 shadow-sm transition-colors duration-150 hover:bg-white/90 md:py-2.25",
+                activeKey === BALCAO_NAV_ITEM.key && "ring-2 ring-white/40 ring-offset-2 ring-offset-wa-brand-600",
+                collapsed && "px-0",
+                isNavItemLocked(BALCAO_NAV_ITEM.key) && "opacity-50",
+              )}
+            >
+              <BALCAO_NAV_ITEM.icon className="size-3.5 shrink-0" />
+              {!collapsed && <span>{t(BALCAO_NAV_ITEM.labelKey)}</span>}
+            </Link>
+          </NavTooltip>
+        )}
         <QuickCreateMenu menuAllow={menuAllow} collapsed={collapsed} />
       </div>
 
@@ -571,6 +597,10 @@ function SidebarNav({
           {mainSections.map(renderSectionItems)}
         </nav>
       </ScrollArea>
+
+      {menuAllow.has("settings") && !isSuperAdmin && (
+        <AtalhoDoPlano billingPlan={billingPlan} collapsed={collapsed} onNavigate={onNavigate} blocked={blocked} />
+      )}
 
       {/* superadmin/configurações — bloco fixo ancorado no rodapé da sidebar
           (fora da área de scroll), como no mockup. pb generoso + safe-area p/
@@ -651,7 +681,7 @@ function SidebarNav({
               medical ? "text-white/95" : "text-muted-foreground",
             )}
           >
-            Idioma
+            {t("shared.language")}
           </span>
           <LanguageSwitcher variant={medical ? "subtle" : "default"} />
         </div>
@@ -858,8 +888,8 @@ export default function DashboardLayout({
           className="w-[min(100%,280px)] h-dvh border-0 bg-wa-brand-600 p-0 text-sidebar-foreground shadow-none [&>button]:text-white [&>button]:ring-offset-sidebar"
         >
           <SheetHeader className="sr-only">
-            <SheetTitle>Menu</SheetTitle>
-            <SheetDescription>Navegação principal</SheetDescription>
+            <SheetTitle>{t("appShell.menu")}</SheetTitle>
+            <SheetDescription>{t("appShell.mainNavigation")}</SheetDescription>
           </SheetHeader>
           <SidebarNav
             collapsed={false}
@@ -895,7 +925,7 @@ export default function DashboardLayout({
               size="icon"
               className="shrink-0 text-muted-foreground lg:hidden md:hidden"
               onClick={() => setMobileNavOpen(true)}
-              aria-label="Abrir menu"
+              aria-label={t("shared.openMenu")}
             >
               <Menu className="size-5" />
             </Button>
@@ -905,8 +935,8 @@ export default function DashboardLayout({
               className="hidden max-w-85 flex-1 items-center gap-2.5 rounded-wa border border-wa-line bg-wa-line-2 px-3 py-2 text-wa-ink-3 transition-colors duration-150 hover:border-wa-brand-500/40 sm:flex"
             >
               <Search className="size-4 shrink-0" />
-              <span className="flex-1 text-left text-[13.5px]">Buscar</span>
-              <kbd className="rounded-[5px] border border-wa-line bg-white px-1.5 py-0.5 text-xs font-semibold text-wa-ink-2">
+              <span className="flex-1 text-left text-[13.5px]">{t("shared.search")}</span>
+              <kbd className="rounded-[5px] border border-wa-line bg-white px-1.5 py-0.5 text-[11px] font-semibold text-wa-ink-2">
                 Ctrl+K
               </kbd>
             </button>
@@ -963,6 +993,14 @@ export default function DashboardLayout({
                     {t("userMenu.profile")}
                   </Link>
                 </DropdownMenuItem>
+                {menuAllow.has("settings") && (headerRole === "admin" || headerRole === "superadmin") && (
+                  <DropdownMenuItem asChild>
+                    <Link href="/settings/billing" className="flex items-center gap-2">
+                      <CreditCard className="size-4" />
+                      {t("userMenu.plan")}
+                    </Link>
+                  </DropdownMenuItem>
+                )}
                 {menuAllow.has("settings") && (
                   <DropdownMenuItem asChild>
                     <Link
@@ -999,7 +1037,7 @@ export default function DashboardLayout({
             // aparece por um instante bem curto.
             <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center text-muted-foreground">
               <Lock className="size-8 opacity-60" />
-              <p className="text-sm">Redirecionando para a escolha de plano…</p>
+              <p className="text-sm">{t("appShell.redirectingToPlans")}</p>
             </div>
           ) : (
             children

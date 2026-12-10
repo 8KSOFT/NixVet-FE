@@ -54,3 +54,46 @@ export interface FinanceTenantRow {
   ai_calls: number;
   access_status: string;
 }
+
+/** Alíquotas da NFS-e em porcentagem (campo `taxes` do Asaas). */
+export interface AliquotasNfse {
+  retainIss: boolean;
+  iss: number;
+  pis: number;
+  cofins: number;
+  csll: number;
+  inss: number;
+  ir: number;
+}
+
+/** Configuração da NFS-e que vale agora (GET /superadmin/finance/nfse). */
+export interface ConfigNfse {
+  codigoMunicipal: string;
+  descricaoServico: string;
+  /** Nulo quando falta o ISS: a emissão automática não é pedida. */
+  aliquotas: AliquotasNfse | null;
+  /** `banco` = editada nesta tela; `ambiente` = variáveis NFSE_* do servidor. */
+  origem: 'banco' | 'ambiente';
+  atualizadoEm: string | null;
+  atualizadoPor: string | null;
+  /** Assinaturas do Asaas que "Aplicar às assinaturas" alcança. */
+  assinaturas: number;
+}
+
+export interface SalvarConfigNfse {
+  municipalServiceCode: string;
+  serviceDescription: string;
+  iss: number;
+  pis: number;
+  cofins: number;
+  csll: number;
+  inss: number;
+  ir: number;
+  retainIss: boolean;
+}
+
+export interface ResultadoAplicacaoNfse {
+  total: number;
+  atualizadas: number;
+  falhas: Array<{ tenantId: string; clinica: string; motivo: string }>;
+}

@@ -12,6 +12,7 @@ import {
   HelpCircle,
   LifeBuoy,
   ShoppingCart,
+  ReceiptText,
 } from "lucide-react";
 import { MenuIconsWhite } from "@/components/MenuIconsWhite";
 import type { PlanId } from "@/lib/plans";
@@ -33,6 +34,16 @@ export type NavGroup = {
 };
 export type NavItem = NavLeaf | NavGroup;
 export type NavSection = { sectionKey: string; labelKey?: string; items: NavItem[] };
+
+// Balcão (PDV) não é um item da lista: é um sistema à parte, com botão de
+// destaque próprio no topo da sidebar, acima do "+ Novo". Continua buscável no
+// Command Palette via CONTEXTUAL_NAV_ITEMS.
+export const BALCAO_NAV_ITEM: NavLeaf = {
+  key: "balcao",
+  icon: ShoppingCart,
+  href: "/balcao",
+  labelKey: "nav.balcao",
+};
 
 // Seções abaixo da linha divisória do menu (superadmin + configurações)
 export const BOTTOM_SECTION_KEYS = new Set(["superadmin", "admin"]);
@@ -64,12 +75,6 @@ export const NAV_SECTIONS: NavSection[] = [
         icon: MenuIconsWhite.tutores,
         href: "/owners",
         labelKey: "nav.owners",
-      },
-      {
-        key: "balcao",
-        icon: ShoppingCart,
-        href: "/balcao",
-        labelKey: "nav.balcao",
       },
     ],
   },
@@ -214,6 +219,12 @@ export const NAV_SECTIONS: NavSection[] = [
         labelKey: "nav.financeAdmin",
       },
       {
+        key: "nfse-admin",
+        icon: ReceiptText,
+        href: "/superadmin/finance/nota-fiscal",
+        labelKey: "nav.nfseAdmin",
+      },
+      {
         key: "support-admin",
         icon: LifeBuoy,
         href: "/superadmin/suporte",
@@ -256,6 +267,7 @@ export const NAV_PLAN_REQUIREMENTS: Record<string, PlanId> = {
 // Configurações). Continuam existindo e são buscáveis no Command Palette —
 // só não competem mais por espaço fixo no menu.
 export const CONTEXTUAL_NAV_ITEMS: NavLeaf[] = [
+  BALCAO_NAV_ITEM,
   {
     key: "bulario",
     icon: MenuIconsWhite.bulario,

@@ -54,3 +54,8 @@ export function getStoredUserRole(): string | null {
     return null;
   }
 }
+
+/** Espelha o `@Roles('admin')` das rotas de cobrança no backend (superadmin passa). */
+export function podeGerirAssinatura(papel: string | null | undefined): boolean {
+  return papel === 'admin' || papel === 'superadmin';
+}

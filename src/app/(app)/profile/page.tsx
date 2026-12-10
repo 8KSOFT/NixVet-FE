@@ -6,18 +6,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { toast } from 'sonner';
-import { useForm, useWatch } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { Loader2, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import { useProfileQuery, useUpdateProfileMutation, userKeys } from '@/hooks/apiHooks/useUsers';
 import { ProfilePhotoUploader } from '@/components/shared/profile-photo';
+import { AcessoDaConta } from '@/components/perfil/acesso-da-conta';
 
 interface ProfileFormValues {
   name: string;
-  email: string;
-  password: string;
-  current_password: string;
   crmv: string;
   specialty: string;
   sipeagro_number: string;
@@ -29,9 +27,6 @@ export default function ProfilePage() {
     register,
     handleSubmit,
     reset,
-    setValue,
-    control,
-    formState: { errors },
   } = useForm<ProfileFormValues>();
 
   const { data: profile, isLoading: loading, isError } = useProfileQuery();
@@ -44,52 +39,22 @@ export default function ProfilePage() {
       return;
     }
     if (!profile) return;
-    reset({
-      name: profile.name,
-      email: profile.email,
-      crmv: profile.crmv ?? '',
-      specialty: profile.specialty ?? '',
-      sipeagro_number: profile.sipeagro_number ?? '',
-      password: '',
-      current_password: '',
-    });
+    // keepDirtyValues: trocar o e-mail atualiza o perfil sem apagar o que está digitado aqui.
+    reset(
+      {
+        name: profile.name,
+        crmv: profile.crmv ?? '',
+        specialty: profile.specialty ?? '',
+        sipeagro_number: profile.sipeagro_number ?? '',
+      },
+      { keepDirtyValues: true },
+    );
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profile, isError]);
 
-  // Trocar e-mail ou senha exige a senha atual (backend, PERFIL_SENHA_ATUAL):
-  // uma sessão esquecida aberta não pode tomar a conta.
-  // useWatch, não watch(): o React Compiler não memoiza o watch() com segurança.
-  const emailDigitado = useWatch({ control, name: 'email' });
-  const senhaDigitada = useWatch({ control, name: 'password' });
-  const trocaEmail =
-    !!profile && !!emailDigitado?.trim() && emailDigitado.trim().toLowerCase() !== profile.email?.trim().toLowerCase();
-  const trocaSenha = !!senhaDigitada?.trim();
-  const exigeSenhaAtual = trocaEmail || trocaSenha;
-
   const onSubmit = async (values: ProfileFormValues) => {
     try {
-      const payload: {
-        name: string;
-        email: string;
-        crmv: string;
-        specialty: string;
-        sipeagro_number: string;
-        password?: string;
-        current_password?: string;
-      } = {
-        name: values.name,
-        email: values.email,
-        crmv: values.crmv,
-        specialty: values.specialty,
-        sipeagro_number: values.sipeagro_number,
-      };
-      if (values.password?.trim()) {
-        payload.password = values.password;
-      }
-      if (exigeSenhaAtual && values.current_password) {
-        payload.current_password = values.current_password;
-      }
-      const updated = await updateMutation.mutateAsync(payload);
+      const updated = await updateMutation.mutateAsync(values);
       const raw = localStorage.getItem('user');
       const prev = raw ? JSON.parse(raw) : {};
       localStorage.setItem(
@@ -99,8 +64,7 @@ export default function ProfilePage() {
           name: updated.name,
         }),
       );
-      setValue('password', '');
-      setValue('current_password', '');
+      toast.success(t('profile.saved'));
     } catch (error: unknown) {
       toast.error(getApiErrorMessage(error, t('profile.saveError')));
     }
@@ -123,7 +87,7 @@ export default function ProfilePage() {
               <ProfilePhotoUploader
                 target="/users/me"
                 invalidate={[userKeys.all]}
-                label="sua foto"
+                label={t('photo.labels.you')}
                 url={profile?.photo_url}
                 name={profile?.name}
               />
@@ -131,41 +95,6 @@ export default function ProfilePage() {
                 <Label>{t('profile.name')}</Label>
                 <Input {...register('name', { required: true })} />
               </div>
-              <div>
-                <Label>{t('profile.email')}</Label>
-                <Input type="email" {...register('email', { required: true })} />
-              </div>
-              <div>
-                <Label>{t('profile.newPassword')}</Label>
-                <Input
-                  type="password"
-                  autoComplete="new-password"
-                  {...register('password', {
-                    validate: (v) => !v?.trim() || v.length >= 8 || t('profile.passwordMin'),
-                  })}
-                  placeholder={t('profile.passwordPlaceholder')}
-                />
-                {errors.password?.message && (
-                  <p className="text-xs text-destructive mt-1">{errors.password.message}</p>
-                )}
-              </div>
-              {exigeSenhaAtual && (
-                <div>
-                  <Label>{t('profile.currentPassword')}</Label>
-                  <Input
-                    type="password"
-                    autoComplete="current-password"
-                    {...register('current_password', {
-                      validate: (v) => !exigeSenhaAtual || !!v?.trim() || t('profile.currentPasswordRequired'),
-                    })}
-                  />
-                  {errors.current_password?.message ? (
-                    <p className="text-xs text-destructive mt-1">{errors.current_password.message}</p>
-                  ) : (
-                    <p className="text-xs text-muted-foreground mt-1">{t('profile.currentPasswordHint')}</p>
-                  )}
-                </div>
-              )}
               <div>
                 <Label>{t('profile.crmv')}</Label>
                 <Input {...register('crmv')} />
@@ -187,6 +116,11 @@ export default function ProfilePage() {
           )}
         </CardContent>
       </Card>
+      {!loading && profile && (
+        <div className="mt-4">
+          <AcessoDaConta email={profile.email} />
+        </div>
+      )}
     </div>
   );
 }

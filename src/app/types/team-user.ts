@@ -6,6 +6,7 @@ export interface TeamUserRow {
   specialty?: string;
   sipeagro_number?: string;
   role: string;
+  email_confirmed_at?: string | null;
   /** URL pré-assinada da foto de perfil — expira, não guardar. */
   photo_url?: string | null;
 }
@@ -27,10 +28,12 @@ export interface TeamAssignableRole {
 }
 
 export interface ProfilePayload {
-  name: string;
-  email: string;
-  crmv: string;
-  specialty: string;
+  name?: string;
+  email?: string;
+  crmv?: string;
+  specialty?: string;
   sipeagro_number?: string;
   password?: string;
+  /** Exigida pelo servidor para trocar e-mail ou senha. */
+  current_password?: string;
 }
