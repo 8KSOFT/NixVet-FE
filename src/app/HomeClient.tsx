@@ -131,7 +131,7 @@ export default function HomeClient() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 lg:gap-6">
               <Button
                 size="lg"
-                className="group h-13 w-fit p-0 pl-6 pr-2 text-[16px] rounded-full text-sm font-medium text-brand-deep bg-white shadow-sm hover:bg-white/90 transition-colors active:bg-white/80"
+                className="group h-13 w-fit p-0 pl-6 pr-2 text-[16px] rounded-full text-sm font-medium text-primary bg-white shadow-sm hover:bg-white/90 transition-colors active:bg-white/80"
               >
                 <Link
                   href="/register"
@@ -139,7 +139,7 @@ export default function HomeClient() {
                   className="flex w-full items-center gap-4"
                 >
                   <span className="whitespace-nowrap">Começar agora grátis</span>
-                  <div className="flex shrink-0 items-center justify-center size-11 rounded-full bg-brand-deep text-white transition-[filter] duration-200 group-hover:brightness-90">
+                  <div className="flex shrink-0 items-center justify-center size-11 rounded-full bg-primary text-white transition-[filter] duration-200 group-hover:brightness-90">
                     <ArrowRight className="size-8" />
                   </div>
                 </Link>
@@ -297,7 +297,7 @@ export default function HomeClient() {
                               <span className="text-[11px] font-bold tracking-wide text-brand-deep-dark uppercase">
                                 Receita.pdf
                               </span>
-                              <FileSignature className="size-4 text-brand-deep" />
+                              <FileSignature className="size-4 text-primary" />
                             </div>
                             <div className="mb-3 space-y-1.5">
                               <div className="h-2 w-4/5 rounded-full bg-border" />
@@ -305,7 +305,7 @@ export default function HomeClient() {
                               <div className="h-2 w-2/3 rounded-full bg-border" />
                             </div>
                             <div className="flex w-fit items-center gap-1.5 rounded-full bg-[#eef7f3] px-2.5 py-1 text-[11px] font-semibold text-brand-deep-dark">
-                              <CheckCircle2 className="size-3.5 text-brand-deep" /> Assinado
+                              <CheckCircle2 className="size-3.5 text-primary" /> Assinado
                               digitalmente
                             </div>
                           </div>
@@ -403,7 +403,7 @@ export default function HomeClient() {
                 <div className="border-t border-brand-deep/10 p-4 text-[14px] leading-relaxed text-gray-500">
                   {row.before}
                 </div>
-                <div className="border-t border-brand-deep/10 border-l-2 border-l-brand-deep/40 bg-brand-deep/5 p-4 text-[14px] leading-relaxed font-semibold text-brand-deep">
+                <div className="border-t border-brand-deep/10 border-l-2 border-l-brand-deep/40 bg-brand-deep/5 p-4 text-[14px] leading-relaxed font-semibold text-primary">
                   {row.after}
                 </div>
               </div>
@@ -446,7 +446,7 @@ export default function HomeClient() {
                   }`}
                 >
                   {plan.highlight && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-deep px-3 py-0.5 text-xs font-bold text-white shadow">
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-0.5 text-xs font-bold text-white shadow">
                       Mais popular
                     </span>
                   )}
@@ -462,7 +462,7 @@ export default function HomeClient() {
                     <ul className="mt-6 flex-1 space-y-2.5">
                       {plan.features.map((feature) => (
                         <li key={feature} className="flex items-start gap-2 text-sm text-gray-600">
-                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-deep" />
+                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
                           {feature}
                         </li>
                       ))}
@@ -471,7 +471,7 @@ export default function HomeClient() {
                       asChild
                       className={`mt-8 w-full rounded-full ${
                         plan.highlight
-                          ? "bg-brand-deep text-white hover:bg-brand-deep-dark"
+                          ? "bg-primary text-white hover:bg-brand-deep-dark"
                           : "bg-brand-deep/10 text-brand-deep-dark hover:bg-brand-deep/20"
                       }`}
                     >
@@ -507,19 +507,19 @@ export default function HomeClient() {
       <section className="py-20 px-0 lg:px-6">
         <div className="relative flex flex-col items-center mx-auto max-w-5xl overflow-hiddenc px-2 py-12 text-center lg:p-12">
           <RevealOnScroll>
-            <h2 className="text-brand-deep mb-6 text-[32px] font-black relative word-spacing-wide leading-tight lg:text-[60px] md:text-[42px] sm:text-[32px] ">
+            <h2 className="text-primary mb-6 text-[32px] font-black relative word-spacing-wide leading-tight lg:text-[60px] md:text-[42px] sm:text-[32px] ">
               {isMobile ? (
                 <div>
                   <p className="text-[#565656]">Pronto para</p>
                   <p className="text-[#565656]">nunca mais</p>
-                  <p className="text-brand-deep">perder um cliente</p>
+                  <p className="text-primary">perder um cliente</p>
                   <p className="text-[#565656]">por mensagem</p>
                   <p className="text-[#565656]">não respondida?</p>
                 </div>
               ) : (
                 <div>
                   <p className="text-[#565656]">Pronto para nunca mais</p>
-                  <p className="text-brand-deep">perder um cliente</p>
+                  <p className="text-primary">perder um cliente</p>
                   <p className="text-[#565656]">por mensagem não</p>
                   <p className="text-[#565656]">respondida?</p>
                 </div>
@@ -545,11 +545,11 @@ export default function HomeClient() {
               asChild
               size="lg"
               variant="secondary"
-              className="group w-fit p-0 pl-6 pr-2 rounded-full flex items-center gap-4 text-[20px] text-brand-deep font-medium h-16 shadow-none bg-brand-deep/10 active:bg-brand-deep/30 hover:bg-brand-deep/25 border-none"
+              className="group w-fit p-0 pl-6 pr-2 rounded-full flex items-center gap-4 text-[20px] text-primary font-medium h-16 shadow-none bg-brand-deep/10 active:bg-brand-deep/30 hover:bg-brand-deep/25 border-none"
             >
               <Link href="/register" onClick={aoClicarCta("rodape")}>
                 Começar agora grátis
-                <div className="flex shrink-0 items-center justify-center size-12 rounded-full bg-brand-deep text-white transition-[filter] duration-200 group-hover:brightness-90">
+                <div className="flex shrink-0 items-center justify-center size-12 rounded-full bg-primary text-white transition-[filter] duration-200 group-hover:brightness-90">
                   <ArrowRight className="size-8" />
                 </div>
               </Link>
@@ -569,35 +569,35 @@ export default function HomeClient() {
         <div className="flex flex-wrap justify-center gap-2 text-sm mb-3">
           <Link
             href="#diferenciais"
-            className="text-[16px] text-brand-deep hover:text-brand-deep/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
+            className="text-[16px] text-primary hover:text-primary/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
           >
             Recursos
           </Link>
           <div className="w-0.5 h-5 bg-gray-600 lg:w-0.5 lg:h-7" />
           <Link
             href="#planos"
-            className="text-[16px] text-brand-deep hover:text-brand-deep/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
+            className="text-[16px] text-primary hover:text-primary/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
           >
             Planos
           </Link>
           <div className="w-0.5 h-5 bg-gray-600 lg:w-0.5 lg:h-7" />
           <Link
             href="#faq"
-            className="text-[16px] text-brand-deep hover:text-brand-deep/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
+            className="text-[16px] text-primary hover:text-primary/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
           >
             Dúvidas frequentes
           </Link>
           <div className="w-0.5 h-5 bg-gray-600 lg:w-0.5 lg:h-7" />
           <Link
             href="/politicas-uso"
-            className="text-[16px] text-brand-deep hover:text-brand-deep/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
+            className="text-[16px] text-primary hover:text-primary/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
           >
             Políticas de uso
           </Link>
           <div className="w-0.5 h-5 bg-gray-600 lg:w-0.5 lg:h-7" />
           <Link
             href="/termos-servicos-aplicativo"
-            className="text-[16px] text-brand-deep hover:text-brand-deep/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
+            className="text-[16px] text-primary hover:text-primary/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
           >
             Termos do aplicativo
           </Link>

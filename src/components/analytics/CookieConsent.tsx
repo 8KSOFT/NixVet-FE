@@ -51,7 +51,7 @@ export default function CookieConsent() {
           melhorá-lo. Eles só são ativados se você aceitar. Veja a{' '}
           <Link
             href="/privacidade"
-            className="font-semibold text-brand-deep underline underline-offset-2 hover:text-brand-deep/80"
+            className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
           >
             Política de Privacidade
           </Link>
@@ -67,7 +67,7 @@ export default function CookieConsent() {
           </Button>
           <Button
             onClick={responder('granted')}
-            className="flex-1 rounded-full bg-brand-deep text-white hover:bg-brand-deep/90 sm:flex-none"
+            className="flex-1 rounded-full bg-primary text-white hover:bg-primary/90 sm:flex-none"
           >
             Aceitar
           </Button>

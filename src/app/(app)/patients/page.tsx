@@ -340,7 +340,7 @@ function PatientsContent() {
               </SelectContent>
             </Select>
           </div>
-          <Button onClick={handleAdd} className="w-full bg-primary hover:bg-brand-deep/80 sm:w-auto">
+          <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/80 sm:w-auto">
             <Plus className="w-4 h-4 mr-2" /> {t('patients.createButton')}
           </Button>
         </div>

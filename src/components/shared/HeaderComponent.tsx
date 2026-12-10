@@ -89,7 +89,7 @@ export const HeaderComponent = ({ width, height }: HeaderComponentProps) => {
   }, [isHeaderCondensed]);
 
   const buttonTextClassName = useMemo(() => {
-    const baseClassName = 'text-brand-deep font-bold text-[16px] lg:text-[18px] md:text-[18px] sm:text-[18px]';
+    const baseClassName = 'text-primary font-bold text-[16px] lg:text-[18px] md:text-[18px] sm:text-[18px]';
     return isHeaderCondensed ? `${baseClassName} text-[12px]` : `${baseClassName} text-xl`;
   }, [isHeaderCondensed]);
 

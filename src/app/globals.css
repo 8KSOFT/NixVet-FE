@@ -83,8 +83,8 @@
   --wa-brand-50: #eefaf6;
   --wa-brand-100: #d0f0e5;
   --wa-brand-500: var(--brand-deep);
-  --wa-brand-600: var(--brand-deep);
-  --wa-brand-700: #0e8f66;
+  --wa-brand-600: var(--primary);
+  --wa-brand-700: var(--primary-hover);
   --wa-green-bg: #eefaf6;
   --wa-ink: #1a2420;
   --wa-ink-2: #5a6a63;

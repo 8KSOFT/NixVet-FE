@@ -375,7 +375,7 @@ export default function OwnersPage() {
               {t('owners.pendingFilter')}
             </Button>
           </div>
-          <Button onClick={handleAdd} className="w-full bg-primary hover:bg-brand-deep/80 sm:w-auto">
+          <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/80 sm:w-auto">
             <Plus className="w-4 h-4 mr-2" /> {t('owners.createButton')}
           </Button>
         </div>
@@ -617,7 +617,7 @@ export default function OwnersPage() {
               type="submit"
               form="owner-create-form"
               disabled={isSubmitting}
-              className="bg-primary hover:bg-brand-deep/80"
+              className="bg-primary hover:bg-primary/80"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               {editingId ? t('owners.dialog.save') : t('owners.dialog.create')}

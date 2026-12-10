@@ -7,7 +7,7 @@ export default function NotFound() {
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white px-6 text-center">
       <LogoColored width="220px" className="inline-block" />
       <div className="space-y-2">
-        <p className="text-sm font-semibold tracking-wide text-brand-deep">
+        <p className="text-sm font-semibold tracking-wide text-primary">
           Erro 404
         </p>
         <h1 className="text-2xl font-bold text-[#0e1e2f] sm:text-3xl">

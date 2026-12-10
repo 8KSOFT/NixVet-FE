@@ -1094,7 +1094,7 @@ function CalendarContent() {
             </Button>
           </div>
 
-          <Button onClick={handleAdd} className="w-full bg-brand-deep hover:bg-brand-deep/80 sm:w-auto">
+          <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/80 sm:w-auto">
             + {t('calendar.scheduleConsultation')}
           </Button>
         </div>

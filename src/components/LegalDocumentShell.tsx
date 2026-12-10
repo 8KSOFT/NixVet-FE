@@ -32,7 +32,7 @@ export default function LegalDocumentShell({
             </Link>
             <Link
               href="/login"
-              className="rounded-full bg-brand-deep/10 px-4 py-2 text-brand-deep transition-colors hover:bg-brand-deep/20"
+              className="rounded-full bg-brand-deep/10 px-4 py-2 text-primary transition-colors hover:bg-brand-deep/20"
             >
               Entrar
             </Link>
@@ -53,8 +53,8 @@ export default function LegalDocumentShell({
             'space-y-8 rounded-2xl border border-brand-deep/15 bg-white p-6 text-[15px] leading-relaxed shadow-[0_20px_45px_rgba(18,179,127,0.12)] md:p-10',
             '[&_h2]:border-l-4 [&_h2]:border-brand-deep [&_h2]:pl-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:leading-snug [&_h2]:text-brand-deep-dark',
             '[&_strong]:font-semibold [&_strong]:text-brand-deep-dark',
-            '[&_li]:marker:text-brand-deep',
-            '[&_a]:font-semibold [&_a]:text-brand-deep [&_a]:underline-offset-2 hover:[&_a]:underline',
+            '[&_li]:marker:text-primary',
+            '[&_a]:font-semibold [&_a]:text-primary [&_a]:underline-offset-2 hover:[&_a]:underline',
           ].join(' ')}
         >
           {children}
