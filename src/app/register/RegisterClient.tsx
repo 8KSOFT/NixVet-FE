@@ -225,7 +225,7 @@ function Stepper({ current }: { current: number }) {
             )}
             <div
               className={cn(
-                'flex size-[30px] shrink-0 items-center justify-center rounded-full border-2 text-[12.5px] font-bold transition-all',
+                'flex size-[30px] shrink-0 items-center justify-center rounded-full border-2 text-[12.5px] font-bold transition',
                 done || active
                   ? 'border-wa-brand-600 bg-wa-brand-600 text-white'
                   : 'border-wa-line bg-white text-wa-ink-3',
@@ -236,7 +236,7 @@ function Stepper({ current }: { current: number }) {
             </div>
             <span
               className={cn(
-                'text-[11px] font-semibold whitespace-nowrap',
+                'text-xs font-semibold whitespace-nowrap',
                 done || active ? 'text-wa-brand-700' : 'text-wa-ink-3',
               )}
             >

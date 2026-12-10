@@ -20,7 +20,7 @@ function BrowserFrame({
         <span className="size-2 rounded-full bg-[#ff5f57] sm:size-2.5" />
         <span className="size-2 rounded-full bg-[#febc2e] sm:size-2.5" />
         <span className="size-2 rounded-full bg-[#28c840] sm:size-2.5" />
-        <span className="ml-2 truncate rounded-md border border-border bg-white px-2 py-1 text-[11px] text-gray-500 sm:ml-3 sm:px-2.5 sm:text-xs">
+        <span className="ml-2 truncate rounded-md border border-border bg-white px-2 py-1 text-xs text-gray-500 sm:ml-3 sm:px-2.5 sm:text-xs">
           {url}
         </span>
       </div>

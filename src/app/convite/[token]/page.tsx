@@ -83,14 +83,14 @@ export default function AcceptInvitePage() {
               <p className="mt-1 text-sm text-slate-500">
                 Você foi convidado(a) para a equipe de <strong>{preview.clinicName}</strong>. Crie sua senha para entrar.
               </p>
-              <p className="mt-1 text-xs text-slate-400">{preview.email}</p>
+              <p className="mt-1 text-xs text-slate-500">{preview.email}</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="password">Senha</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                  <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
                   <Input
                     id="password"
                     type="password"
@@ -104,7 +104,7 @@ export default function AcceptInvitePage() {
               <div className="space-y-1.5">
                 <Label htmlFor="confirmPassword">Confirmar senha</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                  <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
                   <Input
                     id="confirmPassword"
                     type="password"

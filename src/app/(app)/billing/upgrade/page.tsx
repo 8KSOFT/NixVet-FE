@@ -113,7 +113,7 @@ export default function BillingUpgradePage() {
             key={plan.id}
             onClick={() => setSelectedPlan(plan.id)}
             className={cn(
-              'relative cursor-pointer p-6 transition-all duration-200',
+              'relative cursor-pointer p-6 transition duration-200',
               selectedPlan === plan.id
                 ? 'border-primary ring-2 ring-primary shadow-lg'
                 : plan.highlight

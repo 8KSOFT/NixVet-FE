@@ -52,7 +52,7 @@ export default function LanguageSwitcher({ className, variant = 'default' }: Lan
               subtle
                 ? active
                   ? 'bg-white/15 text-white'
-                  : 'text-white/50 hover:text-white/80'
+                  : 'text-white/90 hover:text-white'
                 : wa
                   ? active
                     ? 'bg-white text-wa-ink shadow-[0_1px_2px_rgba(0,0,0,.08)]'

@@ -148,7 +148,7 @@ export function WhatsappMediaBubble({ message }: { message: WhatsappMessage }) {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] opacity-80">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs opacity-80">
         {formatDuration(message.media_duration_seconds) && (
           <span>{formatDuration(message.media_duration_seconds)}</span>
         )}
@@ -156,7 +156,7 @@ export function WhatsappMediaBubble({ message }: { message: WhatsappMessage }) {
         <Button
           variant="ghost"
           size="sm"
-          className="h-6 gap-1 px-1.5 text-[11px]"
+          className="h-6 gap-1 px-1.5 text-xs"
           onClick={() => void handleDownload()}
         >
           <Download className="size-3" />
@@ -167,7 +167,7 @@ export function WhatsappMediaBubble({ message }: { message: WhatsappMessage }) {
       {/* O prazo precisa estar visível: é a diferença entre a equipe baixar o
           áudio a tempo e descobrir que sumiu quando for procurar. */}
       {remaining !== null && (
-        <p className="text-[11px] opacity-70">
+        <p className="text-xs opacity-70">
           {remaining <= 1
             ? 'Sai do servidor hoje — baixe se precisar guardar.'
             : `Disponível por mais ${remaining} dias no NixVet. Baixe se precisar guardar.`}

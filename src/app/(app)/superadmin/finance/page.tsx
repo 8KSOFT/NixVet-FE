@@ -534,7 +534,7 @@ function KpiCard({
         <div className="min-w-0">
           <p className="text-lg font-bold leading-tight wrap-break-word">{value}</p>
           <p className="text-xs text-muted-foreground">{label}</p>
-          {sub && <p className="text-[10px] text-muted-foreground mt-0.5">{sub}</p>}
+          {sub && <p className="text-xs text-muted-foreground mt-0.5">{sub}</p>}
         </div>
       </CardContent>
     </Card>

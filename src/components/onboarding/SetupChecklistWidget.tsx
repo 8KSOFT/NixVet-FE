@@ -442,7 +442,7 @@ export function SetupChecklistWidget() {
       <button
         type="button"
         onClick={handleDismiss}
-        className="text-slate-400 hover:text-slate-600"
+        className="text-slate-500 hover:text-slate-600"
         aria-label="Dispensar definitivamente"
         title="Não mostrar mais"
       >
@@ -460,13 +460,13 @@ export function SetupChecklistWidget() {
             onClick={() => setOpen(false)}
             className={cn(
               'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-slate-50',
-              item.done ? 'text-slate-400 line-through' : 'text-slate-700',
+              item.done ? 'text-slate-500 line-through' : 'text-slate-700',
             )}
           >
             {item.done ? (
               <CheckCircle2 className="size-4 shrink-0 text-green-500" />
             ) : (
-              <Circle className="size-4 shrink-0 text-slate-300" />
+              <Circle className="size-4 shrink-0 text-slate-500" />
             )}
             {item.label}
           </Link>

@@ -272,19 +272,19 @@ export default function PlanosSaudeReceivablesPage() {
                 <Table className="min-w-full text-sm">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="px-3 py-2 text-left text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnPlan')}</TableHead>
+                      <TableHead className="px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnPlan')}</TableHead>
                       {agingCols.map((c) => (
                         <TableHead
                           key={String(c.key)}
                           className={cn(
-                            'border-l border-slate-200 px-3 py-2 text-right text-[11px] uppercase tracking-[0.12em]',
+                            'border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em]',
                             c.late ? 'text-red-600' : 'text-slate-600',
                           )}
                         >
                           {c.label}
                         </TableHead>
                       ))}
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnTotal')}</TableHead>
+                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnTotal')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -422,12 +422,12 @@ export default function PlanosSaudeReceivablesPage() {
                 <Table className="min-w-full text-sm">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="px-3 py-2 text-left text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnPlan')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnReference')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnExpectedAmount')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnTransferDate')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnStatus')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnActions')}</TableHead>
+                      <TableHead className="px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnPlan')}</TableHead>
+                      <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnReference')}</TableHead>
+                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnExpectedAmount')}</TableHead>
+                      <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnTransferDate')}</TableHead>
+                      <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnStatus')}</TableHead>
+                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnActions')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

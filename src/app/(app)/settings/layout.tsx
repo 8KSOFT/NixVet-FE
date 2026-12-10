@@ -223,7 +223,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
         <nav className="flex flex-col gap-0.5 rounded-lg border border-slate-200 bg-white p-1.5">
           {platformItems.length > 0 && (
             <>
-              <p className="px-3 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+              <p className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
                 {t('settingsLayout.platform')}
               </p>
               {platformItems.map((item) => {
@@ -250,7 +250,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
           )}
           {sections.map((section) => (
             <div key={section.label}>
-              <p className="px-3 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+              <p className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
                 {t(section.label)}
               </p>
               {section.items.map((item) => {

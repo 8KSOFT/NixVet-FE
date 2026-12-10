@@ -47,7 +47,7 @@ export function ListPagination({
       )}
     >
       {showTotal ? (
-        <p className="tabular-nums text-gray-400">
+        <p className="tabular-nums text-slate-500">
           {fmt(from)}–{fmt(to)} de {fmt(safeTotal)}
         </p>
       ) : (

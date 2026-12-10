@@ -78,7 +78,7 @@ const CLINICAL_TABS = [
  * escanear rapidamente o que é o quê, em vez de tudo com o mesmo peso. */
 function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2.5 pl-0.5 text-[11px] font-bold tracking-[.06em] text-wa-ink-3 uppercase">
+    <div className="mb-2.5 pl-0.5 text-xs font-bold tracking-[.06em] text-wa-ink-3 uppercase">
       {children}
     </div>
   );

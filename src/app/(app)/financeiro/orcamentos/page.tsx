@@ -658,7 +658,7 @@ export default function OrcamentosPage() {
                           <div className="flex items-center gap-2">
                             {item.description}
                             {item.reference_type === 'product' && (
-                              <Badge variant="secondary" className="text-[10px]">
+                              <Badge variant="secondary" className="text-xs">
                                 {t('financeiroOrcamentos.itemTypeProduct')}
                               </Badge>
                             )}
@@ -685,7 +685,7 @@ export default function OrcamentosPage() {
                     <div className="flex items-center gap-2">
                       <span className="min-w-0 flex-1 truncate text-sm font-medium">{item.description}</span>
                       {item.reference_type === 'product' && (
-                        <Badge variant="secondary" className="shrink-0 text-[10px]">
+                        <Badge variant="secondary" className="shrink-0 text-xs">
                           {t('financeiroOrcamentos.itemTypeProduct')}
                         </Badge>
                       )}

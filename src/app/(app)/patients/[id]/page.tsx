@@ -207,7 +207,7 @@ export default function PatientDetailPage() {
                             fica óbvio à primeira vista. */}
                         {isFirst && (
                           <span
-                            className="mt-0.5 shrink-0 bg-primary py-1 pl-2.5 pr-4 text-[10px] font-bold uppercase tracking-wide whitespace-nowrap text-primary-foreground"
+                            className="mt-0.5 shrink-0 bg-primary py-1 pl-2.5 pr-4 text-xs font-bold uppercase tracking-wide whitespace-nowrap text-primary-foreground"
                             style={{
                               clipPath:
                                 'polygon(0% 50%, 10px 0%, 100% 0%, calc(100% - 10px) 50%, 100% 100%, 10px 100%)',

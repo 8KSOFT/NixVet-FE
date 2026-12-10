@@ -2904,6 +2904,7 @@
     "error": "Não foi possível buscar os produtos."
   },
   "a11y": {
+    "skipToContent": "Ir para o conteúdo",
     "search": "Buscar",
     "remove": "Remover",
     "edit": "Editar",

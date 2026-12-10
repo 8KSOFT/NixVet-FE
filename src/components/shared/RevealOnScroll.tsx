@@ -13,10 +13,17 @@ export function RevealOnScroll({
 }: RevealOnScrollProps) {
   const containerElementRef = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+  // Visível por padrão (SSR, sem JS e acima da dobra). Só "arma" a animação
+  // para o que está abaixo da dobra depois de hidratar — evita conteúdo
+  // invisível sem script e atraso de LCP no hero.
+  const [armed, setArmed] = useState(false);
 
   useEffect(() => {
     const containerElement = containerElementRef.current;
     if (!containerElement) return;
+
+    const rect = containerElement.getBoundingClientRect();
+    if (rect.top >= window.innerHeight * 0.9) setArmed(true);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -37,7 +44,7 @@ export function RevealOnScroll({
   }, [once, rootMargin, threshold]);
 
   const baseClassName = useMemo(() => {
-    const visibilityClassName = isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4';
+    const visibilityClassName = !armed || isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4';
     return [
       'transform-gpu',
       'transition-all',
@@ -52,7 +59,7 @@ export function RevealOnScroll({
     ]
       .filter(Boolean)
       .join(' ');
-  }, [className, delayClassName, isVisible]);
+  }, [className, delayClassName, isVisible, armed]);
 
   return (
     <div ref={containerElementRef} className={baseClassName}>

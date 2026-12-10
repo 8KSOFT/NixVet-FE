@@ -102,7 +102,7 @@ export default function HomeClient() {
         <div className="relative flex flex-col gap-10 pt-32 pb-12 w-[90%] z-10 mx-auto sm:h-[calc(100%-200px)] sm:justify-between sm:gap-0 sm:pt-0 sm:pb-0 sm:top-32 md:top-32 lg:top-44 lg:w-[80%] md:w-[80%] sm:w-[80%] lg:h-fit lg:justify-start md:justify-start sm:justify-start">
           <div>
             <RevealOnScroll className="flex justify-center sm:justify-start">
-              <span className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-3 py-1 text-[11px] font-semibold text-white sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[13px]">
+              <span className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-3 py-1 text-xs font-semibold text-white sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[13px]">
                 <span className="size-1.5 rounded-full bg-emerald-300 motion-safe:animate-pulse" />
                 Novo: atendimento automático no WhatsApp
               </span>
@@ -110,7 +110,7 @@ export default function HomeClient() {
             <RevealOnScroll>
               <h1 className="flex flex-col font-black text-white mb-6 text-5xl md:text-7xl sm:text-6xl tracking-wide leading-thight">
                 Sua clínica <p>organizada.</p>
-                <span className="text-white/65 bg-clip-text">
+                <span className="text-white/90 bg-clip-text">
                   Seu WhatsApp, <p>respondendo sozinho.</p>
                 </span>
               </h1>
@@ -263,7 +263,7 @@ export default function HomeClient() {
                   delayClassName={transitionDelayClassName}
                   className={isDocsCard ? "sm:col-span-2" : ""}
                 >
-                  <Card className="group h-full min-h-54 rounded-2xl shadow-sm transition-all duration-300 hover:border-primary/20 hover:shadow-md hover:-translate-y-1">
+                  <Card className="group h-full min-h-54 rounded-2xl shadow-sm transition duration-300 hover:border-primary/20 hover:shadow-md hover:-translate-y-1">
                     <CardContent className="flex h-full flex-col justify-center p-6">
                       {isDocsCard ? (
                         <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
@@ -294,7 +294,7 @@ export default function HomeClient() {
                           </div>
                           <div className="w-full shrink-0 rounded-xl border border-border bg-white p-4 shadow-sm sm:w-55">
                             <div className="mb-3 flex items-center justify-between">
-                              <span className="text-[11px] font-bold tracking-wide text-brand-deep-dark uppercase">
+                              <span className="text-xs font-bold tracking-wide text-brand-deep-dark uppercase">
                                 Receita.pdf
                               </span>
                               <FileSignature className="size-4 text-primary" />
@@ -304,7 +304,7 @@ export default function HomeClient() {
                               <div className="h-2 w-3/5 rounded-full bg-border" />
                               <div className="h-2 w-2/3 rounded-full bg-border" />
                             </div>
-                            <div className="flex w-fit items-center gap-1.5 rounded-full bg-[#eef7f3] px-2.5 py-1 text-[11px] font-semibold text-brand-deep-dark">
+                            <div className="flex w-fit items-center gap-1.5 rounded-full bg-[#eef7f3] px-2.5 py-1 text-xs font-semibold text-brand-deep-dark">
                               <CheckCircle2 className="size-3.5 text-primary" /> Assinado
                               digitalmente
                             </div>
@@ -439,7 +439,7 @@ export default function HomeClient() {
                 className="h-full"
               >
                 <Card
-                  className={`relative flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+                  className={`relative flex h-full flex-col p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg ${
                     plan.highlight
                       ? "border-brand-deep/40 bg-brand-deep/5 shadow-md"
                       : "border-border"
@@ -563,7 +563,7 @@ export default function HomeClient() {
           <LogoColored
             width={isMobile ? "200px" : "400px"}
             // height="auto"
-            className="inline-block hover:opacity-80 transition-all"
+            className="inline-block hover:opacity-80 transition"
           />
         </div>
         <div className="flex flex-wrap justify-center gap-2 text-sm mb-3">

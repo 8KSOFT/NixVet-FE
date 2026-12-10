@@ -312,7 +312,7 @@ function PrescriptionPreview({
         <div className="mt-5 space-y-3">
           <p className="font-bold text-slate-900">
             {rxHeader}
-            {prescriptionType === 'receita' && <span className="ml-1 font-normal text-slate-400">(Rp.)</span>}
+            {prescriptionType === 'receita' && <span className="ml-1 font-normal text-slate-500">(Rp.)</span>}
           </p>
 
           {prescriptionType === 'receita' &&
@@ -384,7 +384,7 @@ function PrescriptionPreview({
           </div>
         )}
 
-        <div className="mt-auto border-t border-dashed border-slate-200 pt-3 text-center text-[11px] text-slate-500">
+        <div className="mt-auto border-t border-dashed border-slate-200 pt-3 text-center text-xs text-slate-500">
           {t('prescriptions.preview.footerNote')}
         </div>
       </div>

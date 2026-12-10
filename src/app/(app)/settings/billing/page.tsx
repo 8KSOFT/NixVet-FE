@@ -92,7 +92,7 @@ export default function BillingSettingsPage() {
       {/* Status card */}
       {loadingStatus ? (
         <Card className="flex items-center justify-center p-8">
-          <Loader2 className="size-5 animate-spin text-slate-400" />
+          <Loader2 className="size-5 animate-spin text-slate-500" />
         </Card>
       ) : billing && cfg ? (
         <Card className="p-6">
@@ -201,13 +201,13 @@ export default function BillingSettingsPage() {
           {t('settingsBilling.invoicesDescription')}
         </p>
         {loadingInvoices ? (
-          <div className="flex items-center gap-2 text-sm text-slate-400">
+          <div className="flex items-center gap-2 text-sm text-slate-500">
             <Loader2 className="size-4 animate-spin" /> {t('settingsBilling.loading')}
           </div>
         ) : invoices.length === 0 ? (
           <Card className="flex flex-col items-center gap-2 p-8 text-center">
             <FileText className="size-8 text-slate-200" />
-            <p className="text-sm text-slate-400">{t('settingsBilling.noInvoices')}</p>
+            <p className="text-sm text-slate-500">{t('settingsBilling.noInvoices')}</p>
           </Card>
         ) : (
           <Card className="divide-y overflow-hidden">
@@ -219,7 +219,7 @@ export default function BillingSettingsPage() {
                     <p className="text-sm font-medium text-slate-800">
                       {new Date(inv.date).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}
                     </p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500">
                       {inv.status === 'DONE' ? t('settingsBilling.nfseIssued') : inv.status === 'PENDING' ? t('settingsBilling.notePending') : inv.status}
                     </p>
                   </div>

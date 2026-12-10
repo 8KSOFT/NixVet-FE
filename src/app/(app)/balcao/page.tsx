@@ -455,7 +455,7 @@ export default function BalcaoPage() {
           <span className="flex items-center gap-3 font-semibold">
             <span className="relative flex shrink-0 items-center">
               <ShoppingCart className="size-5" />
-              <span className="absolute -top-2 -right-2 flex size-4.5 min-w-4.5 items-center justify-center rounded-full bg-white px-0.5 text-[10px] font-bold text-primary">
+              <span className="absolute -top-2 -right-2 flex size-4.5 min-w-4.5 items-center justify-center rounded-full bg-white px-0.5 text-xs font-bold text-primary">
                 {totalItems}
               </span>
             </span>

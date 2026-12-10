@@ -165,7 +165,7 @@ export default function LoginClient() {
                   <span className="text-white">
                     {brandName.substring(0, 6)}
                   </span>
-                  <span className="text-white/60">
+                  <span className="text-white/90">
                     {brandName.substring(6, 9)}
                   </span>
                 </h1>

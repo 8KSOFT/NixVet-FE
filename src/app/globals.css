@@ -621,3 +621,30 @@ body {
     }
   }
 }
+
+/* A11y (A7): movimento reduzido — corta animações longas e loops, mas mantém
+   transições curtas de cor/opacidade (feedback de estado não some). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A11y (A10): alvo de toque de 44px em telas de toque para os tamanhos
+   compactos do Button (visual de desktop inalterado). */
+@media (pointer: coarse) {
+  [data-slot="button"][data-size="xs"],
+  [data-slot="button"][data-size="sm"],
+  [data-slot="button"][data-size="icon-xs"],
+  [data-slot="button"][data-size="icon-sm"] {
+    min-height: 44px;
+  }
+  [data-slot="button"][data-size="icon-xs"],
+  [data-slot="button"][data-size="icon-sm"] {
+    min-width: 44px;
+  }
+}

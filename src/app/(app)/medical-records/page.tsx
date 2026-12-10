@@ -411,14 +411,14 @@ export default function MedicalRecordsListPage() {
                         {/* Headerzinho da ficha — sempre o primeiro a aparecer,
                             mesmo quando é a única e sobe pouco. */}
                         <div className="flex h-4 items-center bg-primary/10 px-2">
-                          <p className="truncate text-[9px] font-bold uppercase tracking-wide text-primary/80">
+                          <p className="truncate text-xs font-bold uppercase tracking-wide text-primary/80">
                             {RECORD_TYPE_LABEL_KEYS[record.record_type]
                               ? t(RECORD_TYPE_LABEL_KEYS[record.record_type])
                               : record.record_type}
                           </p>
                         </div>
                         <div className="px-2 py-1">
-                          <p className="truncate text-[9px] text-muted-foreground">
+                          <p className="truncate text-xs text-muted-foreground">
                             {dayjs(record.record_date ?? record.createdAt).format('DD/MM/YYYY')}
                           </p>
                         </div>
@@ -430,7 +430,7 @@ export default function MedicalRecordsListPage() {
                         dobra de baixo), como se abrisse. */}
                     <div
                       className={cn(
-                        'relative flex h-64 origin-bottom flex-col justify-between rounded-xl rounded-tl-none border border-gray-300 bg-white p-3.5 shadow-sm transition-all duration-300',
+                        'relative flex h-64 origin-bottom flex-col justify-between rounded-xl rounded-tl-none border border-gray-300 bg-white p-3.5 shadow-sm transition duration-300',
                         JUICY_EASE,
                         'group-hover:border-primary/40 group-hover:shadow-xl group-hover:translate-y-0.5 group-hover:-rotate-x-14',
                         'group-focus-visible:ring-2 group-focus-visible:ring-primary/50',
@@ -447,7 +447,7 @@ export default function MedicalRecordsListPage() {
                               nome. */}
                           <div className="min-w-0 rounded-[3px] border border-gray-200 bg-white px-2 pt-1.5 pb-1 shadow-sm">
                             <p
-                              className="truncate border-b border-dashed border-gray-300 pb-0.5 text-[10px] font-medium text-muted-foreground"
+                              className="truncate border-b border-dashed border-gray-300 pb-0.5 text-xs font-medium text-muted-foreground"
                               title={group.patient.tutor?.name ?? undefined}
                             >
                               {group.patient.tutor?.name ?? t('medicalRecords.noGuardian')}
@@ -468,7 +468,7 @@ export default function MedicalRecordsListPage() {
                               stroke="currentColor"
                               strokeWidth="2.5"
                               strokeLinecap="round"
-                              className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-gray-400 transition-transform duration-300 group-hover:rotate-6"
+                              className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-slate-500 transition-transform duration-300 group-hover:rotate-6"
                             >
                               <rect x="7" y="7" width="8" height="16" rx="4" />
                             </svg>
@@ -503,7 +503,7 @@ export default function MedicalRecordsListPage() {
                               stroke="currentColor"
                               strokeWidth="2.5"
                               strokeLinecap="round"
-                              className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-gray-400 drop-shadow transition-transform duration-300 group-hover:rotate-6"
+                              className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-slate-500 drop-shadow transition-transform duration-300 group-hover:rotate-6"
                             >
                               <rect x="3" y="3" width="14" height="27" rx="7" />
                             </svg>
@@ -516,11 +516,11 @@ export default function MedicalRecordsListPage() {
                           <p className="text-xs text-muted-foreground">
                             {t('medicalRecords.fichaCount', { count: group.records.length })}
                           </p>
-                          <p className="text-[11px] text-muted-foreground/70">
+                          <p className="text-xs text-muted-foreground/70">
                             {lastUpdated ? dayjs(lastUpdated).format('DD/MM/YYYY') : '—'}
                           </p>
                         </div>
-                        <ChevronRight className="h-4 w-4 shrink-0 text-gray-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
+                        <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
                       </div>
                     </div>
                   </Link>

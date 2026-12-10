@@ -130,7 +130,7 @@ function StatPill({
     <div className="flex shrink-0 flex-col gap-0.5 rounded-[10px] border border-white/22 bg-white/13 px-3 py-2 sm:flex-row sm:shrink sm:items-center sm:gap-2.25 sm:rounded-xl sm:px-3.5 sm:py-2.25">
       <Icon className="hidden size-4 shrink-0 opacity-90 sm:block" />
       <div className="min-w-0">
-        <div className="text-[9.5px] font-semibold tracking-wide whitespace-nowrap text-white/70 uppercase sm:text-[11px]">
+        <div className="text-[9.5px] font-semibold tracking-wide whitespace-nowrap text-white/70 uppercase sm:text-xs">
           {label}
         </div>
         <div className="truncate text-[12.5px] font-bold whitespace-nowrap sm:text-sm">{value}</div>
@@ -640,7 +640,7 @@ function ProntuarioDetailContent() {
                                 isso não fica óbvio à primeira vista. */}
                             {isFirst && (
                               <span
-                                className="mt-0.5 shrink-0 bg-primary py-1 pl-2.5 pr-4 text-[10px] font-bold uppercase tracking-wide whitespace-nowrap text-primary-foreground"
+                                className="mt-0.5 shrink-0 bg-primary py-1 pl-2.5 pr-4 text-xs font-bold uppercase tracking-wide whitespace-nowrap text-primary-foreground"
                                 style={{
                                   clipPath:
                                     "polygon(0% 50%, 10px 0%, 100% 0%, calc(100% - 10px) 50%, 100% 100%, 10px 100%)",

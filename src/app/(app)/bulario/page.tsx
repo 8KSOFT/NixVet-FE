@@ -218,7 +218,7 @@ export default function BularioPage() {
                   <div className="flex items-center gap-2 mb-2">
                     <h4 className="font-semibold text-primary">{t('bulario.posology')}</h4>
                     {detailItem.vetalpha_validated && (
-                      <span className="rounded-full bg-green-100 px-2 py-0.5 text-[11px] text-green-700">
+                      <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700">
                         {t('bulario.vetalphaValidated')}
                       </span>
                     )}
@@ -299,7 +299,7 @@ export default function BularioPage() {
                         >
                           {section.title}
                           {isDose && (
-                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">
                               {t('bulario.doses')}
                             </span>
                           )}

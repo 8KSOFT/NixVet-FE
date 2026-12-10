@@ -1165,7 +1165,7 @@ function HospitalizationDetailPageContent() {
                     </SelectContent>
                   </Select>
                   {h.severity_updated_at && (
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {t('internacaoDetail.header.since', { date: new Date(h.severity_updated_at).toLocaleString('pt-BR') })}
                     </span>
                   )}

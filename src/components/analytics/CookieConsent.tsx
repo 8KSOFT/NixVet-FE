@@ -39,6 +39,9 @@ export default function CookieConsent() {
   };
 
   return (
+    <>
+    {/* Espaço no fim da página (só mobile) para o banner fixo não cobrir o rodapé/formulário. */}
+    <div aria-hidden className="h-44 sm:hidden" />
     <div
       role="dialog"
       aria-live="polite"
@@ -74,5 +77,6 @@ export default function CookieConsent() {
         </div>
       </div>
     </div>
+    </>
   );
 }

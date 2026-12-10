@@ -392,13 +392,13 @@ export default function ContasPagarPage() {
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="px-3 py-2 text-left text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.tableHeaderDueDate')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.supplierLabel')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.descriptionLabel')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.categoryLabel')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.amountLabel')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.statusLabel')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-[11px] uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.tableHeaderActions')}</TableHead>
+                    <TableHead className="px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.tableHeaderDueDate')}</TableHead>
+                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.supplierLabel')}</TableHead>
+                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.descriptionLabel')}</TableHead>
+                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.categoryLabel')}</TableHead>
+                    <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.amountLabel')}</TableHead>
+                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.statusLabel')}</TableHead>
+                    <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.tableHeaderActions')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>

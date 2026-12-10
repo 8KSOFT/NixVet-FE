@@ -857,7 +857,7 @@ function CalendarContent() {
                           <div
                             key={c.id}
                             className={cn(
-                              'text-[10px] px-1 rounded cursor-pointer truncate',
+                              'text-xs px-1 rounded cursor-pointer truncate',
                               statusColor(c.status),
                               'text-white',
                             )}
@@ -869,7 +869,7 @@ function CalendarContent() {
                         {gEv.map((e) => (
                           <div
                             key={`g-${e.id}`}
-                            className="text-[10px] px-1 rounded bg-purple-100 text-purple-700 truncate"
+                            className="text-xs px-1 rounded bg-purple-100 text-purple-700 truncate"
                           >
                             {e.title}
                           </div>
@@ -940,7 +940,7 @@ function CalendarContent() {
                 className={cn(
                   'text-sm font-medium w-6 h-6 flex items-center justify-center rounded-full mb-1 cursor-pointer hover:ring-2 ring-primary/50 transition',
                   isToday && 'bg-primary text-white',
-                  !isToday && !isCur && 'text-gray-300',
+                  !isToday && !isCur && 'text-slate-500',
                   !isToday && isCur && 'text-foreground hover:bg-primary/10',
                 )}
                 onClick={(e) => {
@@ -957,7 +957,7 @@ function CalendarContent() {
                 {items.slice(0, 3).map(renderDot)}
                 {items.length > 3 && (
                   <li
-                    className="text-[10px] text-muted-foreground/60 cursor-pointer hover:text-primary"
+                    className="text-xs text-muted-foreground/60 cursor-pointer hover:text-primary"
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedDate(day);
@@ -1009,7 +1009,7 @@ function CalendarContent() {
                     <div
                       key={i}
                       className={cn(
-                        'text-[9px] text-center rounded',
+                        'text-xs text-center rounded',
                         !isCur && 'text-gray-200',
                         hasEvent && 'bg-primary text-white font-bold',
                         day.isSame(dayjs(), 'day') && !hasEvent && 'ring-1 ring-blue-400',
@@ -1021,7 +1021,7 @@ function CalendarContent() {
                 })}
               </div>
               {monthConsultations.length > 0 && (
-                <div className="text-[10px] text-primary mt-1">
+                <div className="text-xs text-primary mt-1">
                   {t('calendar.yearView.consultationsCount', { count: monthConsultations.length })}
                 </div>
               )}
