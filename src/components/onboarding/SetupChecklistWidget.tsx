@@ -125,7 +125,7 @@ function CelebrationOverlay({ items, onComplete }: { items: ChecklistItem[]; onC
     >
       <div
         className="relative w-full max-w-sm rounded-wa-lg border border-wa-line bg-white p-6 text-center shadow-2xl"
-        style={{ animation: 'wa-modal-pop 420ms cubic-bezier(.34,1.56,.64,1)' }}
+        style={{ animation: 'wa-modal-pop 420ms cubic-bezier(0.16, 1, 0.3, 1)' }}
       >
         {phase === 'items' ? (
           <>
@@ -153,7 +153,7 @@ function CelebrationOverlay({ items, onComplete }: { items: ChecklistItem[]; onC
               ))}
               <Star
                 className="size-28 fill-wa-brand-600 text-wa-brand-700 drop-shadow-lg"
-                style={{ animation: 'wa-star-pop 550ms cubic-bezier(.34,1.56,.64,1) both' }}
+                style={{ animation: 'wa-star-pop 550ms cubic-bezier(0.16, 1, 0.3, 1) both' }}
               />
               <span className="absolute text-xl font-bold text-white">100%</span>
             </div>

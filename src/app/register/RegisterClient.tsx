@@ -171,7 +171,7 @@ function OnboardingTransition({ onDone }: { onDone: () => void }) {
       ) : (
         <div
           className="flex flex-col items-center gap-3"
-          style={{ animation: 'wa-modal-pop 500ms cubic-bezier(.34,1.56,.64,1)' }}
+          style={{ animation: 'wa-modal-pop 500ms cubic-bezier(0.16, 1, 0.3, 1)' }}
         >
           <div className="flex size-18 items-center justify-center rounded-full bg-white/12">
             <CheckCircle2 className="size-9" strokeWidth={1.75} />
