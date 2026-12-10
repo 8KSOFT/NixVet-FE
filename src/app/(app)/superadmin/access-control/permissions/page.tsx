@@ -196,14 +196,14 @@ export default function AccessControlPermissionsPage() {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="icon" className="p-0" onClick={() => openEdit(r)}>
+                        <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => openEdit(r)}>
                           <Pencil className="w-4 h-4" />
                         </Button>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
                             <Button
                               variant="ghost"
-                              size="icon"
+                              size="icon" aria-label={t('a11y.delete')}
                               className="p-0 text-destructive hover:text-destructive"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -262,12 +262,12 @@ export default function AccessControlPermissionsPage() {
                 </div>
 
                 <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
-                  <Button variant="ghost" size="icon" className="p-0" onClick={() => openEdit(r)}>
+                  <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => openEdit(r)}>
                     <Pencil className="w-4 h-4" />
                   </Button>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="icon" className="p-0 text-destructive hover:text-destructive">
+                      <Button variant="ghost" size="icon" aria-label={t('a11y.delete')} className="p-0 text-destructive hover:text-destructive">
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </AlertDialogTrigger>

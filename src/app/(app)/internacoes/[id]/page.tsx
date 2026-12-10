@@ -235,7 +235,7 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
                       {c.covered_by_plan ? fmt(Number(c.plan_coverage_amount)) : '—'}
                     </TableCell>
                     <TableCell>
-                      <Button variant="ghost" size="icon" onClick={() => deleteCost(c.id)}>
+                      <Button variant="ghost" size="icon" aria-label={t('a11y.remove')} onClick={() => deleteCost(c.id)}>
                         <X className="size-4 text-muted-foreground" />
                       </Button>
                     </TableCell>
@@ -254,7 +254,7 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
                     <Badge variant="outline">{COST_TYPE_LABELS[c.type] ?? c.type}</Badge>
                     <p className="mt-1 truncate text-sm">{c.description}</p>
                   </div>
-                  <Button variant="ghost" size="icon" className="shrink-0" onClick={() => deleteCost(c.id)}>
+                  <Button variant="ghost" size="icon" aria-label={t('a11y.remove')} className="shrink-0" onClick={() => deleteCost(c.id)}>
                     <X className="size-4 text-muted-foreground" />
                   </Button>
                 </div>

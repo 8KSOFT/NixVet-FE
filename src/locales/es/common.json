@@ -2965,5 +2965,19 @@
     "loading": "Cargando…",
     "empty": "No se encontraron productos.",
     "error": "No fue posible buscar los productos."
+  },
+  "a11y": {
+    "search": "Buscar",
+    "remove": "Quitar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "back": "Volver",
+    "copy": "Copiar",
+    "deactivate": "Desactivar",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "increase": "Aumentar cantidad",
+    "decrease": "Disminuir cantidad",
+    "close": "Cerrar"
   }
 }

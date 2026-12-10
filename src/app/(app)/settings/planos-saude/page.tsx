@@ -145,11 +145,11 @@ export default function PlanosSaudePage() {
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1">
-                          <Button variant="ghost" size="icon" onClick={() => openEdit(p)}>
+                          <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} onClick={() => openEdit(p)}>
                             <Pencil className="size-4" />
                           </Button>
                           {p.active && (
-                            <Button variant="ghost" size="icon" onClick={() => handleDeactivate(p.id)}>
+                            <Button variant="ghost" size="icon" aria-label={t('a11y.deactivate')} onClick={() => handleDeactivate(p.id)}>
                               <PowerOff className="size-4 text-orange-500" />
                             </Button>
                           )}
@@ -185,11 +185,11 @@ export default function PlanosSaudePage() {
                       </div>
                     </div>
                     <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
-                      <Button variant="ghost" size="icon" onClick={() => openEdit(p)}>
+                      <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} onClick={() => openEdit(p)}>
                         <Pencil className="size-4" />
                       </Button>
                       {p.active && (
-                        <Button variant="ghost" size="icon" onClick={() => handleDeactivate(p.id)}>
+                        <Button variant="ghost" size="icon" aria-label={t('a11y.deactivate')} onClick={() => handleDeactivate(p.id)}>
                           <PowerOff className="size-4 text-orange-500" />
                         </Button>
                       )}

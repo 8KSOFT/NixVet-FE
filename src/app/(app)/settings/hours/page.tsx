@@ -518,7 +518,7 @@ export default function SettingsHoursPage() {
                         <TableCell>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="destructive" size="icon" className="h-7 w-7">
+                              <Button variant="destructive" size="icon" aria-label={t('a11y.delete')} className="h-7 w-7">
                                 <Trash2 className="w-3.5 h-3.5" />
                               </Button>
                             </AlertDialogTrigger>
@@ -571,7 +571,7 @@ export default function SettingsHoursPage() {
                       <div className="mt-2 flex justify-end border-t border-gray-200 pt-2">
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button variant="destructive" size="icon" className="h-7 w-7">
+                            <Button variant="destructive" size="icon" aria-label={t('a11y.delete')} className="h-7 w-7">
                               <Trash2 className="w-3.5 h-3.5" />
                             </Button>
                           </AlertDialogTrigger>

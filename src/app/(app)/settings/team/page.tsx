@@ -387,12 +387,12 @@ function TeamContent() {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
-                        <Button variant="ghost" size="icon" className="p-0" onClick={() => handleEdit(user)}>
+                        <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => handleEdit(user)}>
                           <Pencil className="w-4 h-4" />
                         </Button>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="p-0">
+                            <Button variant="ghost" size="icon" aria-label={t('a11y.delete')} className="p-0">
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           </AlertDialogTrigger>
@@ -448,12 +448,12 @@ function TeamContent() {
                 </div>
 
                 <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
-                  <Button variant="ghost" size="icon" className="p-0" onClick={() => handleEdit(user)}>
+                  <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => handleEdit(user)}>
                     <Pencil className="w-4 h-4" />
                   </Button>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="icon" className="p-0">
+                      <Button variant="ghost" size="icon" aria-label={t('a11y.delete')} className="p-0">
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </AlertDialogTrigger>

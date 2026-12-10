@@ -1139,7 +1139,7 @@ function CalendarContent() {
 
       {/* Navigation */}
       <div className="flex items-center justify-center gap-4 mb-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
+        <Button variant="ghost" size="icon" aria-label={t('a11y.previous')} onClick={() => navigate(-1)}>
           <ChevronLeft className="h-4 w-4" />
         </Button>
         <Popover open={datePickerOpen} onOpenChange={setDatePickerOpen}>
@@ -1165,7 +1165,7 @@ function CalendarContent() {
             />
           </PopoverContent>
         </Popover>
-        <Button variant="ghost" size="icon" onClick={() => navigate(1)}>
+        <Button variant="ghost" size="icon" aria-label={t('a11y.next')} onClick={() => navigate(1)}>
           <ChevronRight className="h-4 w-4" />
         </Button>
       </div>

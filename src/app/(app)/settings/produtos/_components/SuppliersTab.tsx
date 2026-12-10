@@ -131,12 +131,12 @@ export function SuppliersTab() {
                   </p>
                 </div>
                 <div className="flex shrink-0 gap-1">
-                  <Button size="icon" variant="ghost" onClick={() => openEdit(supplier)}>
+                  <Button size="icon" aria-label={t('a11y.edit')} variant="ghost" onClick={() => openEdit(supplier)}>
                     <Pencil className="size-4" />
                   </Button>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button size="icon" variant="ghost">
+                      <Button size="icon" aria-label={t('a11y.delete')} variant="ghost">
                         <Trash2 className="size-4" />
                       </Button>
                     </AlertDialogTrigger>

@@ -2965,5 +2965,19 @@
     "loading": "Loading…",
     "empty": "No products found.",
     "error": "Could not search products."
+  },
+  "a11y": {
+    "search": "Search",
+    "remove": "Remove",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "copy": "Copy",
+    "deactivate": "Deactivate",
+    "previous": "Previous",
+    "next": "Next",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "close": "Close"
   }
 }

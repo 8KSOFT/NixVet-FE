@@ -207,7 +207,7 @@ export function ImageCropDialog({ file, onCancel, onConfirm }: ImageCropDialogPr
             </div>
 
             <div className="flex w-full items-center gap-3 px-2">
-              <Button type="button" variant="ghost" size="icon" className="size-8 shrink-0"
+              <Button type="button" variant="ghost" size="icon" aria-label="Diminuir zoom" className="size-8 shrink-0"
                 onClick={() => aplicarZoom(zoom - 0.25)} disabled={!bitmap || zoom <= 1}>
                 <Minus className="size-4" />
               </Button>
@@ -218,7 +218,7 @@ export function ImageCropDialog({ file, onCancel, onConfirm }: ImageCropDialogPr
                 aria-label="Zoom"
                 className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-muted accent-primary"
               />
-              <Button type="button" variant="ghost" size="icon" className="size-8 shrink-0"
+              <Button type="button" variant="ghost" size="icon" aria-label="Aumentar zoom" className="size-8 shrink-0"
                 onClick={() => aplicarZoom(zoom + 0.25)} disabled={!bitmap || zoom >= MAX_ZOOM}>
                 <Plus className="size-4" />
               </Button>

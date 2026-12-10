@@ -203,7 +203,7 @@ export default function BalcaoPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon"
+                    size="icon" aria-label={t('a11y.delete')}
                     className="size-6 shrink-0 text-muted-foreground hover:text-destructive"
                     onClick={() => removeFromCart(item.product_id)}
                   >
@@ -215,7 +215,7 @@ export default function BalcaoPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      size="icon"
+                      size="icon" aria-label={t('a11y.decrease')}
                       className="size-7"
                       onClick={() => setQty(item.product_id, item.quantity - 1)}
                     >
@@ -225,7 +225,7 @@ export default function BalcaoPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      size="icon"
+                      size="icon" aria-label={t('a11y.increase')}
                       className="size-7"
                       onClick={() => setQty(item.product_id, item.quantity + 1)}
                       disabled={item.quantity >= Number(p.stock_quantity)}
@@ -275,7 +275,7 @@ export default function BalcaoPage() {
   const paymentStepContent = (
     <>
       <div className="flex items-center gap-2">
-        <Button type="button" variant="ghost" size="icon" className="size-7 -ml-1" onClick={backToCart}>
+        <Button type="button" variant="ghost" size="icon" aria-label={t('a11y.back')} className="size-7 -ml-1" onClick={backToCart}>
           <ArrowLeft className="size-4" />
         </Button>
         <div className="flex items-center gap-2 font-semibold">

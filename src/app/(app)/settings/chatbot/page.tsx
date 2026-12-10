@@ -90,7 +90,7 @@ function ChatbotSettingsPageContent() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Link href="/chatbot-workflows">
-            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground">
+            <Button variant="ghost" size="icon" aria-label={t('a11y.back')} className="h-8 w-8 text-muted-foreground">
               <ArrowLeft className="w-4 h-4" />
             </Button>
           </Link>

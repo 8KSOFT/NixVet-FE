@@ -102,7 +102,7 @@ export default function RemindersSettingsPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex items-center gap-3">
         <Link href="/settings">
-          <Button variant="ghost" size="icon">
+          <Button variant="ghost" size="icon" aria-label={t('a11y.back')}>
             <ArrowLeft className="size-4" />
           </Button>
         </Link>

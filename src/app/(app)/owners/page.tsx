@@ -441,12 +441,12 @@ export default function OwnersPage() {
                     <TableCell>{formatCpfDisplay(tutor.cpf)}</TableCell>
                     <TableCell onClick={(e) => e.stopPropagation()}>
                       <div className="flex items-center gap-1">
-                        <Button variant="ghost" size="icon" className="p-0" onClick={() => handleEdit(tutor)}>
+                        <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => handleEdit(tutor)}>
                           <Pencil className="w-4 h-4" />
                         </Button>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="p-0">
+                            <Button variant="ghost" size="icon" aria-label={t('a11y.delete')} className="p-0">
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           </AlertDialogTrigger>
@@ -553,12 +553,12 @@ export default function OwnersPage() {
                   className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <Button variant="ghost" size="icon" className="p-0" onClick={() => handleEdit(tutor)}>
+                  <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => handleEdit(tutor)}>
                     <Pencil className="w-4 h-4" />
                   </Button>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="icon" className="p-0">
+                      <Button variant="ghost" size="icon" aria-label={t('a11y.delete')} className="p-0">
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </AlertDialogTrigger>
@@ -694,7 +694,7 @@ export default function OwnersPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  size="icon"
+                  size="icon" aria-label={t('a11y.search')}
                   className="shrink-0"
                   onClick={handleCepSearch}
                   disabled={loadingCep}

@@ -1410,7 +1410,7 @@ function PrescriptionsContent() {
                       <Button
                         type="button"
                         variant="ghost"
-                        size="icon"
+                        size="icon" aria-label={t('a11y.remove')}
                         className="h-10 w-10 text-destructive shrink-0"
                         onClick={() => remove(index)}
                       >
@@ -1831,7 +1831,7 @@ function PrescriptionsContent() {
                     <Button
                       type="button"
                       variant="ghost"
-                      size="icon"
+                      size="icon" aria-label={t('a11y.copy')}
                       className="p-0"
                       onClick={() => handleCopy(signatureStatus.public_token!)}
                     >
@@ -1848,7 +1848,7 @@ function PrescriptionsContent() {
                     <Button
                       type="button"
                       variant="ghost"
-                      size="icon"
+                      size="icon" aria-label={t('a11y.copy')}
                       className="p-0"
                       onClick={() => handleCopy(signatureStatus.private_code!)}
                     >

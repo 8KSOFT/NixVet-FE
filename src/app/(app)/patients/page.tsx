@@ -426,12 +426,12 @@ function PatientsContent() {
                                 <History className="w-4 h-4" />
                               </Link>
                             </Button>
-                            <Button variant="ghost" size="icon" className="p-0" onClick={() => handleEdit(record)}>
+                            <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => handleEdit(record)}>
                               <Pencil className="w-4 h-4" />
                             </Button>
                             <AlertDialog>
                               <AlertDialogTrigger asChild>
-                                <Button variant="ghost" size="icon" className="p-0">
+                                <Button variant="ghost" size="icon" aria-label={t('a11y.delete')} className="p-0">
                                   <Trash2 className="w-4 h-4" />
                                 </Button>
                               </AlertDialogTrigger>
@@ -499,12 +499,12 @@ function PatientsContent() {
                           <History className="w-4 h-4" />
                         </Link>
                       </Button>
-                      <Button variant="ghost" size="icon" className="p-0" onClick={() => handleEdit(record)}>
+                      <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => handleEdit(record)}>
                         <Pencil className="w-4 h-4" />
                       </Button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button variant="ghost" size="icon" className="p-0">
+                          <Button variant="ghost" size="icon" aria-label={t('a11y.delete')} className="p-0">
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         </AlertDialogTrigger>

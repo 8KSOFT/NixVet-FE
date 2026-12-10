@@ -337,12 +337,12 @@ function ProdutosContent() {
                         <TableCell className="text-right tabular-nums">{p.stock_quantity}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-1">
-                            <Button size="icon" variant="ghost" onClick={() => openEditProduct(p)}>
+                            <Button size="icon" aria-label={t('a11y.edit')} variant="ghost" onClick={() => openEditProduct(p)}>
                               <Pencil className="size-4" />
                             </Button>
                             <AlertDialog>
                               <AlertDialogTrigger asChild>
-                                <Button size="icon" variant="ghost">
+                                <Button size="icon" aria-label={t('a11y.delete')} variant="ghost">
                                   <Trash2 className="size-4" />
                                 </Button>
                               </AlertDialogTrigger>
@@ -415,12 +415,12 @@ function ProdutosContent() {
                     </div>
 
                     <div className="mt-3 flex justify-end gap-1 border-t border-gray-200 pt-2">
-                      <Button size="icon" variant="ghost" onClick={() => openEditProduct(p)}>
+                      <Button size="icon" aria-label={t('a11y.edit')} variant="ghost" onClick={() => openEditProduct(p)}>
                         <Pencil className="size-4" />
                       </Button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button size="icon" variant="ghost">
+                          <Button size="icon" aria-label={t('a11y.delete')} variant="ghost">
                             <Trash2 className="size-4" />
                           </Button>
                         </AlertDialogTrigger>
