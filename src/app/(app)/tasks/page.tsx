@@ -118,7 +118,7 @@ function TasksContent() {
                       <TableCell>{task.task_type}</TableCell>
                       <TableCell>{task.due_date}</TableCell>
                       <TableCell>
-                        <Badge variant={task.status === 'completed' ? 'default' : 'secondary'}>{task.status}</Badge>
+                        <Badge variant={task.status === 'completed' ? 'success' : 'secondary'}>{task.status}</Badge>
                       </TableCell>
                       <TableCell>
                         {task.status !== 'completed' ? (
@@ -154,7 +154,7 @@ function TasksContent() {
                         <p className="truncate text-xs text-muted-foreground">{task.task_type}</p>
                       </div>
                     </div>
-                    <Badge variant={task.status === 'completed' ? 'default' : 'secondary'} className="shrink-0">
+                    <Badge variant={task.status === 'completed' ? 'success' : 'secondary'} className="shrink-0">
                       {task.status}
                     </Badge>
                   </div>

@@ -93,7 +93,7 @@ export function StockEntryDetailDialog({ entryId, onOpenChange, suppliers }: Sto
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <Badge variant={entry.payment_status === 'paid' ? 'default' : 'secondary'}>
+            <Badge variant={entry.payment_status === 'paid' ? 'success' : 'secondary'}>
               {entry.payment_status === 'paid' ? t('settingsProdutos.entries.paid') : t('settingsProdutos.entries.pending')}
             </Badge>
             <Badge variant={entry.status === 'canceled' ? 'destructive' : 'outline'}>

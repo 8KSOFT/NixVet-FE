@@ -190,7 +190,7 @@ export default function AccessControlPermissionsPage() {
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      <Badge variant={r.is_active ? 'default' : 'secondary'}>
+                      <Badge variant={r.is_active ? 'success' : 'secondary'}>
                         {r.is_active ? t('superadminPermissions.active') : t('superadminPermissions.inactive')}
                       </Badge>
                     </TableCell>
@@ -239,7 +239,7 @@ export default function AccessControlPermissionsPage() {
                     <p className="truncate font-medium">{r.name}</p>
                     <p className="truncate font-mono text-xs text-muted-foreground">{r.key}</p>
                   </div>
-                  <Badge variant={r.is_active ? 'default' : 'secondary'} className="shrink-0">
+                  <Badge variant={r.is_active ? 'success' : 'secondary'} className="shrink-0">
                     {r.is_active ? t('superadminPermissions.active') : t('superadminPermissions.inactive')}
                   </Badge>
                 </div>

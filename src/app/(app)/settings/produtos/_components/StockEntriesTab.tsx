@@ -76,7 +76,7 @@ export function StockEntriesTab({ products, suppliers }: StockEntriesTabProps) {
                   <TableCell>{supplierName(entry.supplier_id) ?? '—'}</TableCell>
                   <TableCell>{entry.invoice_number ?? '—'}</TableCell>
                   <TableCell>
-                    <Badge variant={entry.payment_status === 'paid' ? 'default' : 'secondary'}>
+                    <Badge variant={entry.payment_status === 'paid' ? 'success' : 'secondary'}>
                       {entry.payment_status === 'paid'
                         ? t('settingsProdutos.entries.paid')
                         : t('settingsProdutos.entries.pending')}

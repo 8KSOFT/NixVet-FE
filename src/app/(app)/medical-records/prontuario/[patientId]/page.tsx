@@ -691,7 +691,7 @@ function ProntuarioDetailContent() {
                       {t("prontuario.vaccines.appliedOn", { date: dayjs(v.application_date).format("DD/MM/YYYY") })}
                     </span>
                     {v.next_due_date && (
-                      <Badge variant={isUpcoming ? "default" : "secondary"} className={isUpcoming ? "bg-primary text-white" : undefined}>
+                      <Badge variant={isUpcoming ? "success" : "secondary"} className={isUpcoming ? "bg-primary text-white" : undefined}>
                         {t("prontuario.vaccines.nextDose", { date: dayjs(v.next_due_date).format("DD/MM/YYYY") })}
                       </Badge>
                     )}

@@ -212,7 +212,7 @@ export default function AccessControlProfilesPage() {
                           </Badge>
                         </TableCell>
                         <TableCell>
-                          <Badge variant={r.is_active ? 'default' : 'secondary'}>
+                          <Badge variant={r.is_active ? 'success' : 'secondary'}>
                             {r.is_active ? t('settingsAccessProfiles.status.active') : t('settingsAccessProfiles.status.inactive')}
                           </Badge>
                         </TableCell>
@@ -313,7 +313,7 @@ export default function AccessControlProfilesPage() {
                       <Badge variant={r.is_system ? 'secondary' : 'default'}>
                         {r.is_system ? t('settingsAccessProfiles.origin.system') : t('settingsAccessProfiles.origin.custom')}
                       </Badge>
-                      <Badge variant={r.is_active ? 'default' : 'secondary'}>
+                      <Badge variant={r.is_active ? 'success' : 'secondary'}>
                         {r.is_active ? t('settingsAccessProfiles.status.active') : t('settingsAccessProfiles.status.inactive')}
                       </Badge>
                       <span className="text-xs text-muted-foreground">{t('settingsAccessProfiles.permissionsCount', { count: r.permissions.length })}</span>

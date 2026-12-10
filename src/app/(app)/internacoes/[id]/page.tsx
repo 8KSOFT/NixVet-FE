@@ -1114,7 +1114,7 @@ function HospitalizationDetailPageContent() {
           <div className="min-w-0">
             <h1 className="truncate text-lg font-bold sm:text-xl">{h.patient?.name}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <Badge variant={h.status === 'active' ? 'default' : 'secondary'}>
+              <Badge variant={h.status === 'active' ? 'success' : 'secondary'}>
                 {HOSP_STATUS_LABELS[h.status] ?? h.status}
               </Badge>
               {h.status === 'active' && (

@@ -59,6 +59,16 @@
   --border: #e0e6ed;
   /* Divisor/contorno de tabela e cartão um degrau acima de --border (E1). */
   --border-strong: #cbd5e1;
+  /* Estados semânticos (E2): independentes do verde da marca, texto >= 4,5:1
+     sobre o próprio fundo. Para badges, avisos e valores. */
+  --state-success-bg: #e3f7ee;
+  --state-success-fg: #0a7350;
+  --state-warning-bg: #fef3e2;
+  --state-warning-fg: #8a4b06;
+  --state-danger-bg: #fdeef0;
+  --state-danger-fg: #b4394a;
+  --state-info-bg: #eaf1ff;
+  --state-info-fg: #1d4ed8;
   /* A11y (revalidação de design, A1/A3): borda de campo >= 3:1 sobre branco
      (WCAG 1.4.11) e anel de foco na mesma cor de ação. --border segue claro
      para cartões e divisórias. */
@@ -128,6 +138,14 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-state-success-bg: var(--state-success-bg);
+  --color-state-success-fg: var(--state-success-fg);
+  --color-state-warning-bg: var(--state-warning-bg);
+  --color-state-warning-fg: var(--state-warning-fg);
+  --color-state-danger-bg: var(--state-danger-bg);
+  --color-state-danger-fg: var(--state-danger-fg);
+  --color-state-info-bg: var(--state-info-bg);
+  --color-state-info-fg: var(--state-info-fg);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand-deep: var(--brand-deep);

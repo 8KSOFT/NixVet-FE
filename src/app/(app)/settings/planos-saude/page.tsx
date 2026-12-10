@@ -139,7 +139,7 @@ export default function PlanosSaudePage() {
                       <TableCell>{p.contact_phone ?? p.contact_email ?? '—'}</TableCell>
                       <TableCell className="text-right">{t('settingsPlanosSaude.daysSuffix', { days: p.reimbursement_days })}</TableCell>
                       <TableCell>
-                        <Badge variant={p.active ? 'default' : 'secondary'}>
+                        <Badge variant={p.active ? 'success' : 'secondary'}>
                           {p.active ? t('settingsPlanosSaude.statusActive') : t('settingsPlanosSaude.statusInactive')}
                         </Badge>
                       </TableCell>
@@ -170,7 +170,7 @@ export default function PlanosSaudePage() {
                         <p className="truncate font-medium">{p.name}</p>
                         <p className="text-xs text-muted-foreground">{p.document ?? '—'}</p>
                       </div>
-                      <Badge variant={p.active ? 'default' : 'secondary'} className="shrink-0">
+                      <Badge variant={p.active ? 'success' : 'secondary'} className="shrink-0">
                         {p.active ? t('settingsPlanosSaude.statusActive') : t('settingsPlanosSaude.statusInactive')}
                       </Badge>
                     </div>

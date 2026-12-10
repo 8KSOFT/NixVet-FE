@@ -131,7 +131,7 @@ export default function PagamentosSettingsPage() {
                           )}
                         </TableCell>
                         <TableCell>
-                          <Badge variant={s.active ? 'default' : 'secondary'}>
+                          <Badge variant={s.active ? 'success' : 'secondary'}>
                             {s.active ? t('settingsPagamentos.active') : t('settingsPagamentos.inactive')}
                           </Badge>
                         </TableCell>
@@ -194,7 +194,7 @@ export default function PagamentosSettingsPage() {
                     <div key={s.id} className="rounded-lg border border-border-strong p-3">
                       <div className="flex items-start justify-between gap-2">
                         <p className="font-medium">{METHOD_LABELS[s.method] ?? s.method}</p>
-                        <Badge variant={s.active ? 'default' : 'secondary'} className="shrink-0">
+                        <Badge variant={s.active ? 'success' : 'secondary'} className="shrink-0">
                           {s.active ? t('settingsPagamentos.active') : t('settingsPagamentos.inactive')}
                         </Badge>
                       </div>
