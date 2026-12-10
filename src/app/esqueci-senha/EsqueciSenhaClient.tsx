@@ -186,7 +186,7 @@ export default function EsqueciSenhaClient() {
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 placeholder="000000"
-                className=""
+               
                 required
               />
             </div>

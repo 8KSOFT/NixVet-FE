@@ -508,7 +508,7 @@ export default function WhatsAppPage() {
                     key={c.id}
                     className={cn(
                       'flex cursor-pointer flex-col gap-1.25 rounded-wa border px-3.5 py-3 transition-colors duration-150',
-                      selected ? 'border-wa-brand-500 bg-wa-brand-50' : 'border-transparent hover:bg-wa-line-2',
+                      selected ? 'border-primary bg-wa-brand-50' : 'border-transparent hover:bg-wa-line-2',
                     )}
                     onClick={() => selectConversation(c.id)}
                   >
@@ -748,7 +748,7 @@ export default function WhatsAppPage() {
                     value={sendText}
                     onChange={(e) => setSendText(e.target.value)}
                     placeholder="Digite a mensagem..."
-                    className="min-h-9 max-h-30 flex-1 resize-none rounded-xl border-wa-line px-3 py-2 text-sm shadow-none placeholder:text-wa-ink-3 focus-visible:ring-wa-brand-500/25 lg:min-h-10.5 lg:rounded-full lg:px-4.5 lg:py-2.75"
+                    className="min-h-9 max-h-30 flex-1 resize-none rounded-xl border-wa-line px-3 py-2 text-sm shadow-none placeholder:text-wa-ink-3 focus-visible:ring-primary/25 lg:min-h-10.5 lg:rounded-full lg:px-4.5 lg:py-2.75"
                     rows={1}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && !e.shiftKey) {

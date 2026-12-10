@@ -98,7 +98,7 @@ export const HeaderComponent = ({ width, height }: HeaderComponentProps) => {
       <div className={`${logoWrapperClassName}`}>
         <LogoColored width={logoSize.width} height={logoSize.height} />
       </div>
-      <div className="">
+      <div>
         <Button asChild size="lg" className={buttonClassName}>
           <Link href="/login">
             <span className={buttonTextClassName}>

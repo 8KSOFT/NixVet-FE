@@ -281,7 +281,7 @@ function IconInput({
   return (
     <div
       className={cn(
-        'flex items-center gap-2.5 rounded-wa border-[1.5px] border-input bg-[#fbfcfb] px-3.5 py-3 transition-colors focus-within:border-wa-brand-500 focus-within:bg-white focus-within:shadow-[0_0_0_3px_var(--wa-brand-50)]',
+        'flex items-center gap-2.5 rounded-wa border-[1.5px] border-input bg-[#fbfcfb] px-3.5 py-3 transition-colors focus-within:border-primary focus-within:bg-white focus-within:shadow-[0_0_0_3px_var(--wa-brand-50)]',
         wrapperClassName,
       )}
     >
@@ -1046,7 +1046,7 @@ export default function RegisterClient() {
                       <div
                         className={cn(
                           'rounded-wa border-[1.5px] px-4 py-3.5 transition-colors',
-                          worksSaturday ? 'border-wa-brand-500 bg-wa-brand-50' : 'border-wa-line bg-[#fbfcfb]',
+                          worksSaturday ? 'border-primary bg-wa-brand-50' : 'border-wa-line bg-[#fbfcfb]',
                         )}
                       >
                         <div className="flex items-center justify-between">
@@ -1075,7 +1075,7 @@ export default function RegisterClient() {
                       <div
                         className={cn(
                           'rounded-wa border-[1.5px] px-4 py-3.5 transition-colors',
-                          worksSunday ? 'border-wa-brand-500 bg-wa-brand-50' : 'border-wa-line bg-[#fbfcfb]',
+                          worksSunday ? 'border-primary bg-wa-brand-50' : 'border-wa-line bg-[#fbfcfb]',
                         )}
                       >
                         <div className="flex items-center justify-between">

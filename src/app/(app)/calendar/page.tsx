@@ -1600,7 +1600,7 @@ function CalendarContent() {
             />
           </div>
           <div className="space-y-2">
-            <Label className="">{t('calendar.appointmentDialog.priceLabel', { symbol: currencySymbol })}</Label>
+            <Label>{t('calendar.appointmentDialog.priceLabel', { symbol: currencySymbol })}</Label>
             <Input
               type="number"
               step="0.01"
