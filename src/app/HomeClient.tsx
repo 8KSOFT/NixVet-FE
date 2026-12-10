@@ -76,7 +76,7 @@ export default function HomeClient() {
               </span>
             </RevealOnScroll>
             <RevealOnScroll>
-              <h1 className="flex flex-col font-black text-white mb-6 text-5xl md:text-7xl sm:text-6xl tracking-wide leading-thight">
+              <h1 className="flex flex-col font-bold text-white mb-6 text-5xl md:text-7xl sm:text-6xl leading-thight">
                 {t('landing.h1a')} <p>{t('landing.h1b')}</p>
                 <span className="text-white/65 bg-clip-text">
                   {t('landing.h1c')} <p>{t('landing.h1d')}</p>
@@ -149,12 +149,12 @@ export default function HomeClient() {
 
             <RevealOnScroll delayClassName="motion-safe:[transition-delay:140ms]">
               {isTinyScreen ? (
-                <h2 className="text-white font-extralight text-[22px]">
+                <h2 className="text-white font-normal text-[22px]">
                   <span>{t('landing.sub1')}</span>
                   <p>{t('landing.sub2')}</p>
                 </h2>
               ) : (
-                <h2 className="text-white font-extralight text-[25px] lg:text-[25px] md:text-[20px] sm:text-[18px]">
+                <h2 className="text-white font-normal text-[25px] lg:text-[25px] md:text-[20px] sm:text-[18px]">
                   <span>{t('landing.sub1')}</span>
                   <p>{t('landing.sub2')}</p>
                 </h2>
@@ -237,7 +237,7 @@ export default function HomeClient() {
                                 {t(`landing.features.${feature.key}.title`)}
                               </h4>
                             </div>
-                            <p className="mb-4 text-[15px] leading-relaxed text-gray-500">
+                            <p className="mb-4 text-[15px] leading-relaxed text-muted-foreground">
                               {t(`landing.features.${feature.key}.description`)}
                             </p>
                             <ul className="flex flex-wrap gap-2">
@@ -255,7 +255,7 @@ export default function HomeClient() {
                           </div>
                           <div className="w-full shrink-0 rounded-xl border border-border bg-white p-4 shadow-sm sm:w-55">
                             <div className="mb-3 flex items-center justify-between">
-                              <span className="text-[11px] font-bold tracking-wide text-brand-deep-dark uppercase">
+                              <span className="text-xs font-bold text-brand-deep-dark ">
                                 {t('landing.docFile')}
                               </span>
                               <FileSignature className="size-4 text-primary" />
@@ -265,8 +265,8 @@ export default function HomeClient() {
                               <div className="h-2 w-3/5 rounded-full bg-border" />
                               <div className="h-2 w-2/3 rounded-full bg-border" />
                             </div>
-                            <div className="flex w-fit items-center gap-1.5 rounded-full bg-[#eef7f3] px-2.5 py-1 text-[11px] font-semibold text-brand-deep-dark">
-                              <CheckCircle2 className="size-3.5 text-brand-deep" /> {t('landing.signed')}
+                            <div className="flex w-fit items-center gap-1.5 rounded-full bg-[#eef7f3] px-2.5 py-1 text-xs font-semibold text-brand-deep-dark">
+                              <CheckCircle2 className="size-3.5 text-primary" /> {t('landing.signed')}
                             </div>
                           </div>
                         </div>
@@ -280,7 +280,7 @@ export default function HomeClient() {
                               {t(`landing.features.${feature.key}.title`)}
                             </h4>
                           </div>
-                          <p className="text-[15px] leading-relaxed text-gray-500">
+                          <p className="text-[15px] leading-relaxed text-muted-foreground">
                             {t(`landing.features.${feature.key}.description`)}
                           </p>
                         </>
@@ -312,10 +312,10 @@ export default function HomeClient() {
       <section id="demo" className="relative w-full bg-[#eef7f3] px-4 py-20 lg:px-6">
         <div className="mx-auto max-w-6xl">
           <RevealOnScroll className="mx-auto mb-12 max-w-2xl text-center">
-            <span className="mb-2.5 block text-[13px] font-bold tracking-wider text-brand-deep-dark uppercase">
+            <span className="mb-2.5 block text-[13px] font-bold text-brand-deep-dark ">
               {t('landing.tourKicker')}
             </span>
-            <h2 className="text-brand-deep-dark text-[32px] font-black leading-tight lg:text-[42px] md:text-[36px]">
+            <h2 className="text-brand-deep-dark text-[32px] font-bold leading-tight lg:text-[42px] md:text-[36px]">
               {t('landing.tourTitle')}
             </h2>
             <p className="mt-4 text-[16px] text-[#565656] lg:text-[18px]">
@@ -333,10 +333,10 @@ export default function HomeClient() {
       <section className="relative w-full bg-white px-4 py-20 lg:px-6">
         <div className="mx-auto max-w-4xl">
           <RevealOnScroll className="mx-auto mb-12 max-w-2xl text-center">
-            <span className="mb-2.5 block text-[13px] font-bold tracking-wider text-brand-deep-dark uppercase">
+            <span className="mb-2.5 block text-[13px] font-bold text-brand-deep-dark ">
               {t('landing.roi.kicker')}
             </span>
-            <h2 className="text-brand-deep-dark text-[32px] font-black leading-tight lg:text-[42px] md:text-[36px]">
+            <h2 className="text-brand-deep-dark text-[32px] font-bold leading-tight lg:text-[42px] md:text-[36px]">
               {t('landing.roi.title')}
             </h2>
           </RevealOnScroll>
@@ -360,10 +360,10 @@ export default function HomeClient() {
                 <div className="border-t border-brand-deep/10 p-4 text-[14px] font-semibold text-brand-deep-dark sm:text-inherit">
                   {t(`landing.roi.rows.${row}.task`)}
                 </div>
-                <div className="border-t border-brand-deep/10 p-4 text-[14px] leading-relaxed text-gray-500">
+                <div className="border-t border-brand-deep/10 p-4 text-[14px] leading-relaxed text-muted-foreground">
                   {t(`landing.roi.rows.${row}.before`)}
                 </div>
-                <div className="border-t border-brand-deep/10 border-l-2 border-l-brand-deep/40 bg-brand-deep/5 p-4 text-[14px] leading-relaxed font-semibold text-brand-deep">
+                <div className="border-t border-brand-deep/10 border-l-2 border-l-brand-deep/40 bg-brand-deep/5 p-4 text-[14px] leading-relaxed font-semibold text-primary">
                   {t(`landing.roi.rows.${row}.after`)}
                 </div>
               </div>
@@ -383,7 +383,7 @@ export default function HomeClient() {
       <section id="planos" className="relative w-full py-20 px-4 lg:px-6 bg-white">
         <div className="mx-auto max-w-6xl">
           <RevealOnScroll className="mx-auto mb-14 max-w-2xl text-center">
-            <h2 className="text-brand-deep-dark text-[32px] font-black leading-tight lg:text-[48px] md:text-[38px]">
+            <h2 className="text-brand-deep-dark text-[32px] font-bold leading-tight lg:text-[48px] md:text-[38px]">
               {t('landing.plans.title')}
             </h2>
             <p className="mt-4 text-[16px] text-[#565656] lg:text-[20px]">
@@ -412,17 +412,17 @@ export default function HomeClient() {
                   )}
                   <CardContent className="flex h-full flex-col p-0">
                     <h3 className="text-xl font-semibold text-brand-deep-dark">{planText(plan).name}</h3>
-                    <p className="mt-1 text-sm text-gray-500">{planText(plan).tagline}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{planText(plan).tagline}</p>
                     <div className="mt-4 flex items-end gap-1">
                       <span className="text-4xl font-bold text-brand-deep-dark">
                         R${plan.price}
                       </span>
-                      <span className="mb-1 text-sm text-gray-500">{t('billingUpgrade.perMonth')}</span>
+                      <span className="mb-1 text-sm text-muted-foreground">{t('billingUpgrade.perMonth')}</span>
                     </div>
                     <ul className="mt-6 flex-1 space-y-2.5">
                       {planText(plan).features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2 text-sm text-gray-600">
-                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-deep" />
+                        <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
+                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
                           {feature}
                         </li>
                       ))}
@@ -449,10 +449,10 @@ export default function HomeClient() {
       <section id="faq" className="relative w-full bg-white px-4 py-20 lg:px-6">
         <div className="mx-auto max-w-3xl">
           <RevealOnScroll className="mx-auto mb-12 max-w-2xl text-center">
-            <span className="mb-2.5 block text-[13px] font-bold tracking-wider text-brand-deep-dark uppercase">
+            <span className="mb-2.5 block text-[13px] font-bold text-brand-deep-dark ">
               {t('landing.faq.kicker')}
             </span>
-            <h2 className="text-brand-deep-dark text-[32px] font-black leading-tight lg:text-[42px] md:text-[36px]">
+            <h2 className="text-brand-deep-dark text-[32px] font-bold leading-tight lg:text-[42px] md:text-[36px]">
               {t('landing.faq.title')}
             </h2>
           </RevealOnScroll>
@@ -467,12 +467,12 @@ export default function HomeClient() {
       <section className="py-20 px-0 lg:px-6">
         <div className="relative flex flex-col items-center mx-auto max-w-5xl overflow-hiddenc px-2 py-12 text-center lg:p-12">
           <RevealOnScroll>
-            <h2 className="text-brand-deep mb-6 text-[32px] font-black relative word-spacing-wide leading-tight lg:text-[60px] md:text-[42px] sm:text-[32px] ">
+            <h2 className="text-primary mb-6 text-[32px] font-bold relative word-spacing-wide leading-tight lg:text-[60px] md:text-[42px] sm:text-[32px] ">
               <div>
                 {t(isMobile ? 'landing.ctaSection.titleMobile' : 'landing.ctaSection.titleDesktop')
                   .split('\n')
                   .map((line: string) => (
-                    <p key={line} className={line.startsWith('<hl>') ? 'text-brand-deep' : 'text-[#565656]'}>
+                    <p key={line} className={line.startsWith('<hl>') ? 'text-primary' : 'text-[#565656]'}>
                       {line.replace(/<\/?hl>/g, '')}
                     </p>
                   ))}

@@ -6,11 +6,11 @@ import { cn } from '@/lib/utils';
 
 const COR: Record<Situacao, string> = {
   ISSUED: 'text-green-700',
-  PROCESSING: 'text-slate-500',
-  AWAITING: 'text-slate-500',
+  PROCESSING: 'text-muted-foreground',
+  AWAITING: 'text-muted-foreground',
   ERROR: 'text-red-600',
   NOT_REQUESTED: 'text-amber-700',
-  CANCELLED: 'text-slate-400',
+  CANCELLED: 'text-muted-foreground',
 };
 
 /**
@@ -35,7 +35,7 @@ export function SituacaoNfse({
       <p className={cn('text-xs font-medium', COR[conhecida])}>
         {t(`settingsBilling.nfseStatus.${conhecida}`)}
       </p>
-      {mostraDetalhe && <p className="mt-0.5 max-w-md text-xs text-slate-500">{detalhe}</p>}
+      {mostraDetalhe && <p className="mt-0.5 max-w-md text-xs text-muted-foreground">{detalhe}</p>}
     </div>
   );
 }

@@ -348,7 +348,7 @@ function TeamContent() {
           <Loader2 className="w-6 h-6 animate-spin text-primary" />
         </div>
       ) : users.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('team.empty')}
         </div>
       ) : (

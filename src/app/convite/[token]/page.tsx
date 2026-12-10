@@ -70,8 +70,8 @@ export default function AcceptInvitePage() {
           </div>
         ) : isError || !preview ? (
           <div className="py-8 text-center">
-            <h1 className="text-lg font-bold text-slate-900">{t('acceptInvite.invalidTitle')}</h1>
-            <p className="mt-2 text-sm text-slate-500">
+            <h1 className="text-lg font-bold text-foreground">{t('acceptInvite.invalidTitle')}</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
               {t('acceptInvite.invalidHint')}
             </p>
             <Link href="/login" className="mt-4 inline-block text-sm font-semibold text-primary underline">
@@ -81,8 +81,8 @@ export default function AcceptInvitePage() {
         ) : (
           <>
             <div className="mb-6 text-center">
-              <h1 className="text-lg font-bold text-slate-900">{t('acceptInvite.welcome', { name: preview.name })}</h1>
-              <p className="mt-1 text-sm text-slate-500">
+              <h1 className="text-lg font-bold text-foreground">{t('acceptInvite.welcome', { name: preview.name })}</h1>
+              <p className="mt-1 text-sm text-muted-foreground">
                 <Trans i18nKey="acceptInvite.invited" values={{ clinic: preview.clinicName }} components={{ b: <strong /> }} />
               </p>
               <p className="mt-1 text-xs text-muted-foreground">{preview.email}</p>

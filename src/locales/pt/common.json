@@ -4550,5 +4550,20 @@
       "appliedWithFailures_other": "{{count}} assinaturas recusaram a configuração. Veja os motivos abaixo.",
       "applyError": "Não foi possível aplicar a configuração."
     }
+  },
+  "a11y": {
+    "edit": "Editar",
+    "delete": "Excluir",
+    "back": "Voltar",
+    "copy": "Copiar",
+    "deactivate": "Desativar",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "increase": "Aumentar quantidade",
+    "decrease": "Diminuir quantidade",
+    "close": "Fechar",
+    "search": "Buscar",
+    "remove": "Remover",
+    "skipToContent": "Ir para o conteúdo"
   }
 }

@@ -936,7 +936,7 @@ export default function DashboardLayout({
             >
               <Search className="size-4 shrink-0" />
               <span className="flex-1 text-left text-[13.5px]">{t("shared.search")}</span>
-              <kbd className="rounded-[5px] border border-wa-line bg-white px-1.5 py-0.5 text-[11px] font-semibold text-wa-ink-2">
+              <kbd className="rounded-[5px] border border-wa-line bg-white px-1.5 py-0.5 text-xs font-semibold text-wa-ink-2">
                 Ctrl+K
               </kbd>
             </button>

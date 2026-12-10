@@ -82,7 +82,7 @@ function TasksContent() {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-8">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">{t('tasks.title')}</h1>
+        <h1 className="text-2xl font-bold flex items-center gap-2">{t('tasks.title')}</h1>
         <Button onClick={() => setModalOpen(true)} className="w-full bg-primary sm:w-auto">
           <Plus className="w-4 h-4 mr-2" /> {t('tasks.new')}
         </Button>
@@ -93,7 +93,7 @@ function TasksContent() {
             <Loader2 className="w-6 h-6 animate-spin text-primary" />
           </div>
         ) : list.length === 0 ? (
-          <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
             {t('tasks.empty')}
           </div>
         ) : (
@@ -102,7 +102,7 @@ function TasksContent() {
             <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('tasks.colPatient')}</TableHead>
                     <TableHead>{t('tasks.colType')}</TableHead>
                     <TableHead>{t('tasks.colDue')}</TableHead>

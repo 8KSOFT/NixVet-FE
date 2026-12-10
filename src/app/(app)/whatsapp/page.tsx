@@ -442,7 +442,7 @@ export default function WhatsAppPage() {
         <h1 className="m-0 flex items-center gap-2 text-[22px] font-bold text-wa-ink">
           <MessageSquare className="size-5.5 text-wa-brand-600" /> WhatsApp
         </h1>
-        <span className="ml-auto text-[11px] text-wa-ink-3">
+        <span className="ml-auto text-xs text-wa-ink-3">
           {t('whatsapp.refresh', { seconds: WHATSAPP_REFRESH_MS / 1000 })}
         </span>
       </div>
@@ -533,7 +533,7 @@ export default function WhatsAppPage() {
                     {c.classification && (
                       <div className="flex flex-wrap items-center gap-2">
                         <ClassificationBadge classification={c.classification} />
-                        {c.closed_by && <span className="text-[11px] text-wa-ink-3">{t('whatsapp.byUser', { name: c.closed_by })}</span>}
+                        {c.closed_by && <span className="text-xs text-wa-ink-3">{t('whatsapp.byUser', { name: c.closed_by })}</span>}
                       </div>
                     )}
                   </div>

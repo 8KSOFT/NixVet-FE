@@ -151,26 +151,26 @@ export default function BillingSettingsPage() {
 
       {/* Planos: escolher e pagar sem sair da tela */}
       <div>
-        <h2 className="mb-1 text-base font-semibold text-slate-800">{t('settingsBilling.plansTitle')}</h2>
-        <p className="mb-3 text-xs text-slate-500">{t('settingsBilling.plansDescription')}</p>
+        <h2 className="mb-1 text-base font-semibold text-foreground">{t('settingsBilling.plansTitle')}</h2>
+        <p className="mb-3 text-xs text-muted-foreground">{t('settingsBilling.plansDescription')}</p>
         <CentralDePlano />
       </div>
 
       {/* Invoices */}
       {podeGerir && (
         <div>
-          <h2 className="mb-3 text-base font-semibold text-slate-800">{t('settingsBilling.invoicesTitle')}</h2>
-          <p className="text-xs text-slate-500 mb-3">
+          <h2 className="mb-3 text-base font-semibold text-foreground">{t('settingsBilling.invoicesTitle')}</h2>
+          <p className="text-xs text-muted-foreground mb-3">
             {t('settingsBilling.invoicesDescription')}
           </p>
           {loadingInvoices ? (
-            <div className="flex items-center gap-2 text-sm text-slate-400">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Loader2 className="size-4 animate-spin" /> {t('settingsBilling.loading')}
             </div>
           ) : invoices.length === 0 ? (
             <Card className="flex flex-col items-center gap-2 p-8 text-center">
               <FileText className="size-8 text-slate-200" />
-              <p className="text-sm text-slate-400">{t('settingsBilling.noInvoices')}</p>
+              <p className="text-sm text-muted-foreground">{t('settingsBilling.noInvoices')}</p>
             </Card>
           ) : (
             <Card className="divide-y overflow-hidden">
@@ -179,13 +179,13 @@ export default function BillingSettingsPage() {
                 return (
                   <div key={i} className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="text-sm font-medium text-slate-800">
+                      <p className="text-sm font-medium text-foreground">
                         {new Date(inv.date).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}
                       </p>
                       <SituacaoNfse status={inv.status} detalhe={inv.statusDetail} />
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="text-sm font-semibold text-slate-700">
+                      <span className="text-sm font-semibold text-foreground">
                         {fmt(inv.value)}
                       </span>
                       {hasNfse ? (

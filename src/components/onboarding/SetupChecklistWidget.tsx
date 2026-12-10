@@ -159,7 +159,7 @@ function CelebrationOverlay({ items, onComplete }: { items: ChecklistItem[]; onC
               />
               <span className="absolute text-xl font-bold text-white">100%</span>
             </div>
-            <p className="text-lg font-extrabold text-wa-ink">{t('setupChecklist.allSet')}</p>
+            <p className="text-lg font-bold text-wa-ink">{t('setupChecklist.allSet')}</p>
             <p className="text-sm text-wa-ink-2">{t('setupChecklist.clinicDone')}</p>
           </div>
         )}
@@ -439,13 +439,13 @@ export function SetupChecklistWidget() {
   const panel = (
     <div className="mb-3 flex items-center justify-between">
       <div>
-        <h3 className="text-sm font-bold text-slate-900">{t('setupChecklist.panelTitle', { percent })}</h3>
-        <p className="text-xs text-slate-500">Opcional, mas ajuda a aproveitar tudo do NixVet.</p>
+        <h3 className="text-sm font-bold text-foreground">{t('setupChecklist.panelTitle', { percent })}</h3>
+        <p className="text-xs text-muted-foreground">Opcional, mas ajuda a aproveitar tudo do NixVet.</p>
       </div>
       <button
         type="button"
         onClick={handleDismiss}
-        className="text-slate-400 hover:text-slate-600"
+        className="text-muted-foreground hover:text-muted-foreground"
         aria-label={t('setupChecklist.dismissAria')}
         title={t('setupChecklist.dismissTitle')}
       >

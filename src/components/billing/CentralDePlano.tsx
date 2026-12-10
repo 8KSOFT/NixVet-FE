@@ -55,7 +55,7 @@ export function CentralDePlano() {
                 <div>
                   <h3 className="text-lg font-semibold text-foreground">{texto.name}</h3>
                   <p className="mt-1">
-                    <span className="text-3xl font-extrabold text-foreground">R${plan.price}</span>
+                    <span className="text-3xl font-bold text-foreground">R${plan.price}</span>
                     <span className="text-sm text-muted-foreground">{t('billingUpgrade.perMonth')}</span>
                   </p>
                 </div>

@@ -166,7 +166,7 @@ function OnboardingTransition({ onDone }: { onDone: () => void }) {
           <div className="flex size-18 items-center justify-center rounded-full bg-white/12">
             <CheckCircle2 className="size-9" strokeWidth={1.75} />
           </div>
-          <p className="text-2xl font-extrabold">{t('register.transition.ready')}</p>
+          <p className="text-2xl font-bold">{t('register.transition.ready')}</p>
           <p className="text-sm text-white/80">{t('register.transition.platformReady')}</p>
         </div>
       )}
@@ -729,7 +729,7 @@ export default function RegisterClient() {
                 <Check className="size-3.25" strokeWidth={3} />
                 {t('register.left.badge')}
               </div>
-              <h1 className="text-[32px] font-extrabold leading-[1.15] tracking-[-0.02em]">
+              <h1 className="text-[32px] font-bold leading-[1.15] ">
                 {t('register.left.title')}
               </h1>
               <p className="mt-3 max-w-75 text-[14.5px] leading-relaxed text-white/80">
@@ -773,7 +773,7 @@ export default function RegisterClient() {
                 {/* ── Step 1: Clínica ── */}
                 {step === 1 && (
                   <div className="flex flex-1 flex-col">
-                    <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">{t('register.step1.title')}</h2>
+                    <h2 className="text-[23px] font-bold text-wa-ink">{t('register.step1.title')}</h2>
                     <p className="mt-1.5 text-sm leading-normal text-wa-ink-2">{t('register.step1.subtitle')}</p>
 
                     <div className="mt-7 flex flex-col gap-5">
@@ -816,7 +816,7 @@ export default function RegisterClient() {
                 {/* ── Step 2: Responsável ── */}
                 {step === 2 && (
                   <div className="flex flex-1 flex-col">
-                    <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">{t('register.step2.title')}</h2>
+                    <h2 className="text-[23px] font-bold text-wa-ink">{t('register.step2.title')}</h2>
                     <p className="mt-1.5 text-sm leading-normal text-wa-ink-2">{t('register.step2.subtitle')}</p>
 
                     <div className="mt-7 flex flex-col gap-5">
@@ -889,7 +889,7 @@ export default function RegisterClient() {
                 {/* ── Step 3: Dados fiscais ── */}
                 {step === 3 && (
                   <div className="flex flex-1 flex-col">
-                    <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">{t('register.step3.title')}</h2>
+                    <h2 className="text-[23px] font-bold text-wa-ink">{t('register.step3.title')}</h2>
                     <p className="mt-1.5 text-sm leading-normal text-wa-ink-2">
                       {t('register.step3.subtitle')}
                     </p>
@@ -1007,7 +1007,7 @@ export default function RegisterClient() {
                 {/* ── Step 4: Horário de funcionamento ── */}
                 {step === 4 && (
                   <div className="flex flex-1 flex-col">
-                    <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">{t('register.step4.title')}</h2>
+                    <h2 className="text-[23px] font-bold text-wa-ink">{t('register.step4.title')}</h2>
                     <p className="mt-1.5 text-sm leading-normal text-wa-ink-2">
                       {t('register.step4.subtitle')}
                     </p>
@@ -1117,7 +1117,7 @@ export default function RegisterClient() {
                 {/* ── Step 5: Tipos de atendimento ── */}
                 {step === 5 && (
                   <div className="flex flex-1 flex-col">
-                    <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">{t('register.step5.title')}</h2>
+                    <h2 className="text-[23px] font-bold text-wa-ink">{t('register.step5.title')}</h2>
                     <p className="mt-1.5 text-sm leading-normal text-wa-ink-2">
                       {t('register.step5.subtitle')}
                     </p>
@@ -1169,7 +1169,7 @@ export default function RegisterClient() {
                       <div className="mx-auto mb-4.5 flex size-16 items-center justify-center rounded-2xl bg-wa-brand-50">
                         <ClipboardCheck className="size-7.5 text-wa-brand-600" />
                       </div>
-                      <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">{t('register.step6.title')}</h2>
+                      <h2 className="text-[23px] font-bold text-wa-ink">{t('register.step6.title')}</h2>
                       <p className="mx-auto mt-2.5 text-sm leading-normal text-wa-ink-2">
                         {t('register.step6.text')}
                       </p>

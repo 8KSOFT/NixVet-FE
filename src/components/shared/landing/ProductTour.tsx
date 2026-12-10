@@ -92,7 +92,7 @@ function TourShots({ tab, url, shots }: { tab: string; url: string; shots: TourS
             type="button"
             onClick={() => setIndex((i) => (i - 1 + shots.length) % shots.length)}
             aria-label={t('landing.tour.prev')}
-            className="absolute inset-y-0 left-1.5 z-10 my-auto flex size-10 items-center justify-center rounded-full border border-border bg-white/90 text-gray-600 shadow-md backdrop-blur-sm transition-colors hover:bg-white sm:left-3"
+            className="absolute inset-y-0 left-1.5 z-10 my-auto flex size-10 items-center justify-center rounded-full border border-border bg-white/90 text-muted-foreground shadow-md backdrop-blur-sm transition-colors hover:bg-white sm:left-3"
           >
             <ChevronLeft className="size-5" />
           </button>
@@ -100,7 +100,7 @@ function TourShots({ tab, url, shots }: { tab: string; url: string; shots: TourS
             type="button"
             onClick={() => setIndex((i) => (i + 1) % shots.length)}
             aria-label={t('landing.tour.next')}
-            className="absolute inset-y-0 right-1.5 z-10 my-auto flex size-10 items-center justify-center rounded-full border border-border bg-white/90 text-gray-600 shadow-md backdrop-blur-sm transition-colors hover:bg-white sm:right-3"
+            className="absolute inset-y-0 right-1.5 z-10 my-auto flex size-10 items-center justify-center rounded-full border border-border bg-white/90 text-muted-foreground shadow-md backdrop-blur-sm transition-colors hover:bg-white sm:right-3"
           >
             <ChevronRight className="size-5" />
           </button>

@@ -331,7 +331,7 @@ export default function VerificarPage() {
                       <p className="text-xs text-muted-foreground">{med.usage_description}</p>
                     )}
                     {med.continuous_use && (
-                      <span className="mt-1 inline-block rounded bg-red-50 px-1.5 py-0.5 text-[10px] font-semibold text-red-600">
+                      <span className="mt-1 inline-block rounded bg-red-50 px-1.5 py-0.5 text-xs font-semibold text-red-600">
                         {t('verify.continuous')}
                       </span>
                     )}
@@ -359,14 +359,14 @@ export default function VerificarPage() {
             )}
 
             {data.level === 1 && (
-              <p className="text-center text-xs text-slate-400">
+              <p className="text-center text-xs text-slate-500">
                 {t('verify.isPatient')}
               </p>
             )}
           </div>
         )}
 
-        <p className="pt-2 text-center text-[11px] text-slate-400">
+        <p className="pt-2 text-center text-xs text-slate-500">
           {t('verify.footer')}
         </p>
       </div>

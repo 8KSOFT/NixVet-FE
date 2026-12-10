@@ -427,7 +427,7 @@ export default function SuperadminClinicsPage() {
             <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t("superadminClinics.cols.clinic")}</TableHead>
                     <TableHead>{t("superadminClinics.cols.code")}</TableHead>
                     <TableHead>{t("superadminClinics.cols.admin")}</TableHead>
@@ -528,7 +528,7 @@ export default function SuperadminClinicsPage() {
             {/* Mobile: cards */}
             <div className="space-y-3 md:hidden">
               {rows.length === 0 ? (
-                <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+                <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
                   {t("superadminClinics.emptyList")}
                 </div>
               ) : (
