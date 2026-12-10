@@ -105,16 +105,16 @@ export default function SettingsMaterialsPage() {
               <Loader2 className="w-6 h-6 animate-spin text-primary" />
             </div>
           ) : list.length === 0 ? (
-            <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
               {t('settingsMaterials.emptyState')}
             </div>
           ) : (
             <div>
               {/* Desktop / tablet: tabela */}
-              <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+              <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsMaterials.nameColumn')}</TableHead>
                     <TableHead className="text-right">{t('settingsMaterials.costColumn')}</TableHead>
                     <TableHead className="text-right">{t('settingsMaterials.saleColumn')}</TableHead>
@@ -124,7 +124,7 @@ export default function SettingsMaterialsPage() {
                 </TableHeader>
                 <TableBody>
                   {list.map((r) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={r.id}>
+                    <TableRow className="border-b border-border-strong h-15" key={r.id}>
                       <TableCell>{r.name}</TableCell>
                       <TableCell className="text-right tabular-nums">{fmtBRL(r.cost_price)}</TableCell>
                       <TableCell className="text-right tabular-nums">{fmtBRL(r.private_price)}</TableCell>
@@ -148,7 +148,7 @@ export default function SettingsMaterialsPage() {
               {/* Mobile: cards */}
               <div className="space-y-2 md:hidden">
                 {list.map((r) => (
-                  <div key={r.id} className="rounded-lg border border-gray-300 p-3">
+                  <div key={r.id} className="rounded-lg border border-border-strong p-3">
                     <div className="flex items-start justify-between gap-2">
                       <p className="min-w-0 truncate font-medium">{r.name}</p>
                       <div className="flex shrink-0 items-center gap-2">
@@ -200,7 +200,7 @@ export default function SettingsMaterialsPage() {
             <Button
               type="button"
               variant="outline"
-              className="border border-gray-300"
+              className="border border-border-strong"
               onClick={() => setModalOpen(false)}
             >
               {t('settingsMaterials.cancel')}

@@ -251,7 +251,7 @@ function PrescriptionPreview({
           cinza embaixo — fica com cara de folha de verdade, não de card
           solto. flex-col também deixa o rodapé (vias/QR/assinatura) grudado
           na base via mt-auto, em vez de flutuar logo depois do conteúdo. */}
-      <div className="flex flex-1 flex-col rounded-lg border border-slate-200 bg-white p-8 text-sm shadow-sm">
+      <div className="flex flex-1 flex-col rounded-lg border border-border bg-white p-8 text-sm shadow-sm">
         {/* Cabeçalho */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -259,13 +259,13 @@ function PrescriptionPreview({
               {initials}
             </div>
             <div>
-              <p className="font-bold leading-tight text-slate-900">{clinicName || t('prescriptions.preview.clinicFallback')}</p>
-              <p className="text-xs text-slate-500">{t('prescriptions.preview.clinicSubtitle')}</p>
+              <p className="font-bold leading-tight text-foreground">{clinicName || t('prescriptions.preview.clinicFallback')}</p>
+              <p className="text-xs text-muted-foreground">{t('prescriptions.preview.clinicSubtitle')}</p>
             </div>
           </div>
           <div className="text-right">
-            <p className="font-bold leading-tight text-slate-900">{vetName || '—'}</p>
-            <p className="text-xs text-slate-500">{t('prescriptions.preview.crmvPrefix', { crmv: vetCrmv || 'N/A' })}</p>
+            <p className="font-bold leading-tight text-foreground">{vetName || '—'}</p>
+            <p className="text-xs text-muted-foreground">{t('prescriptions.preview.crmvPrefix', { crmv: vetCrmv || 'N/A' })}</p>
           </div>
         </div>
 
@@ -273,10 +273,10 @@ function PrescriptionPreview({
 
         {/* Título + emissão */}
         <div className="flex items-start justify-between gap-3">
-          <p className="text-2xl font-bold leading-tight text-slate-900">{documentTitle}</p>
+          <p className="text-2xl font-bold leading-tight text-foreground">{documentTitle}</p>
           <div className="shrink-0 text-right text-xs">
-            <p className="text-slate-500">
-              {t('prescriptions.preview.issuedLabel')} <span className="font-semibold text-slate-800">{formattedDate}</span>
+            <p className="text-muted-foreground">
+              {t('prescriptions.preview.issuedLabel')} <span className="font-semibold text-foreground">{formattedDate}</span>
             </p>
           </div>
         </div>
@@ -290,29 +290,29 @@ function PrescriptionPreview({
         </span>
 
         {/* Paciente / Tutor — duas caixas lado a lado, como no documento real */}
-        <div className="mt-4 grid grid-cols-2 divide-x divide-slate-200 rounded-sm border border-slate-200">
+        <div className="mt-4 grid grid-cols-2 divide-x divide-border rounded-sm border border-border">
           <div className="p-3">
-            <p className="text-xs font-bold uppercase tracking-wide text-primary">{t('prescriptions.preview.patientPrefix')}</p>
+            <p className="text-xs font-bold text-primary">{t('prescriptions.preview.patientPrefix')}</p>
             {patient ? (
               <>
-                <p className="mt-0.5 font-bold text-slate-800">{patient.name}</p>
-                {patientDetails && <p className="text-xs text-slate-500">{patientDetails}</p>}
+                <p className="mt-0.5 font-bold text-foreground">{patient.name}</p>
+                {patientDetails && <p className="text-xs text-muted-foreground">{patientDetails}</p>}
               </>
             ) : (
-              <p className="mt-0.5 text-xs italic text-slate-500">{t('prescriptions.preview.selectPatientHint')}</p>
+              <p className="mt-0.5 text-xs italic text-muted-foreground">{t('prescriptions.preview.selectPatientHint')}</p>
             )}
           </div>
           <div className="p-3">
-            <p className="text-xs font-bold uppercase tracking-wide text-primary">{t('prescriptions.preview.tutorPrefix')}</p>
-            <p className="mt-0.5 font-bold text-slate-800">{patient?.tutor?.name || t('prescriptions.preview.noTutor')}</p>
+            <p className="text-xs font-bold text-primary">{t('prescriptions.preview.tutorPrefix')}</p>
+            <p className="mt-0.5 font-bold text-foreground">{patient?.tutor?.name || t('prescriptions.preview.noTutor')}</p>
           </div>
         </div>
 
         {/* Corpo — varia por tipo de prescrição */}
         <div className="mt-5 space-y-3">
-          <p className="font-bold text-slate-900">
+          <p className="font-bold text-foreground">
             {rxHeader}
-            {prescriptionType === 'receita' && <span className="ml-1 font-normal text-slate-500">(Rp.)</span>}
+            {prescriptionType === 'receita' && <span className="ml-1 font-normal text-muted-foreground">(Rp.)</span>}
           </p>
 
           {prescriptionType === 'receita' &&
@@ -325,15 +325,15 @@ function PrescriptionPreview({
                     <div key={i} className="flex items-start gap-2.5">
                       <NumberBadge n={i + 1} />
                       <div className="min-w-0">
-                        <p className="font-bold text-slate-800">{m.name || t('prescriptions.preview.unnamedMedication')}</p>
-                        {line && <p className="text-sm text-slate-600">{line}</p>}
+                        <p className="font-bold text-foreground">{m.name || t('prescriptions.preview.unnamedMedication')}</p>
+                        {line && <p className="text-sm text-muted-foreground">{line}</p>}
                         {m.usage_description && (
-                          <p className="mt-0.5 text-xs text-slate-500">
+                          <p className="mt-0.5 text-xs text-muted-foreground">
                             {t('prescriptions.form.usageDescriptionLabel')}: {m.usage_description}
                           </p>
                         )}
                         {m.observations && (
-                          <p className="mt-0.5 text-xs italic text-slate-500">
+                          <p className="mt-0.5 text-xs italic text-muted-foreground">
                             {t('prescriptions.form.observationsLabel')}: {m.observations}
                           </p>
                         )}
@@ -343,7 +343,7 @@ function PrescriptionPreview({
                 })}
               </div>
             ) : (
-              <p className="text-xs italic text-slate-500">{t('prescriptions.preview.noMedications')}</p>
+              <p className="text-xs italic text-muted-foreground">{t('prescriptions.preview.noMedications')}</p>
             ))}
 
           {prescriptionType === 'vacinas' &&
@@ -352,12 +352,12 @@ function PrescriptionPreview({
                 {vaccines.map((v, i) => (
                   <div key={v} className="flex items-start gap-2.5">
                     <NumberBadge n={i + 1} />
-                    <p className="font-bold text-slate-800">{v}</p>
+                    <p className="font-bold text-foreground">{v}</p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-xs italic text-slate-500">{t('prescriptions.preview.noVaccines')}</p>
+              <p className="text-xs italic text-muted-foreground">{t('prescriptions.preview.noVaccines')}</p>
             ))}
 
           {prescriptionType === 'solicitacao_cirurgia' &&
@@ -366,25 +366,25 @@ function PrescriptionPreview({
                 {procedureNames.map((p, i) => (
                   <div key={p} className="flex items-start gap-2.5">
                     <NumberBadge n={i + 1} />
-                    <p className="font-bold text-slate-800">{p}</p>
+                    <p className="font-bold text-foreground">{p}</p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-xs italic text-slate-500">{t('prescriptions.preview.noProcedures')}</p>
+              <p className="text-xs italic text-muted-foreground">{t('prescriptions.preview.noProcedures')}</p>
             ))}
         </div>
 
         {recommendations && (
-          <div className="mt-4 border-t border-dashed border-slate-200 pt-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <div className="mt-4 border-t border-dashed border-border pt-3">
+            <p className="text-xs font-semibold text-muted-foreground">
               {t('prescriptions.form.generalRecommendationsLabel')}
             </p>
-            <p className="mt-1 text-sm text-slate-700">{recommendations}</p>
+            <p className="mt-1 text-sm text-foreground">{recommendations}</p>
           </div>
         )}
 
-        <div className="mt-auto border-t border-dashed border-slate-200 pt-3 text-center text-xs text-slate-500">
+        <div className="mt-auto border-t border-dashed border-border pt-3 text-center text-xs text-muted-foreground">
           {t('prescriptions.preview.footerNote')}
         </div>
       </div>
@@ -839,7 +839,7 @@ function PrescriptionsContent() {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-8">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">{t('prescriptions.title')}</h1>
+        <h1 className="text-2xl font-bold flex items-center gap-2">{t('prescriptions.title')}</h1>
         <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/70 text-white sm:w-auto">
           <Plus className="w-4 h-4 mr-1" /> {t('prescriptions.newButton')}
         </Button>
@@ -854,16 +854,16 @@ function PrescriptionsContent() {
         // havia prescrições.
         <EstadoErro error={listErrorObj} onRetry={() => refetchList()} mensagem={t('prescriptions.loadError')} />
       ) : prescriptions.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('prescriptions.empty')}
         </div>
       ) : (
         <div>
           {/* Desktop / tablet: tabela */}
-          <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+          <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('prescriptions.table.date')}</TableHead>
                   <TableHead>{t('prescriptions.table.patient')}</TableHead>
                   <TableHead>{t('prescriptions.table.tutor')}</TableHead>
@@ -874,7 +874,7 @@ function PrescriptionsContent() {
               </TableHeader>
               <TableBody>
                 {prescriptions.map((record) => (
-                  <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-gray-300 h-15" key={record.id}>
+                  <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-border-strong h-15" key={record.id}>
                     <TableCell>{new Date(record.createdAt).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>{getPatient(record)?.name ?? '—'}</TableCell>
                     <TableCell>{getTutorName(record)}</TableCell>
@@ -964,7 +964,7 @@ function PrescriptionsContent() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {prescriptions.map((record) => (
-              <div key={record.id} className="rounded-lg border border-gray-300 bg-white p-4">
+              <div key={record.id} className="rounded-lg border border-border-strong bg-white p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{getPatient(record)?.name ?? '—'}</p>
@@ -990,7 +990,7 @@ function PrescriptionsContent() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
+                <div className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2">
                   <Button
                     type="button"
                     variant="ghost"
@@ -1097,7 +1097,7 @@ function PrescriptionsContent() {
             768px+). Em mobile a prévia nem aparece: não vale como aba, não
             sobra espaço nem pro formulário sozinho. */}
         <div className="flex h-full min-h-0 flex-col md:flex-row">
-          <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4 md:w-[58%] md:shrink-0 md:border-r md:border-gray-200">
+          <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4 md:w-[58%] md:shrink-0 md:border-r md:border-border">
             <form id="prescription-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4 md:space-y-6">
           {/* Paciente */}
           <div className="space-y-2">
@@ -1209,7 +1209,7 @@ function PrescriptionsContent() {
               <div className="border rounded-lg divide-y max-h-64 overflow-y-auto bg-background">
                 {COMMON_VACCINES.map((group) => (
                   <div key={group.group}>
-                    <div className="px-4 py-2 bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                    <div className="px-4 py-2 bg-muted/50 text-xs font-semibold text-muted-foreground ">
                       {t(`prescriptions.form.vaccination.groups.${group.groupKey}`)}
                     </div>
                     {group.items.map((vac) => (
@@ -1669,7 +1669,7 @@ function PrescriptionsContent() {
             </form>
           </div>
 
-          <div className="hidden min-h-0 flex-1 flex-col overflow-y-auto bg-slate-50 px-6 py-4 md:flex">
+          <div className="hidden min-h-0 flex-1 flex-col overflow-y-auto bg-muted px-6 py-4 md:flex">
             <PrescriptionPreview
               clinicName={clinicBranding.name}
               vetName={myProfile?.name}

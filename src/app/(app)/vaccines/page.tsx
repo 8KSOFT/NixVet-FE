@@ -42,7 +42,7 @@ function ReminderTable({ data, loading }: { data: VaccineReminder[]; loading: bo
   }
   if (data.length === 0) {
     return (
-      <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+      <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
         {t('vaccines.emptyReminders')}
       </div>
     );
@@ -50,10 +50,10 @@ function ReminderTable({ data, loading }: { data: VaccineReminder[]; loading: bo
   return (
     <>
       {/* Desktop / tablet: tabela */}
-      <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+      <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
         <Table className="min-w-full border-collapse bg-white text-sm">
           <TableHeader>
-            <TableRow className="border-b border-gray-300 h-15">
+            <TableRow className="border-b border-border-strong h-15">
               <TableHead>{t('vaccines.tableHeaderPatient')}</TableHead>
               <TableHead>{t('vaccines.tableHeaderVaccine')}</TableHead>
               <TableHead>{t('vaccines.tableHeaderNextDose')}</TableHead>
@@ -62,7 +62,7 @@ function ReminderTable({ data, loading }: { data: VaccineReminder[]; loading: bo
           </TableHeader>
           <TableBody>
             {data.map((r) => (
-              <TableRow className="border-b border-gray-300 h-15" key={r.id}>
+              <TableRow className="border-b border-border-strong h-15" key={r.id}>
                 <TableCell>{r.patient?.name}</TableCell>
                 <TableCell>{r.vaccine_name}</TableCell>
                 <TableCell>{r.next_due_date}</TableCell>
@@ -76,7 +76,7 @@ function ReminderTable({ data, loading }: { data: VaccineReminder[]; loading: bo
       {/* Mobile: cards */}
       <div className="space-y-3 md:hidden">
         {data.map((r) => (
-          <div key={r.id} className="rounded-lg border border-gray-300 bg-white p-4">
+          <div key={r.id} className="rounded-lg border border-border-strong bg-white p-4">
             <div className="flex items-start justify-between gap-2">
               <p className="truncate font-medium">{r.patient?.name}</p>
               <Badge variant="secondary" className="shrink-0">
@@ -147,7 +147,7 @@ function VaccinesContent() {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-8">
-        <h1 className="text-2xl font-extrabold">{t('vaccines.title')}</h1>
+        <h1 className="text-2xl font-bold">{t('vaccines.title')}</h1>
         <Button onClick={() => setModalOpen(true)} className="w-full bg-primary sm:w-auto">
           <Plus className="w-4 h-4 mr-2" /> {t('vaccines.newButton')}
         </Button>

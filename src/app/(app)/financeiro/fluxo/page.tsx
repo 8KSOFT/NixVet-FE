@@ -176,32 +176,32 @@ export default function FluxoCaixaPage() {
           ) : (
             <>
               {/* Desktop: tabela de 5 colunas */}
-              <div className="hidden overflow-x-auto rounded-lg border border-slate-200 md:block">
+              <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
                 <Table className="min-w-full text-sm">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroFluxo.columnDate')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroFluxo.columnInflows')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroFluxo.columnOutflows')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroFluxo.columnNet')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroFluxo.columnCumulativeBalance')}</TableHead>
+                      <TableHead className="px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroFluxo.columnDate')}</TableHead>
+                      <TableHead className="border-l border-border px-3 py-2 text-right text-xs text-muted-foreground">{t('financeiroFluxo.columnInflows')}</TableHead>
+                      <TableHead className="border-l border-border px-3 py-2 text-right text-xs text-muted-foreground">{t('financeiroFluxo.columnOutflows')}</TableHead>
+                      <TableHead className="border-l border-border px-3 py-2 text-right text-xs text-muted-foreground">{t('financeiroFluxo.columnNet')}</TableHead>
+                      <TableHead className="border-l border-border px-3 py-2 text-right text-xs text-muted-foreground">{t('financeiroFluxo.columnCumulativeBalance')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {movementDays.map((d) => (
                       <TableRow key={d.date} className={cn(d.cumulative_balance < 0 && 'bg-red-50')}>
-                        <TableCell className="border border-slate-200 px-3 py-2.5 text-slate-600">{fmtDate(d.date)}</TableCell>
-                        <TableCell className="border border-slate-200 px-3 py-2.5 text-right tabular-nums text-green-700">
+                        <TableCell className="border border-border px-3 py-2.5 text-muted-foreground">{fmtDate(d.date)}</TableCell>
+                        <TableCell className="border border-border px-3 py-2.5 text-right tabular-nums text-green-700">
                           {d.inflow > 0 ? fmt(d.inflow) : '—'}
                         </TableCell>
-                        <TableCell className="border border-slate-200 px-3 py-2.5 text-right tabular-nums text-red-700">
+                        <TableCell className="border border-border px-3 py-2.5 text-right tabular-nums text-red-700">
                           {d.outflow > 0 ? fmt(d.outflow) : '—'}
                         </TableCell>
-                        <TableCell className="border border-slate-200 px-3 py-2.5 text-right tabular-nums text-slate-600">{fmt(d.net)}</TableCell>
+                        <TableCell className="border border-border px-3 py-2.5 text-right tabular-nums text-muted-foreground">{fmt(d.net)}</TableCell>
                         <TableCell
                           className={cn(
-                            'border border-slate-200 px-3 py-2.5 text-right font-medium tabular-nums',
-                            d.cumulative_balance < 0 ? 'text-red-700' : 'text-slate-700',
+                            'border border-border px-3 py-2.5 text-right font-medium tabular-nums',
+                            d.cumulative_balance < 0 ? 'text-red-700' : 'text-foreground',
                           )}
                         >
                           {fmt(d.cumulative_balance)}
@@ -219,25 +219,25 @@ export default function FluxoCaixaPage() {
                 {movementDays.map((d) => (
                   <div
                     key={d.date}
-                    className={cn('rounded-lg border border-slate-200 p-3', d.cumulative_balance < 0 && 'bg-red-50')}
+                    className={cn('rounded-lg border border-border p-3', d.cumulative_balance < 0 && 'bg-red-50')}
                   >
-                    <p className="text-sm font-medium text-slate-700">{fmtDate(d.date)}</p>
+                    <p className="text-sm font-medium text-foreground">{fmtDate(d.date)}</p>
                     <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-sm">
                       <div>
-                        <p className="text-xs uppercase tracking-[0.08em] text-slate-500">{t('financeiroFluxo.columnInflows')}</p>
+                        <p className="text-xs text-muted-foreground">{t('financeiroFluxo.columnInflows')}</p>
                         <p className="tabular-nums text-green-700">{d.inflow > 0 ? fmt(d.inflow) : '—'}</p>
                       </div>
                       <div>
-                        <p className="text-xs uppercase tracking-[0.08em] text-slate-500">{t('financeiroFluxo.columnOutflows')}</p>
+                        <p className="text-xs text-muted-foreground">{t('financeiroFluxo.columnOutflows')}</p>
                         <p className="tabular-nums text-red-700">{d.outflow > 0 ? fmt(d.outflow) : '—'}</p>
                       </div>
                       <div>
-                        <p className="text-xs uppercase tracking-[0.08em] text-slate-500">{t('financeiroFluxo.columnNet')}</p>
-                        <p className="tabular-nums text-slate-600">{fmt(d.net)}</p>
+                        <p className="text-xs text-muted-foreground">{t('financeiroFluxo.columnNet')}</p>
+                        <p className="tabular-nums text-muted-foreground">{fmt(d.net)}</p>
                       </div>
                       <div>
-                        <p className="text-xs uppercase tracking-[0.08em] text-slate-500">{t('financeiroFluxo.columnCumulativeBalance')}</p>
-                        <p className={cn('font-medium tabular-nums', d.cumulative_balance < 0 ? 'text-red-700' : 'text-slate-700')}>
+                        <p className="text-xs text-muted-foreground">{t('financeiroFluxo.columnCumulativeBalance')}</p>
+                        <p className={cn('font-medium tabular-nums', d.cumulative_balance < 0 ? 'text-red-700' : 'text-foreground')}>
                           {fmt(d.cumulative_balance)}
                         </p>
                       </div>

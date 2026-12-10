@@ -62,7 +62,7 @@ function severityBadge(
   severityLabels: Record<string, string>,
 ): { color: string; label: string } {
   if (status !== 'active') {
-    return { color: 'bg-gray-200 text-gray-600', label: statusLabels[status] ?? status };
+    return { color: 'bg-slate-200 text-muted-foreground', label: statusLabels[status] ?? status };
   }
   const key = severity ?? 'stable';
   return { color: SEVERITY_STYLES[key] ?? SEVERITY_STYLES.stable, label: severityLabels[key] ?? key };
@@ -196,7 +196,7 @@ function InternacoesPageContent() {
                         de arquivo de verdade. Gradiente simulando luz vindo de
                         cima: mais clara no topo, mais escura perto da borda da
                         pasta (onde ela "entra" por baixo, fazendo sombra). */}
-                    <div className="absolute -top-3.5 left-2 flex h-4 w-3/8 items-center rounded-t-2xl border border-b-0 border-gray-400 bg-linear-to-b from-gray-100 from-45% to-gray-300 px-3 transition-colors duration-200 group-hover:border-primary/40 group-hover:from-primary/15 group-hover:to-primary/30">
+                    <div className="absolute -top-3.5 left-2 flex h-4 w-3/8 items-center rounded-t-2xl border border-b-0 border-slate-400 bg-linear-to-b from-slate-100 from-45% to-slate-300 px-3 transition-colors duration-200 group-hover:border-primary/40 group-hover:from-primary/15 group-hover:to-primary/30">
                       <p className="truncate text-xs font-bold text-foreground transition-colors duration-200 group-hover:text-primary">
                         {h.patient?.name}
                       </p>
@@ -205,7 +205,7 @@ function InternacoesPageContent() {
                     {/* Corpo da pasta — dossiê de um caso único, sem fichas
                         empilhadas (cada internação já é uma pasta por si só).
                         A capa tomba pra frente no hover, como se abrisse. */}
-                    <div className="relative flex h-64 origin-bottom flex-col justify-between rounded-xl rounded-tl-none border border-gray-300 bg-white p-3.5 shadow-sm transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-y-0.5 group-hover:-rotate-x-14 group-hover:border-primary/40 group-hover:shadow-xl group-focus-visible:ring-2 group-focus-visible:ring-primary/50">
+                    <div className="relative flex h-64 origin-bottom flex-col justify-between rounded-xl rounded-tl-none border border-border-strong bg-white p-3.5 shadow-sm transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0.5 group-hover:-rotate-x-14 group-hover:border-primary/40 group-hover:shadow-xl group-focus-visible:ring-2 group-focus-visible:ring-primary/50">
                       <div>
                         {/* Etiqueta do veterinário (esquerda, no topo) e foto
                             (direita, com o status logo abaixo dela) —
@@ -217,9 +217,9 @@ function InternacoesPageContent() {
                               nome), nomes grandes truncam. Veterinário é a
                               linha "escrita" na régua; espécie + box vão
                               juntos embaixo. */}
-                          <div className="w-40 min-w-0 rounded-[3px] border border-gray-200 bg-white px-2 pt-1.5 pb-1 shadow-sm">
+                          <div className="w-40 min-w-0 rounded-[3px] border border-border bg-white px-2 pt-1.5 pb-1 shadow-sm">
                             <p
-                              className="truncate border-b border-dashed border-gray-300 pb-0.5 text-xs font-medium text-muted-foreground"
+                              className="truncate border-b border-dashed border-border-strong pb-0.5 text-xs font-medium text-muted-foreground"
                               title={h.veterinarian?.name}
                             >
                               {h.veterinarian?.name ?? t('internacoes.noVeterinarian')}
@@ -243,7 +243,7 @@ function InternacoesPageContent() {
                                 stroke="currentColor"
                                 strokeWidth="2.5"
                                 strokeLinecap="round"
-                                className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-slate-500 transition-transform duration-300 group-hover:rotate-6"
+                                className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-muted-foreground transition-transform duration-300 group-hover:rotate-6"
                               >
                                 <rect x="7" y="7" width="8" height="16" rx="4" />
                               </svg>
@@ -276,7 +276,7 @@ function InternacoesPageContent() {
                                 stroke="currentColor"
                                 strokeWidth="2.5"
                                 strokeLinecap="round"
-                                className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-slate-500 drop-shadow transition-transform duration-300 group-hover:rotate-6"
+                                className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-muted-foreground drop-shadow transition-transform duration-300 group-hover:rotate-6"
                               >
                                 <rect x="3" y="3" width="14" height="27" rx="7" />
                               </svg>
@@ -291,13 +291,13 @@ function InternacoesPageContent() {
                       {/* Rodapé em forma de etiqueta da pasta — veterinário e
                           box já estão na etiqueta lá em cima, então aqui só os
                           dias internado. */}
-                      <div className="mt-3 space-y-1 border-t border-dashed border-gray-200 pt-2 text-xs text-muted-foreground">
+                      <div className="mt-3 space-y-1 border-t border-dashed border-border pt-2 text-xs text-muted-foreground">
                         <div className="flex items-center justify-between">
                           <span className="flex items-center gap-1">
                             <Clock className="size-3" />
                             {t('internacoes.daysCount', { count: days })}
                           </span>
-                          <ChevronRight className="h-4 w-4 shrink-0 text-slate-500 transition duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
+                          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
                         </div>
                       </div>
                     </div>
@@ -318,10 +318,10 @@ function InternacoesPageContent() {
         </TabsContent>
 
         <TabsContent value="history" className="mt-8">
-          <div className="overflow-x-auto border border-gray-300 rounded-lg">
+          <div className="overflow-x-auto border border-border-strong rounded-lg">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('internacoes.tableHeaderPatient')}</TableHead>
                   <TableHead>{t('internacoes.tableHeaderReason')}</TableHead>
                   <TableHead>{t('internacoes.tableHeaderAdmission')}</TableHead>
@@ -333,13 +333,13 @@ function InternacoesPageContent() {
               <TableBody>
                 {discharged.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+                    <TableCell colSpan={6} className="border-t border-border py-8 text-center text-sm text-muted-foreground">
                       {t('internacoes.emptyHistory')}
                     </TableCell>
                   </TableRow>
                 ) : (
                   discharged.map((h) => (
-                    <TableRow key={h.id} className="cursor-pointer hover:bg-muted/50 border-b border-gray-300 h-15">
+                    <TableRow key={h.id} className="cursor-pointer hover:bg-muted/50 border-b border-border-strong h-15">
                       <TableCell>
                         <Link href={`/internacoes/${h.id}`} className="font-medium hover:underline">
                           {h.patient?.name}

@@ -56,20 +56,20 @@ export default function AcceptInvitePage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 px-6 py-12">
-      <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="w-full max-w-sm rounded-2xl border border-border bg-white p-8 shadow-sm">
         <div className="mb-6 text-center">
-          <div className="mb-2 text-2xl font-extrabold tracking-tight text-primary">NixVet</div>
+          <div className="mb-2 text-2xl font-bold tracking-tight text-primary">NixVet</div>
         </div>
 
         {isLoading ? (
-          <div className="flex flex-col items-center gap-3 py-8 text-slate-500">
+          <div className="flex flex-col items-center gap-3 py-8 text-muted-foreground">
             <Loader2 className="size-6 animate-spin" />
             <p className="text-sm">Carregando convite...</p>
           </div>
         ) : isError || !preview ? (
           <div className="py-8 text-center">
-            <h1 className="text-lg font-bold text-slate-900">Convite inválido ou expirado</h1>
-            <p className="mt-2 text-sm text-slate-500">
+            <h1 className="text-lg font-bold text-foreground">Convite inválido ou expirado</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
               Peça para quem te convidou enviar um novo convite.
             </p>
             <Link href="/login" className="mt-4 inline-block text-sm font-semibold text-primary underline">
@@ -79,18 +79,18 @@ export default function AcceptInvitePage() {
         ) : (
           <>
             <div className="mb-6 text-center">
-              <h1 className="text-lg font-bold text-slate-900">Bem-vindo(a), {preview.name}</h1>
-              <p className="mt-1 text-sm text-slate-500">
+              <h1 className="text-lg font-bold text-foreground">Bem-vindo(a), {preview.name}</h1>
+              <p className="mt-1 text-sm text-muted-foreground">
                 Você foi convidado(a) para a equipe de <strong>{preview.clinicName}</strong>. Crie sua senha para entrar.
               </p>
-              <p className="mt-1 text-xs text-slate-500">{preview.email}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{preview.email}</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="password">Senha</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+                  <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="password"
                     type="password"
@@ -104,7 +104,7 @@ export default function AcceptInvitePage() {
               <div className="space-y-1.5">
                 <Label htmlFor="confirmPassword">Confirmar senha</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+                  <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="confirmPassword"
                     type="password"

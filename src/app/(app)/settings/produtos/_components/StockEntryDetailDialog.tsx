@@ -109,10 +109,10 @@ export function StockEntryDetailDialog({ entryId, onOpenChange, suppliers }: Sto
             </p>
           ) : null}
 
-          <div className="overflow-x-auto rounded-lg border border-gray-300">
+          <div className="overflow-x-auto rounded-lg border border-border-strong">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-12">
+                <TableRow className="border-b border-border-strong h-12">
                   <TableHead>{t('settingsProdutos.entries.colProduct')}</TableHead>
                   <TableHead className="text-right">{t('settingsProdutos.entries.colQuantity')}</TableHead>
                   <TableHead className="text-right">{t('settingsProdutos.entries.colUnitCost')}</TableHead>
@@ -123,7 +123,7 @@ export function StockEntryDetailDialog({ entryId, onOpenChange, suppliers }: Sto
               </TableHeader>
               <TableBody>
                 {(entry.items ?? []).map((item) => (
-                  <TableRow key={item.id} className="border-b border-gray-300 h-12">
+                  <TableRow key={item.id} className="border-b border-border-strong h-12">
                     <TableCell className="font-medium">{item.product_name}</TableCell>
                     <TableCell className="text-right tabular-nums">{item.quantity}</TableCell>
                     <TableCell className="text-right tabular-nums">{fmt(item.unit_cost)}</TableCell>

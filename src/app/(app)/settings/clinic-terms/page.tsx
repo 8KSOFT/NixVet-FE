@@ -148,7 +148,7 @@ export default function ClinicTermsPage() {
   return (
     <div>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-extrabold">{t('settingsClinicTerms.title')}</h1>
+        <h1 className="text-2xl font-bold">{t('settingsClinicTerms.title')}</h1>
         <Button onClick={() => setAddOpen(true)} className="w-full bg-primary hover:bg-primary/70 sm:w-auto">
           <Plus className="mr-1 h-4 w-4" /> {t('settingsClinicTerms.addButton')}
         </Button>
@@ -159,16 +159,16 @@ export default function ClinicTermsPage() {
           <Loader2 className="h-8 w-8 animate-spin text-muted-foreground/60" />
         </div>
       ) : terms.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('settingsClinicTerms.emptyState')}
         </div>
       ) : (
         <>
           {/* Desktop / tablet: tabela */}
-          <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+          <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>
                     {t('settingsClinicTerms.table.name')}
                   </TableHead>
@@ -188,7 +188,7 @@ export default function ClinicTermsPage() {
               </TableHeader>
               <TableBody>
                 {terms.map((term) => (
-                  <TableRow className="border-b border-gray-300 h-15" key={term.id}>
+                  <TableRow className="border-b border-border-strong h-15" key={term.id}>
                     <TableCell className="font-medium">
                       {term.name}
                     </TableCell>
@@ -225,7 +225,7 @@ export default function ClinicTermsPage() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {terms.map((term) => (
-              <div key={term.id} className="rounded-lg border border-gray-300 bg-white p-4">
+              <div key={term.id} className="rounded-lg border border-border-strong bg-white p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{term.name}</p>
@@ -243,7 +243,7 @@ export default function ClinicTermsPage() {
                   <p>{term.display_order}</p>
                 </div>
 
-                <div className="mt-3 flex items-center justify-end gap-2 border-t border-gray-200 pt-2">
+                <div className="mt-3 flex items-center justify-end gap-2 border-t border-border pt-2">
                   <Button size="sm" variant="outline" onClick={() => handlePreview(term.id)}>
                     <Eye className="h-3 w-3" />
                   </Button>

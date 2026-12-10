@@ -110,16 +110,16 @@ function PlanPricesDialog({
         ) : (
           <div className="space-y-4">
             {prices.length === 0 && !addMode ? (
-              <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+              <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
                 {t('settingsExams.emptyPlans')}
               </div>
             ) : (
               <>
                 {/* Desktop / tablet: tabela */}
-                <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+                <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsExams.columnPlan')}</TableHead>
                       <TableHead>{t('settingsExams.columnChargedValue')}</TableHead>
                       <TableHead>{t('settingsExams.columnReimbursement')}</TableHead>
@@ -128,7 +128,7 @@ function PlanPricesDialog({
                   </TableHeader>
                   <TableBody>
                     {prices.map((p) => (
-                      <TableRow className="border-b border-gray-300 h-15" key={p.id}>
+                      <TableRow className="border-b border-border-strong h-15" key={p.id}>
                         <TableCell>{p.health_plan_name ?? p.health_plan_id}</TableCell>
                         <TableCell>{fmt(p.plan_price)}</TableCell>
                         <TableCell>{fmt(p.reimbursement)}</TableCell>
@@ -147,7 +147,7 @@ function PlanPricesDialog({
                       </TableRow>
                     ))}
                     {addMode && (
-                      <TableRow className="border-b border-gray-300 h-15">
+                      <TableRow className="border-b border-border-strong h-15">
                         <TableCell>
                           <Select value={newPlanId} onValueChange={setNewPlanId}>
                             <SelectTrigger className="h-8">
@@ -188,7 +188,7 @@ function PlanPricesDialog({
                 {/* Mobile: cards */}
                 <div className="space-y-2 md:hidden">
                   {prices.map((p) => (
-                    <div key={p.id} className="rounded-lg border border-gray-300 p-3">
+                    <div key={p.id} className="rounded-lg border border-border-strong p-3">
                       <div className="flex items-start justify-between gap-2">
                         <p className="min-w-0 truncate font-medium">{p.health_plan_name ?? p.health_plan_id}</p>
                         <Button
@@ -216,7 +216,7 @@ function PlanPricesDialog({
                   ))}
 
                   {addMode && (
-                    <div className="space-y-3 rounded-lg border border-gray-300 p-3">
+                    <div className="space-y-3 rounded-lg border border-border-strong p-3">
                       <div className="space-y-1.5">
                         <Label>{t('settingsExams.columnPlan')}</Label>
                         <Select value={newPlanId} onValueChange={setNewPlanId}>
@@ -351,7 +351,7 @@ export default function SettingsExamsPage() {
               <div className="hidden overflow-x-auto md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsExams.columnName')}</TableHead>
                     <TableHead>{t('settingsExams.columnArea')}</TableHead>
                     <TableHead>{t('settingsExams.columnPrivate')}</TableHead>
@@ -367,7 +367,7 @@ export default function SettingsExamsPage() {
                         ? ((r.private_price - r.lab_cost) / r.private_price * 100).toFixed(0) + '%'
                         : '—';
                     return (
-                      <TableRow className="border-b border-gray-300 h-15" key={r.id}>
+                      <TableRow className="border-b border-border-strong h-15" key={r.id}>
                         <TableCell>{r.name}</TableCell>
                         <TableCell>{r.exam_area?.name ?? r.exam_area_id ?? '—'}</TableCell>
                         <TableCell>{fmt(r.private_price)}</TableCell>
@@ -405,7 +405,7 @@ export default function SettingsExamsPage() {
                       ? ((r.private_price - r.lab_cost) / r.private_price * 100).toFixed(0) + '%'
                       : '—';
                   return (
-                    <div key={r.id} className="rounded-lg border border-gray-300 p-4">
+                    <div key={r.id} className="rounded-lg border border-border-strong p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="truncate font-medium">{r.name}</p>
@@ -423,7 +423,7 @@ export default function SettingsExamsPage() {
                           <p className="tabular-nums">{fmt(r.lab_cost)}</p>
                         </div>
                       </div>
-                      <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
+                      <div className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2">
                         <Button variant="ghost" size="sm" onClick={() => openEdit(r)} title={t('settingsExams.editTooltip')}>
                           <Pencil className="w-4 h-4" />
                         </Button>
@@ -461,7 +461,7 @@ export default function SettingsExamsPage() {
             <Button
               type="button"
               variant="outline"
-              className="border border-gray-300"
+              className="border border-border-strong"
               onClick={() => setModalOpen(false)}
             >
               {t('settingsExams.cancel')}
@@ -497,7 +497,7 @@ export default function SettingsExamsPage() {
             <Input id="name" placeholder={t('settingsExams.namePlaceholder')} {...register('name', { required: true })} />
             {errors.name && <p className="text-sm text-destructive">{t('settingsExams.requiredField')}</p>}
           </div>
-          <div className="border-t border-gray-200 pt-4">
+          <div className="border-t border-border pt-4">
             <p className="mb-3 text-sm font-medium text-muted-foreground">{t('settingsExams.pricingSectionTitle')}</p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">

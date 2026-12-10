@@ -195,7 +195,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
         <select
           value={currentPathname}
           onChange={(e) => router.push(e.target.value)}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700"
+          className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm font-medium text-foreground"
         >
           {platformItems.length > 0 && (
             <optgroup label={t('settingsLayout.platform')}>
@@ -220,10 +220,10 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
 
       {/* Desktop: sidebar completa */}
       <div className="hidden w-56 shrink-0 md:block">
-        <nav className="flex flex-col gap-0.5 rounded-lg border border-slate-200 bg-white p-1.5">
+        <nav className="flex flex-col gap-0.5 rounded-lg border border-border bg-white p-1.5">
           {platformItems.length > 0 && (
             <>
-              <p className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p className="px-3 pt-2 pb-1 text-xs font-semibold text-muted-foreground">
                 {t('settingsLayout.platform')}
               </p>
               {platformItems.map((item) => {
@@ -237,7 +237,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                       'flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors',
                       isActive
                         ? 'bg-primary/10 text-primary'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                     )}
                   >
                     <Icon className="size-4 shrink-0" />
@@ -245,12 +245,12 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                   </Link>
                 );
               })}
-              <div className="my-1 border-t border-slate-200" />
+              <div className="my-1 border-t border-border" />
             </>
           )}
           {sections.map((section) => (
             <div key={section.label}>
-              <p className="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p className="px-3 pt-2 pb-1 text-xs font-semibold text-muted-foreground">
                 {t(section.label)}
               </p>
               {section.items.map((item) => {
@@ -266,7 +266,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                       'flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors',
                       isActive
                         ? 'bg-primary/10 text-primary'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                     )}
                   >
                     <Icon className="size-4 shrink-0" />

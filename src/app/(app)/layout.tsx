@@ -206,7 +206,7 @@ function NotificationsBell() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                          <span className="text-xs font-semibold text-muted-foreground">
                             {meta.label}
                           </span>
                           {!n.is_read && (
@@ -587,7 +587,7 @@ function SidebarNav({
               type="button"
               onClick={() => setAdminOpen((prev) => !prev)}
               className={cn(
-                "-mx-4 flex cursor-pointer items-center justify-between px-4 py-3.5 text-[10.5px] font-bold tracking-[.06em] uppercase transition-colors duration-150",
+                "-mx-4 flex cursor-pointer items-center justify-between px-4 py-3.5 text-[10.5px] font-bold transition-colors duration-150",
                 medical
                   ? "text-white/90 hover:bg-white/6 hover:text-white"
                   : "text-muted-foreground/70 hover:bg-muted hover:text-foreground",

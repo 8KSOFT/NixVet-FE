@@ -382,7 +382,7 @@ export default function BalcaoPage() {
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="rounded-lg border border-gray-300 bg-white py-12 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-border-strong bg-white py-12 text-center text-sm text-muted-foreground">
             {t('balcao.noProductsFound')}
           </div>
         ) : (

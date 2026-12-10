@@ -100,7 +100,7 @@ function FollowupsContent() {
   return (
     <div>
       <div className="flex flex-wrap justify-between items-center gap-3 mb-8">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">
+        <h1 className="text-2xl font-bold flex items-center gap-2">
           {t('followups.title')}
         </h1>
         <Button onClick={() => setModalOpen(true)} className="w-full bg-primary sm:w-auto">
@@ -114,16 +114,16 @@ function FollowupsContent() {
           <Loader2 className="w-6 h-6 animate-spin text-primary" />
         </div>
       ) : awaiting.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('followups.noAwaiting')}
         </div>
       ) : (
         <div>
           {/* Desktop / tablet: tabela */}
-          <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+          <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('followups.patient')}</TableHead>
                   <TableHead>{t('followups.request')}</TableHead>
                   <TableHead>{t('followups.expectedResultDate')}</TableHead>
@@ -134,7 +134,7 @@ function FollowupsContent() {
               <TableBody>
                 {awaiting.map((item) => (
                   <TableRow
-                    className="cursor-pointer hover:bg-muted/50 border-b border-gray-300 h-15"
+                    className="cursor-pointer hover:bg-muted/50 border-b border-border-strong h-15"
                     key={item.id}
                   >
                     <TableCell>{item.Patient?.name}</TableCell>
@@ -174,7 +174,7 @@ function FollowupsContent() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {awaiting.map((item) => (
-              <div key={item.id} className="rounded-lg border border-gray-300 bg-white p-4">
+              <div key={item.id} className="rounded-lg border border-border-strong bg-white p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{item.Patient?.name}</p>
@@ -182,7 +182,7 @@ function FollowupsContent() {
                   </div>
                   <Badge variant="secondary" className="shrink-0">{followupStatusLabel(item.followup_status)}</Badge>
                 </div>
-                <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
+                <div className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2">
                   {item.followup_status === 'pending_result' && (
                     <Button
                       variant="ghost"
@@ -223,16 +223,16 @@ function FollowupsContent() {
 
       <h3 className="font-medium text-foreground mt-6 mb-2">{t('followups.all')}</h3>
       {all.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('followups.noneRegistered')}
         </div>
       ) : (
         <>
           {/* Desktop / tablet: tabela */}
-          <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+          <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('followups.patient')}</TableHead>
                   <TableHead>{t('followups.expectedDate')}</TableHead>
                   <TableHead>{t('followups.status')}</TableHead>
@@ -241,7 +241,7 @@ function FollowupsContent() {
               </TableHeader>
               <TableBody>
                 {all.map((item) => (
-                  <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-gray-300 h-15" key={item.id}>
+                  <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-border-strong h-15" key={item.id}>
                     <TableCell>{item.Patient?.name}</TableCell>
                     <TableCell>{item.expected_result_date}</TableCell>
                     <TableCell>
@@ -282,7 +282,7 @@ function FollowupsContent() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {all.map((item) => (
-              <div key={item.id} className="rounded-lg border border-gray-300 bg-white p-4">
+              <div key={item.id} className="rounded-lg border border-border-strong bg-white p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{item.Patient?.name}</p>
@@ -290,7 +290,7 @@ function FollowupsContent() {
                   </div>
                   <Badge variant="secondary" className="shrink-0">{followupStatusLabel(item.followup_status)}</Badge>
                 </div>
-                <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
+                <div className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2">
                   {item.followup_status === 'pending_result' && (
                     <Button
                       variant="ghost"

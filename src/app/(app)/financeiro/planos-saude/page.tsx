@@ -268,44 +268,44 @@ export default function PlanosSaudeReceivablesPage() {
           ) : (
             <>
               {/* Desktop: matriz plano x faixa de atraso */}
-              <div className="hidden overflow-x-auto rounded-lg border border-slate-200 md:block">
+              <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
                 <Table className="min-w-full text-sm">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnPlan')}</TableHead>
+                      <TableHead className="px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroPlanosSaude.columnPlan')}</TableHead>
                       {agingCols.map((c) => (
                         <TableHead
                           key={String(c.key)}
                           className={cn(
-                            'border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em]',
-                            c.late ? 'text-red-600' : 'text-slate-600',
+                            'border-l border-border px-3 py-2 text-right text-xs ',
+                            c.late ? 'text-red-600' : 'text-muted-foreground',
                           )}
                         >
                           {c.label}
                         </TableHead>
                       ))}
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnTotal')}</TableHead>
+                      <TableHead className="border-l border-border px-3 py-2 text-right text-xs text-muted-foreground">{t('financeiroPlanosSaude.columnTotal')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {Object.entries(aging.by_plan).map(([planId, row]) => (
                       <TableRow key={planId}>
-                        <TableCell className="border border-slate-200 px-3 py-3 font-medium text-slate-700">{row.plan_name}</TableCell>
+                        <TableCell className="border border-border px-3 py-3 font-medium text-foreground">{row.plan_name}</TableCell>
                         {agingCols.map((c) => {
                           const bucket = row[c.key] as AgingBucket;
                           return (
                             <TableCell
                               key={String(c.key)}
                               className={cn(
-                                'border border-slate-200 px-3 py-3 text-right tabular-nums',
-                                c.late && bucket.amount > 0 ? 'bg-red-50 font-medium text-red-700' : 'text-slate-600',
+                                'border border-border px-3 py-3 text-right tabular-nums',
+                                c.late && bucket.amount > 0 ? 'bg-red-50 font-medium text-red-700' : 'text-muted-foreground',
                               )}
                             >
                               {bucket.amount > 0 ? fmt(bucket.amount) : '—'}
                             </TableCell>
                           );
                         })}
-                        <TableCell className="border border-slate-200 px-3 py-3 text-right font-semibold tabular-nums text-slate-700">
+                        <TableCell className="border border-border px-3 py-3 text-right font-semibold tabular-nums text-foreground">
                           {fmt(row.total)}
                         </TableCell>
                       </TableRow>
@@ -320,23 +320,23 @@ export default function PlanosSaudeReceivablesPage() {
                   por plano mantém tudo legível sem rolagem lateral. */}
               <div className="space-y-3 md:hidden">
                 {Object.entries(aging.by_plan).map(([planId, row]) => (
-                  <div key={planId} className="rounded-lg border border-slate-200 p-3">
-                    <p className="font-medium text-slate-700">{row.plan_name}</p>
+                  <div key={planId} className="rounded-lg border border-border p-3">
+                    <p className="font-medium text-foreground">{row.plan_name}</p>
                     <div className="mt-2 space-y-1.5">
                       {agingCols.map((c) => {
                         const bucket = row[c.key] as AgingBucket;
                         if (bucket.amount <= 0) return null;
                         return (
                           <div key={String(c.key)} className="flex items-center justify-between text-sm">
-                            <span className={cn(c.late ? 'text-red-600' : 'text-slate-500')}>{c.label}</span>
-                            <span className={cn('tabular-nums', c.late ? 'font-medium text-red-700' : 'text-slate-600')}>
+                            <span className={cn(c.late ? 'text-red-600' : 'text-muted-foreground')}>{c.label}</span>
+                            <span className={cn('tabular-nums', c.late ? 'font-medium text-red-700' : 'text-muted-foreground')}>
                               {fmt(bucket.amount)}
                             </span>
                           </div>
                         );
                       })}
                     </div>
-                    <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-2 text-sm font-semibold text-slate-700">
+                    <div className="mt-2 flex items-center justify-between border-t border-border pt-2 text-sm font-semibold text-foreground">
                       <span>{t('financeiroPlanosSaude.columnTotal')}</span>
                       <span className="tabular-nums">{fmt(row.total)}</span>
                     </div>
@@ -418,16 +418,16 @@ export default function PlanosSaudeReceivablesPage() {
           ) : (
             <>
               {/* Desktop: tabela de 6 colunas */}
-              <div className="hidden overflow-x-auto rounded-lg border border-slate-200 md:block">
+              <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
                 <Table className="min-w-full text-sm">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnPlan')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnReference')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnExpectedAmount')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnTransferDate')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnStatus')}</TableHead>
-                      <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroPlanosSaude.columnActions')}</TableHead>
+                      <TableHead className="px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroPlanosSaude.columnPlan')}</TableHead>
+                      <TableHead className="border-l border-border px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroPlanosSaude.columnReference')}</TableHead>
+                      <TableHead className="border-l border-border px-3 py-2 text-right text-xs text-muted-foreground">{t('financeiroPlanosSaude.columnExpectedAmount')}</TableHead>
+                      <TableHead className="border-l border-border px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroPlanosSaude.columnTransferDate')}</TableHead>
+                      <TableHead className="border-l border-border px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroPlanosSaude.columnStatus')}</TableHead>
+                      <TableHead className="border-l border-border px-3 py-2 text-right text-xs text-muted-foreground">{t('financeiroPlanosSaude.columnActions')}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -437,13 +437,13 @@ export default function PlanosSaudeReceivablesPage() {
                         (r.status === 'pending' || r.status === 'partial') && r.expected_repasse_date < todayISO();
                       return (
                         <TableRow key={r.id} className={cn(overdue && 'bg-red-50/50')}>
-                          <TableCell className="border border-slate-200 px-3 py-3 font-medium text-slate-700">
+                          <TableCell className="border border-border px-3 py-3 font-medium text-foreground">
                             {r.health_plan?.name ?? '—'}
                           </TableCell>
-                          <TableCell className="border border-slate-200 px-3 py-3 text-slate-600">
+                          <TableCell className="border border-border px-3 py-3 text-muted-foreground">
                             {r.reference_type ? (REFERENCE_LABELS[r.reference_type] ?? r.reference_type) : '—'}
                           </TableCell>
-                          <TableCell className="border border-slate-200 px-3 py-3 text-right tabular-nums text-slate-600">
+                          <TableCell className="border border-border px-3 py-3 text-right tabular-nums text-muted-foreground">
                             {fmt(r.expected_amount)}
                             {r.status === 'partial' && (
                               <span className="block text-xs text-orange-600">
@@ -451,13 +451,13 @@ export default function PlanosSaudeReceivablesPage() {
                               </span>
                             )}
                           </TableCell>
-                          <TableCell className={cn('border border-slate-200 px-3 py-3', overdue ? 'font-medium text-red-700' : 'text-slate-600')}>
+                          <TableCell className={cn('border border-border px-3 py-3', overdue ? 'font-medium text-red-700' : 'text-muted-foreground')}>
                             {new Date(`${r.expected_repasse_date}T12:00:00`).toLocaleDateString('pt-BR')}
                           </TableCell>
-                          <TableCell className="border border-slate-200 px-3 py-3">
+                          <TableCell className="border border-border px-3 py-3">
                             <Badge variant={meta.variant} className={meta.className}>{STATUS_LABELS[r.status]}</Badge>
                           </TableCell>
-                          <TableCell className="border border-slate-200 px-3 py-3 text-right">
+                          <TableCell className="border border-border px-3 py-3 text-right">
                             {r.status === 'pending' || r.status === 'partial' || r.status === 'contested' ? (
                               <div className="flex justify-end gap-2">
                                 <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => openReceive(r)}>
@@ -490,21 +490,21 @@ export default function PlanosSaudeReceivablesPage() {
                   const overdue =
                     (r.status === 'pending' || r.status === 'partial') && r.expected_repasse_date < todayISO();
                   return (
-                    <div key={r.id} className={cn('rounded-lg border border-slate-200 p-3', overdue && 'bg-red-50/50')}>
+                    <div key={r.id} className={cn('rounded-lg border border-border p-3', overdue && 'bg-red-50/50')}>
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-slate-700">{r.health_plan?.name ?? '—'}</p>
-                          <p className="text-xs text-slate-500">
+                          <p className="truncate font-medium text-foreground">{r.health_plan?.name ?? '—'}</p>
+                          <p className="text-xs text-muted-foreground">
                             {r.reference_type ? (REFERENCE_LABELS[r.reference_type] ?? r.reference_type) : '—'}
                           </p>
                         </div>
                         <Badge variant={meta.variant} className={cn('shrink-0', meta.className)}>{STATUS_LABELS[r.status]}</Badge>
                       </div>
                       <div className="mt-2 flex items-center justify-between text-sm">
-                        <span className={cn(overdue ? 'font-medium text-red-700' : 'text-slate-600')}>
+                        <span className={cn(overdue ? 'font-medium text-red-700' : 'text-muted-foreground')}>
                           {new Date(`${r.expected_repasse_date}T12:00:00`).toLocaleDateString('pt-BR')}
                         </span>
-                        <span className="tabular-nums text-slate-700">
+                        <span className="tabular-nums text-foreground">
                           {fmt(r.expected_amount)}
                           {r.status === 'partial' && (
                             <span className="block text-right text-xs text-orange-600">
@@ -514,7 +514,7 @@ export default function PlanosSaudeReceivablesPage() {
                         </span>
                       </div>
                       {(r.status === 'pending' || r.status === 'partial' || r.status === 'contested' || r.status === 'glossed') && (
-                        <div className="mt-2 flex justify-end gap-2 border-t border-slate-200 pt-2">
+                        <div className="mt-2 flex justify-end gap-2 border-t border-border pt-2">
                           {r.status === 'glossed' ? (
                             <Button size="sm" variant="outline" onClick={() => contest(r)}>
                               {t('financeiroPlanosSaude.contestButton')}

@@ -134,7 +134,7 @@ export default function BillingUpgradePage() {
               <div>
                 <h2 className="text-xl font-semibold text-foreground">{plan.name}</h2>
                 <div className="mt-1 flex items-end gap-1">
-                  <span className="text-4xl font-extrabold text-foreground">
+                  <span className="text-4xl font-bold text-foreground">
                     R${plan.price}
                   </span>
                   <span className="mb-1 text-sm text-muted-foreground">/mês</span>

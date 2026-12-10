@@ -194,7 +194,7 @@ export default function PatientDetailPage() {
                       >
                         {meta.icon}
                       </div>
-                      {idx < sortedEvents.length - 1 && <div className="w-px flex-1 bg-gray-200 my-1" />}
+                      {idx < sortedEvents.length - 1 && <div className="w-px flex-1 bg-slate-200 my-1" />}
                     </div>
                     <div className="pb-4 flex-1 pt-1">
                       <div className="flex items-start justify-between gap-2">
@@ -207,7 +207,7 @@ export default function PatientDetailPage() {
                             fica óbvio à primeira vista. */}
                         {isFirst && (
                           <span
-                            className="mt-0.5 shrink-0 bg-primary py-1 pl-2.5 pr-4 text-xs font-bold uppercase tracking-wide whitespace-nowrap text-primary-foreground"
+                            className="mt-0.5 shrink-0 bg-primary py-1 pl-2.5 pr-4 text-xs font-bold whitespace-nowrap text-primary-foreground"
                             style={{
                               clipPath:
                                 'polygon(0% 50%, 10px 0%, 100% 0%, calc(100% - 10px) 50%, 100% 100%, 10px 100%)',

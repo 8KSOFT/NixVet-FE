@@ -161,19 +161,19 @@ export default function VerificarPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-slate-50">
-        <Loader2 className="h-8 w-8 animate-spin text-slate-500" />
+      <main className="min-h-screen flex items-center justify-center bg-muted">
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
       </main>
     );
   }
 
   if (error && !data) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
+      <main className="min-h-screen flex items-center justify-center bg-muted p-4">
         <div className="max-w-sm w-full rounded-xl border border-red-200 bg-white p-6 text-center">
           <ShieldX className="mx-auto h-10 w-10 text-red-500" />
-          <p className="mt-3 font-medium text-slate-800">{error}</p>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-3 font-medium text-foreground">{error}</p>
+          <p className="mt-1 text-sm text-muted-foreground">
             Verifique o link ou o QR Code da receita.
           </p>
         </div>
@@ -185,11 +185,11 @@ export default function VerificarPage() {
   const sv = statusVisual(data);
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8">
+    <main className="min-h-screen bg-muted px-4 py-8">
       <div className="mx-auto w-full max-w-lg space-y-4">
         <div className="text-center">
-          <p className="text-lg font-bold tracking-tight text-slate-800">NixVetApp</p>
-          <p className="text-xs text-slate-500">Verificação de receita digital</p>
+          <p className="text-lg font-bold tracking-tight text-foreground">NixVetApp</p>
+          <p className="text-xs text-muted-foreground">Verificação de receita digital</p>
         </div>
 
         {/* Status */}
@@ -204,7 +204,7 @@ export default function VerificarPage() {
         </div>
 
         {/* Emitente */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-border bg-white p-5">
           <dl className="space-y-2 text-sm">
             <Row label="Veterinário(a)" value={data.veterinarian.name} />
             <Row label="CRMV" value={data.veterinarian.crmv} />
@@ -229,13 +229,13 @@ export default function VerificarPage() {
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <button
                   onClick={() => { setPanel("pharmacy"); setError(null); }}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-3 text-sm font-medium text-foreground hover:border-border-strong hover:bg-muted"
                 >
                   <Store className="h-4 w-4" /> Sou farmácia
                 </button>
                 <button
                   onClick={() => { setPanel("tutor"); setError(null); }}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-3 text-sm font-medium text-foreground hover:border-border-strong hover:bg-muted"
                 >
                   <UserIcon className="h-4 w-4" /> Sou o tutor
                 </button>
@@ -243,8 +243,8 @@ export default function VerificarPage() {
             )}
 
             {panel !== "none" && (
-              <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
-                <p className="text-sm font-medium text-slate-700">
+              <div className="rounded-xl border border-border bg-white p-5 space-y-3">
+                <p className="text-sm font-medium text-foreground">
                   {panel === "pharmacy"
                     ? "Insira o token da farmácia (impresso na receita)."
                     : "Insira o token e o código de desbloqueio do tutor."}
@@ -254,7 +254,7 @@ export default function VerificarPage() {
                   onChange={(e) => setTokenInput(e.target.value)}
                   placeholder="Token (ex.: A1B2C3)"
                   autoCapitalize="characters"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase tracking-widest focus:border-slate-400 focus:outline-none"
+                  className="w-full rounded-lg border border-border-strong px-3 py-2 text-sm uppercase tracking-widest focus:border-slate-400 focus:outline-none"
                 />
                 {panel === "tutor" && (
                   <input
@@ -262,7 +262,7 @@ export default function VerificarPage() {
                     onChange={(e) => setCodeInput(e.target.value)}
                     placeholder="Código de desbloqueio (4 dígitos)"
                     inputMode="numeric"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm tracking-widest focus:border-slate-400 focus:outline-none"
+                    className="w-full rounded-lg border border-border-strong px-3 py-2 text-sm tracking-widest focus:border-slate-400 focus:outline-none"
                   />
                 )}
                 <div className="flex gap-2">
@@ -275,7 +275,7 @@ export default function VerificarPage() {
                   </button>
                   <button
                     onClick={() => { setPanel("none"); setError(null); }}
-                    className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-600"
+                    className="rounded-lg border border-border px-4 py-2 text-sm text-muted-foreground"
                   >
                     Cancelar
                   </button>
@@ -287,8 +287,8 @@ export default function VerificarPage() {
 
         {/* Nível ≥ 1 → documento */}
         {data.level >= 1 && (
-          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-            <div className="flex items-center gap-2 text-slate-700">
+          <div className="rounded-xl border border-border bg-white p-5 space-y-4">
+            <div className="flex items-center gap-2 text-foreground">
               <FileText className="h-4 w-4" />
               <p className="text-sm font-semibold">Prescrição</p>
             </div>
@@ -313,19 +313,19 @@ export default function VerificarPage() {
             </dl>
 
             {!!data.medications?.length && (
-              <div className="space-y-3 border-t border-slate-100 pt-3">
+              <div className="space-y-3 border-t border-border pt-3">
                 {data.medications.map((med, i) => (
                   <div key={i} className="text-sm">
-                    <p className="font-medium text-slate-800">
+                    <p className="font-medium text-foreground">
                       {i + 1}. {med.name}
                       {med.form_of_administration
                         ? ` — ${FORM_LABELS[med.form_of_administration] ?? med.form_of_administration}`
                         : ""}
                     </p>
                     {med.concentration && (
-                      <p className="text-xs text-slate-500">{med.concentration}</p>
+                      <p className="text-xs text-muted-foreground">{med.concentration}</p>
                     )}
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-muted-foreground">
                       {[
                         med.dosage && `Dose: ${med.dosage}`,
                         med.frequency_value != null && med.frequency_unit && `Freq.: ${med.frequency_value} ${med.frequency_unit}`,
@@ -333,7 +333,7 @@ export default function VerificarPage() {
                       ].filter(Boolean).join(" · ")}
                     </p>
                     {med.usage_description && (
-                      <p className="text-xs text-slate-600">{med.usage_description}</p>
+                      <p className="text-xs text-muted-foreground">{med.usage_description}</p>
                     )}
                     {med.continuous_use && (
                       <span className="mt-1 inline-block rounded bg-red-50 px-1.5 py-0.5 text-xs font-semibold text-red-600">
@@ -346,9 +346,9 @@ export default function VerificarPage() {
             )}
 
             {data.observations && (
-              <div className="border-t border-slate-100 pt-3 text-sm">
-                <p className="font-medium text-slate-700">Recomendações</p>
-                <p className="text-slate-600">{data.observations}</p>
+              <div className="border-t border-border pt-3 text-sm">
+                <p className="font-medium text-foreground">Recomendações</p>
+                <p className="text-muted-foreground">{data.observations}</p>
               </div>
             )}
 
@@ -357,21 +357,21 @@ export default function VerificarPage() {
                 href={`${getApiBaseUrl()}/verificar/${data.id}/pdf?token=${encodeURIComponent(activeToken)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                className="flex items-center justify-center gap-2 rounded-lg border border-border bg-muted px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
               >
                 <Download className="h-4 w-4" /> Baixar receita em PDF
               </a>
             )}
 
             {data.level === 1 && (
-              <p className="text-center text-xs text-slate-500">
+              <p className="text-center text-xs text-muted-foreground">
                 É o tutor? Informe também o código de desbloqueio para ver seus dados.
               </p>
             )}
           </div>
         )}
 
-        <p className="pt-2 text-center text-xs text-slate-500">
+        <p className="pt-2 text-center text-xs text-muted-foreground">
           Documento assinado digitalmente via NixVetApp. Consulta protegida e auditada.
         </p>
       </div>
@@ -382,8 +382,8 @@ export default function VerificarPage() {
 function Row({ label, value }: { label: string; value: string | null }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className="text-slate-500">{label}</dt>
-      <dd className="text-right font-medium text-slate-800">{value || "—"}</dd>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="text-right font-medium text-foreground">{value || "—"}</dd>
     </div>
   );
 }

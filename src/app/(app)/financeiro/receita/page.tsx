@@ -188,7 +188,7 @@ function ReceitaLiquidaPageContent() {
             </CardHeader>
             <CardContent className="p-0">
               {sortedItems.length === 0 ? (
-                <p className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+                <p className="border-t border-border py-8 text-center text-sm text-muted-foreground">
                   {t('financeiroReceita.emptyState')}
                 </p>
               ) : (
@@ -197,7 +197,7 @@ function ReceitaLiquidaPageContent() {
                   <div className="hidden md:block">
                     <Table className="min-w-full border-collapse bg-white text-sm">
                       <TableHeader>
-                        <TableRow className="border-b border-gray-300 h-15">
+                        <TableRow className="border-b border-border-strong h-15">
                           <TableHead>{t('financeiroReceita.tableHeaderItem')}</TableHead>
                           <TableHead>{t('financeiroReceita.tableHeaderType')}</TableHead>
                           <TableHead className="text-right">{t('financeiroReceita.tableHeaderCharged')}</TableHead>
@@ -208,7 +208,7 @@ function ReceitaLiquidaPageContent() {
                       </TableHeader>
                       <TableBody>
                         {sortedItems.map((item, i) => (
-                          <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-gray-300 h-15" key={i}>
+                          <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-border-strong h-15" key={i}>
                             <TableCell className="font-medium">{item.description ?? '—'}</TableCell>
                             <TableCell>
                               <Badge variant="outline">{item.item_type}</Badge>
@@ -240,7 +240,7 @@ function ReceitaLiquidaPageContent() {
                   {/* Mobile: cards */}
                   <div className="space-y-2 p-4 md:hidden">
                     {sortedItems.map((item, i) => (
-                      <div key={i} className="rounded-lg border border-gray-200 p-3">
+                      <div key={i} className="rounded-lg border border-border p-3">
                         <div className="flex items-start justify-between gap-2">
                           <span className="min-w-0 flex-1 truncate text-sm font-medium">{item.description ?? '—'}</span>
                           <Badge variant="outline" className="shrink-0">{item.item_type}</Badge>

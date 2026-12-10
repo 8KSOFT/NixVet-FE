@@ -49,7 +49,7 @@ export default function CookieConsent() {
       className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4"
     >
       <div className="mx-auto flex max-w-3xl flex-col gap-3 rounded-2xl border border-border bg-white p-4 shadow-lg sm:flex-row sm:items-center sm:gap-4 sm:p-5">
-        <p className="flex-1 text-[13.5px] leading-relaxed text-gray-600">
+        <p className="flex-1 text-[13.5px] leading-relaxed text-muted-foreground">
           Usamos cookies de medição para entender como o site é usado e
           melhorá-lo. Eles só são ativados se você aceitar. Veja a{' '}
           <Link

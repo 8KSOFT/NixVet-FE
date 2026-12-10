@@ -176,7 +176,7 @@ function OnboardingTransition({ onDone }: { onDone: () => void }) {
           <div className="flex size-18 items-center justify-center rounded-full bg-white/12">
             <CheckCircle2 className="size-9" strokeWidth={1.75} />
           </div>
-          <p className="text-2xl font-extrabold">Pronto!</p>
+          <p className="text-2xl font-bold">Pronto!</p>
           <p className="text-sm text-white/80">Sua plataforma está pronta.</p>
         </div>
       )}
@@ -228,7 +228,7 @@ function Stepper({ current }: { current: number }) {
                 'flex size-[30px] shrink-0 items-center justify-center rounded-full border-2 text-[12.5px] font-bold transition',
                 done || active
                   ? 'border-wa-brand-600 bg-wa-brand-600 text-white'
-                  : 'border-wa-line bg-white text-wa-ink-3',
+                  : 'border-input bg-white text-wa-ink-3',
                 active && 'shadow-[0_0_0_4px_var(--wa-brand-50)]',
               )}
             >
@@ -281,7 +281,7 @@ function IconInput({
   return (
     <div
       className={cn(
-        'flex items-center gap-2.5 rounded-wa border-[1.5px] border-wa-line bg-[#fbfcfb] px-3.5 py-3 transition-colors focus-within:border-wa-brand-500 focus-within:bg-white focus-within:shadow-[0_0_0_3px_var(--wa-brand-50)]',
+        'flex items-center gap-2.5 rounded-wa border-[1.5px] border-input bg-[#fbfcfb] px-3.5 py-3 transition-colors focus-within:border-wa-brand-500 focus-within:bg-white focus-within:shadow-[0_0_0_3px_var(--wa-brand-50)]',
         wrapperClassName,
       )}
     >
@@ -712,11 +712,11 @@ export default function RegisterClient() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-wa-bg p-4 lg:p-8">
-      <div className="flex min-h-180 w-full max-w-275 flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_30px_60px_-20px_rgba(10,40,25,0.25)] lg:flex-row">
+    <div className="flex min-h-screen items-center justify-center bg-wa-bg p-4 md:p-8">
+      <div className="flex min-h-180 w-full max-w-275 flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_30px_60px_-20px_rgba(10,40,25,0.25)] md:flex-row">
 
         {/* ─── Left panel ─── */}
-        <div className="relative flex flex-col overflow-hidden bg-linear-to-br from-wa-brand-600 to-wa-brand-700 px-10 py-11 text-white lg:w-[380px] lg:shrink-0">
+        <div className="relative flex flex-col overflow-hidden bg-linear-to-br from-wa-brand-600 to-wa-brand-700 px-10 py-11 text-white md:w-[380px] md:shrink-0">
           <div
             className="pointer-events-none absolute inset-0 opacity-50"
             style={{
@@ -739,7 +739,7 @@ export default function RegisterClient() {
                 <Check className="size-3.25" strokeWidth={3} />
                 14 dias grátis, sem cartão
               </div>
-              <h1 className="text-[32px] font-extrabold leading-[1.15] tracking-[-0.02em]">
+              <h1 className="text-[32px] font-bold leading-[1.15] ">
                 Configure sua clínica em minutos
               </h1>
               <p className="mt-3 max-w-75 text-[14.5px] leading-relaxed text-white/80">
@@ -783,7 +783,7 @@ export default function RegisterClient() {
                 {/* ── Step 1: Clínica ── */}
                 {step === 1 && (
                   <div className="flex flex-1 flex-col">
-                    <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">Dados da clínica</h2>
+                    <h2 className="text-[23px] font-bold text-wa-ink">Dados da clínica</h2>
                     <p className="mt-1.5 text-sm leading-normal text-wa-ink-2">Como sua clínica aparecerá no sistema.</p>
 
                     <div className="mt-7 flex flex-col gap-5">
@@ -826,7 +826,7 @@ export default function RegisterClient() {
                 {/* ── Step 2: Responsável ── */}
                 {step === 2 && (
                   <div className="flex flex-1 flex-col">
-                    <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">Dados do responsável</h2>
+                    <h2 className="text-[23px] font-bold text-wa-ink">Dados do responsável</h2>
                     <p className="mt-1.5 text-sm leading-normal text-wa-ink-2">Será a conta administradora da clínica.</p>
 
                     <div className="mt-7 flex flex-col gap-5">
@@ -899,7 +899,7 @@ export default function RegisterClient() {
                 {/* ── Step 3: Dados fiscais ── */}
                 {step === 3 && (
                   <div className="flex flex-1 flex-col">
-                    <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">Dados fiscais</h2>
+                    <h2 className="text-[23px] font-bold text-wa-ink">Dados fiscais</h2>
                     <p className="mt-1.5 text-sm leading-normal text-wa-ink-2">
                       Usado para emissão de NFS-e quando você contratar um plano, e para liberar seus 14 dias grátis.
                     </p>
@@ -1015,13 +1015,13 @@ export default function RegisterClient() {
                 {/* ── Step 4: Horário de funcionamento ── */}
                 {step === 4 && (
                   <div className="flex flex-1 flex-col">
-                    <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">Horário de funcionamento</h2>
+                    <h2 className="text-[23px] font-bold text-wa-ink">Horário de funcionamento</h2>
                     <p className="mt-1.5 text-sm leading-normal text-wa-ink-2">
                       Sem isso, ninguém consegue marcar consulta: a agenda fica vazia. Dá pra ajustar depois em Configurações.
                     </p>
 
                     <div className="mt-7 flex flex-col gap-5">
-                      <div className="rounded-wa border-[1.5px] border-wa-line bg-[#fbfcfb] px-4 py-3.5">
+                      <div className="rounded-wa border-[1.5px] border-input bg-[#fbfcfb] px-4 py-3.5">
                         <div className="flex items-center gap-2 text-sm font-semibold text-wa-ink">
                           <Clock className="size-4 shrink-0 text-wa-brand-600" />
                           Segunda a sexta
@@ -1031,14 +1031,14 @@ export default function RegisterClient() {
                             type="time"
                             value={weekdayOpen}
                             onChange={(e) => setWeekdayOpen(e.target.value)}
-                            className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-wa-line bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
+                            className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-input bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
                           />
                           <span className="shrink-0">até</span>
                           <Input
                             type="time"
                             value={weekdayClose}
                             onChange={(e) => setWeekdayClose(e.target.value)}
-                            className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-wa-line bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
+                            className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-input bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
                           />
                         </div>
                       </div>
@@ -1059,14 +1059,14 @@ export default function RegisterClient() {
                               type="time"
                               value={saturdayOpen}
                               onChange={(e) => setSaturdayOpen(e.target.value)}
-                              className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-wa-line bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
+                              className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-input bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
                             />
                             <span className="shrink-0">até</span>
                             <Input
                               type="time"
                               value={saturdayClose}
                               onChange={(e) => setSaturdayClose(e.target.value)}
-                              className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-wa-line bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
+                              className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-input bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
                             />
                           </div>
                         )}
@@ -1088,14 +1088,14 @@ export default function RegisterClient() {
                               type="time"
                               value={sundayOpen}
                               onChange={(e) => setSundayOpen(e.target.value)}
-                              className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-wa-line bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
+                              className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-input bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
                             />
                             <span className="shrink-0">até</span>
                             <Input
                               type="time"
                               value={sundayClose}
                               onChange={(e) => setSundayClose(e.target.value)}
-                              className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-wa-line bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
+                              className="h-9 min-h-9 w-full min-w-0 flex-1 rounded-[7px] border-input bg-white px-2.5 py-1.5 text-[13.5px] text-wa-ink shadow-none sm:h-9"
                             />
                           </div>
                         )}
@@ -1125,7 +1125,7 @@ export default function RegisterClient() {
                 {/* ── Step 5: Tipos de atendimento ── */}
                 {step === 5 && (
                   <div className="flex flex-1 flex-col">
-                    <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">Tipos de atendimento</h2>
+                    <h2 className="text-[23px] font-bold text-wa-ink">Tipos de atendimento</h2>
                     <p className="mt-1.5 text-sm leading-normal text-wa-ink-2">
                       A &ldquo;lista&rdquo; de serviços que aparece na hora de marcar consulta. Já sugerimos os mais comuns. Pode ajustar depois.
                     </p>
@@ -1134,7 +1134,7 @@ export default function RegisterClient() {
                       {appointmentTypes.map((t, i) => (
                         <div
                           key={t.name}
-                          className="flex items-center gap-3 rounded-wa border-[1.5px] border-wa-line bg-[#fbfcfb] px-4 py-3"
+                          className="flex items-center gap-3 rounded-wa border-[1.5px] border-input bg-[#fbfcfb] px-4 py-3"
                         >
                           <Checkbox checked={t.checked} onCheckedChange={() => toggleAppointmentType(i)} />
                           <span className="flex-1 text-sm font-semibold text-wa-ink">{t.name}</span>
@@ -1145,7 +1145,7 @@ export default function RegisterClient() {
                             value={t.duration_minutes}
                             disabled={!t.checked}
                             onChange={(e) => updateAppointmentTypeDuration(i, e.target.value)}
-                            className="h-9 w-13.5 min-h-9 rounded-[7px] border-wa-line bg-white px-2.5 py-1.5 text-center text-[13.5px] text-wa-ink shadow-none sm:h-9"
+                            className="h-9 w-13.5 min-h-9 rounded-[7px] border-input bg-white px-2.5 py-1.5 text-center text-[13.5px] text-wa-ink shadow-none sm:h-9"
                           />
                           <span className="text-xs text-wa-ink-3">min</span>
                         </div>
@@ -1177,7 +1177,7 @@ export default function RegisterClient() {
                       <div className="mx-auto mb-4.5 flex size-16 items-center justify-center rounded-2xl bg-wa-brand-50">
                         <ClipboardCheck className="size-7.5 text-wa-brand-600" />
                       </div>
-                      <h2 className="text-[23px] font-extrabold tracking-[-0.01em] text-wa-ink">Tudo pronto!</h2>
+                      <h2 className="text-[23px] font-bold text-wa-ink">Tudo pronto!</h2>
                       <p className="mx-auto mt-2.5 text-sm leading-normal text-wa-ink-2">
                         Revise as etapas anteriores se precisar. Ao confirmar, criamos sua clínica e enviamos um código por e-mail para validar sua conta.
                       </p>

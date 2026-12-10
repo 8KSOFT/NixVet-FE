@@ -78,19 +78,19 @@ function ResumoTab({ h, canSee }: { h: Hospitalization; canSee: boolean }) {
     <div className="grid gap-4 sm:grid-cols-2">
       {rows.map(([label, value]) => (
         <div key={label} className="space-y-0.5">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{label}</p>
+          <p className="text-xs font-medium text-muted-foreground ">{label}</p>
           <p className="text-sm">{value ?? '—'}</p>
         </div>
       ))}
       {h.belongings && (
         <div className="col-span-2 space-y-0.5">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t('internacaoDetail.resumo.belongings')}</p>
+          <p className="text-xs font-medium text-muted-foreground ">{t('internacaoDetail.resumo.belongings')}</p>
           <p className="text-sm whitespace-pre-wrap">{h.belongings}</p>
         </div>
       )}
       {h.notes && (
         <div className="col-span-2 space-y-0.5">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{t('internacaoDetail.resumo.notes')}</p>
+          <p className="text-xs font-medium text-muted-foreground ">{t('internacaoDetail.resumo.notes')}</p>
           <p className="text-sm whitespace-pre-wrap">{h.notes}</p>
         </div>
       )}
@@ -207,7 +207,7 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
           <div className="hidden overflow-x-auto md:block">
             <Table>
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('internacaoDetail.costs.table.type')}</TableHead>
                   <TableHead>{t('internacaoDetail.costs.table.date')}</TableHead>
                   <TableHead>{t('internacaoDetail.costs.table.description')}</TableHead>
@@ -220,7 +220,7 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
               </TableHeader>
               <TableBody>
                 {costs.map((c) => (
-                  <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-gray-300 h-15" key={c.id}>
+                  <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-border-strong h-15" key={c.id}>
                     <TableCell>
                       <Badge variant="outline">{COST_TYPE_LABELS[c.type] ?? c.type}</Badge>
                     </TableCell>
@@ -248,7 +248,7 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
           {/* Mobile: cards */}
           <div className="space-y-2 md:hidden">
             {costs.map((c) => (
-              <div key={c.id} className="rounded-lg border border-gray-300 p-3">
+              <div key={c.id} className="rounded-lg border border-border-strong p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <Badge variant="outline">{COST_TYPE_LABELS[c.type] ?? c.type}</Badge>
@@ -294,7 +294,7 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
         title={t('internacaoDetail.costs.dialog.title')}
         footer={
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Button variant="outline" className="border border-gray-300" onClick={() => setOpenAdd(false)}>
+            <Button variant="outline" className="border border-border-strong" onClick={() => setOpenAdd(false)}>
               {t('internacaoDetail.costs.dialog.cancel')}
             </Button>
             <Button onClick={addCost} className="bg-primary">{t('internacaoDetail.costs.dialog.submit')}</Button>
@@ -489,7 +489,7 @@ function OcorrenciasTab({ hospitalizationId }: { hospitalizationId: string }) {
         title={t('internacaoDetail.evolutions.dialog.title')}
         footer={
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Button variant="outline" className="border border-gray-300" onClick={() => setOpenNew(false)}>
+            <Button variant="outline" className="border border-border-strong" onClick={() => setOpenNew(false)}>
               {t('internacaoDetail.evolutions.dialog.cancel')}
             </Button>
             <Button onClick={createOcorrencia} className="bg-primary">{t('internacaoDetail.evolutions.dialog.submit')}</Button>
@@ -686,7 +686,7 @@ function MedicacoesTab({ hospitalizationId }: { hospitalizationId: string }) {
         title={t('internacaoDetail.medications.dialog.title')}
         footer={
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Button variant="outline" className="border border-gray-300" onClick={() => setOpenNew(false)}>
+            <Button variant="outline" className="border border-border-strong" onClick={() => setOpenNew(false)}>
               {t('internacaoDetail.medications.dialog.cancel')}
             </Button>
             <Button onClick={prescribe} className="bg-primary">{t('internacaoDetail.medications.dialog.submit')}</Button>
@@ -834,15 +834,15 @@ function SbarTab({ hospitalizationId, status }: { hospitalizationId: string; sta
           reports.map((r) => {
             const open = expanded.has(r.id);
             return (
-              <div key={r.id} className="overflow-hidden rounded-lg border border-slate-200 bg-white">
-                <button type="button" onClick={() => toggle(r.id)} className="flex w-full flex-wrap items-center gap-3 px-4 py-3 text-left hover:bg-slate-50">
+              <div key={r.id} className="overflow-hidden rounded-lg border border-border bg-white">
+                <button type="button" onClick={() => toggle(r.id)} className="flex w-full flex-wrap items-center gap-3 px-4 py-3 text-left hover:bg-muted">
                   <span className="text-sm font-medium">{new Date(r.report_date).toLocaleDateString('pt-BR')}</span>
                   {r.author?.name && <span className="text-sm text-muted-foreground">{r.author.name}</span>}
                   {r.ai_reviewed && <Badge variant="secondary" className="gap-1"><Sparkles className="size-3" /> {t('internacaoDetail.sbar.aiBadge')}</Badge>}
                   <ChevronDown className={`ml-auto size-4 transition-transform ${open ? 'rotate-180' : ''}`} />
                 </button>
                 {open && (
-                  <div className="space-y-2 border-t border-slate-200 px-4 py-3 text-sm">
+                  <div className="space-y-2 border-t border-border px-4 py-3 text-sm">
                     <div><span className="font-semibold">{t('internacaoDetail.sbar.fields.s')}</span> {r.suspicion || '—'}</div>
                     <div><span className="font-semibold">{t('internacaoDetail.sbar.fields.b')}</span> {r.brief_history || '—'}</div>
                     <div><span className="font-semibold">{t('internacaoDetail.sbar.fields.a')}</span> {r.assessment || '—'}</div>
@@ -923,7 +923,7 @@ function VisitasTab({ hospitalizationId, status }: { hospitalizationId: string; 
         ) : (
           <div className="space-y-2">
             {visits.map((v) => (
-              <div key={v.id} className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm">
+              <div key={v.id} className="rounded-lg border border-border bg-white px-4 py-3 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">{new Date(v.visited_at).toLocaleString('pt-BR')}</span>
                   {v.visitor_name && <span className="text-muted-foreground">· {v.visitor_name}</span>}
@@ -1254,7 +1254,7 @@ function HospitalizationDetailPageContent() {
         title={t('internacaoDetail.discharge.title')}
         footer={
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Button variant="outline" className="border border-gray-300" onClick={() => setOpenDischarge(false)}>
+            <Button variant="outline" className="border border-border-strong" onClick={() => setOpenDischarge(false)}>
               {t('internacaoDetail.discharge.cancel')}
             </Button>
             <Button variant="destructive" onClick={handleDischarge}>

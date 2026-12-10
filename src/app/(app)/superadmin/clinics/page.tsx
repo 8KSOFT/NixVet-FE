@@ -414,10 +414,10 @@ export default function SuperadminClinicsPage() {
         ) : (
           <>
             {/* Desktop / tablet: tabela */}
-            <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+            <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>Clínica</TableHead>
                     <TableHead>Código</TableHead>
                     <TableHead>Admin</TableHead>
@@ -433,7 +433,7 @@ export default function SuperadminClinicsPage() {
                     <TableRow>
                       <TableCell
                         colSpan={8}
-                        className="border-t border-slate-200 py-8 text-center text-sm text-slate-500"
+                        className="border-t border-border py-8 text-center text-sm text-muted-foreground"
                       >
                         Nenhuma clínica cadastrada.
                       </TableCell>
@@ -441,7 +441,7 @@ export default function SuperadminClinicsPage() {
                   ) : (
                     rows.map((row) => (
                       <TableRow
-                        className="border-b border-gray-300 h-15"
+                        className="border-b border-border-strong h-15"
                         key={row.id}
                       >
                         <TableCell>
@@ -524,12 +524,12 @@ export default function SuperadminClinicsPage() {
             {/* Mobile: cards */}
             <div className="space-y-3 md:hidden">
               {rows.length === 0 ? (
-                <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+                <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
                   Nenhuma clínica cadastrada.
                 </div>
               ) : (
                 rows.map((row) => (
-                  <div key={row.id} className="rounded-lg border border-gray-300 bg-white p-4">
+                  <div key={row.id} className="rounded-lg border border-border-strong bg-white p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{row.name}</p>
@@ -591,7 +591,7 @@ export default function SuperadminClinicsPage() {
                       </div>
                     </div>
 
-                    <div className="mt-3 border-t border-gray-200 pt-2">
+                    <div className="mt-3 border-t border-border pt-2">
                       {renderRowActions(row)}
                     </div>
                   </div>
@@ -665,7 +665,7 @@ export default function SuperadminClinicsPage() {
             <Button
               type="button"
               variant="outline"
-              className="border border-gray-300"
+              className="border border-border-strong"
               onClick={() => setCreateOpen(false)}
             >
               Cancelar

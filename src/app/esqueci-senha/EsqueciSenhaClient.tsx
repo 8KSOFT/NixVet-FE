@@ -9,7 +9,7 @@ import { ArrowLeft, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { LogoCompactoDynamic } from '@/components/shared/componentizedImages/LogoCompactoDynamic';
+import { LogoColored } from '@/components/shared/componentizedImages/LogoColored';
 import api from '@/lib/axios';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import { detectSubdomainClient } from '@/lib/subdomain';
@@ -130,11 +130,8 @@ export default function EsqueciSenhaClient() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6 py-10">
       <div className="w-full max-w-sm">
-        <div className="mb-8 flex items-end gap-2">
-          <LogoCompactoDynamic width="36" height="36" />
-          <h1 className="font-heading text-[26px] leading-6 tracking-tight scale-y-85">
-            <span className="text-foreground">NixVet</span>
-          </h1>
+        <div className="mb-8">
+          <LogoColored width="170px" height="36px" />
         </div>
 
         <h2 className="text-xl font-semibold text-foreground">
@@ -189,7 +186,7 @@ export default function EsqueciSenhaClient() {
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 placeholder="000000"
-                className="tracking-[0.4em]"
+                className=""
                 required
               />
             </div>

@@ -20,7 +20,7 @@ function FaqItems() {
           <AccordionTrigger className="text-[15.5px] font-semibold text-brand-deep-dark hover:no-underline data-[state=open]:text-primary [&>svg]:text-brand-deep-dark/50 data-[state=open]:[&>svg]:text-primary">
             {item.question}
           </AccordionTrigger>
-          <AccordionContent className="text-[14.5px] leading-relaxed text-gray-500">
+          <AccordionContent className="text-[14.5px] leading-relaxed text-muted-foreground">
             {item.answerNode ?? item.answer}
           </AccordionContent>
         </AccordionItem>

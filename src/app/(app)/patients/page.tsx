@@ -307,7 +307,7 @@ function PatientsContent() {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mb-8">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">{t('patients.title')}</h1>
+        <h1 className="text-2xl font-bold flex items-center gap-2">{t('patients.title')}</h1>
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative sm:w-60">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -348,7 +348,7 @@ function PatientsContent() {
 
       {startAtendimentoIntent && (
         <div className="mb-4 flex flex-col gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 text-sm text-slate-700">
+          <div className="flex items-center gap-2 text-sm text-foreground">
             <Stethoscope className="h-4 w-4 shrink-0 text-primary" />
             {t('patients.startAtendimentoBanner')}
           </div>
@@ -376,17 +376,17 @@ function PatientsContent() {
       ) : (
         <div>
           {patients.length === 0 ? (
-            <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
               {search ? t('patients.emptySearchResult', { search }) : t('patients.emptyState')}
             </div>
           ) : (
             <>
               {/* Desktop / tablet: tabela */}
-              <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+              <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
                     {/* Borda ou fundo customizado para o cabeçalho se desejar */}
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('patients.table.name')}</TableHead>
                       <TableHead>{t('patients.table.species')}</TableHead>
                       <TableHead>{t('patients.table.breed')}</TableHead>
@@ -399,7 +399,7 @@ function PatientsContent() {
                       /* Aplica a cor gray-300 na borda inferior da linha */
                       <TableRow
                         className={cn(
-                          'border-b border-gray-300 h-15',
+                          'border-b border-border-strong h-15',
                           startAtendimentoIntent && 'cursor-pointer hover:bg-primary/5',
                         )}
                         key={record.id}
@@ -462,7 +462,7 @@ function PatientsContent() {
                   <div
                     key={record.id}
                     className={cn(
-                      'rounded-lg border border-gray-300 bg-white p-4',
+                      'rounded-lg border border-border-strong bg-white p-4',
                       startAtendimentoIntent && 'cursor-pointer active:bg-primary/5',
                     )}
                     onClick={() => handleRowClick(record)}
@@ -491,7 +491,7 @@ function PatientsContent() {
                     </div>
 
                     <div
-                      className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2"
+                      className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <Button asChild variant="ghost" size="icon" className="p-0" title={t('patients.viewTimeline')}>
@@ -548,7 +548,7 @@ function PatientsContent() {
             <Button
               type="button"
               variant="outline"
-              className="border border-gray-300"
+              className="border border-border-strong"
               onClick={() => setModalVisible(false)}
             >
               {t('patients.cancel')}
@@ -579,7 +579,7 @@ function PatientsContent() {
               rules={{ required: t('patients.form.required') }}
               render={({ field }) => (
                 <Input
-                  className="ring-none border-gray-300 shadow-none"
+                  className="ring-none border-border-strong shadow-none"
                   id="name"
                   {...field}
                   value={field.value ?? ''}
@@ -607,33 +607,33 @@ function PatientsContent() {
                 <RadioGroup
                   value={field.value}
                   onValueChange={field.onChange}
-                  className="flex min-h-11 items-stretch gap-0 border border-gray-300 rounded-lg overflow-hidden"
+                  className="flex min-h-11 items-stretch gap-0 border border-border-strong rounded-lg overflow-hidden"
                 >
                   {/* LADO ESQUERDO: Transforma a div em Label clicável */}
                   <label
                     htmlFor="tutor-yes"
-                    className="w-1/2 flex items-center gap-2 p-3 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors"
+                    className="w-1/2 flex items-center gap-2 p-3 cursor-pointer hover:bg-muted active:bg-muted transition-colors"
                   >
                     <RadioGroupItem
                       value="yes"
                       id="tutor-yes"
-                      className="size-4 shrink-0 bg-gray-300 data-[state=checked]:bg-transparent flex items-center justify-center [&_span]:flex [&_span]:items-center [&_span]:justify-center [&_span]:size-full [&_svg]:!size-[85%] [&_svg]:fill-current"
+                      className="size-4 shrink-0 bg-slate-300 data-[state=checked]:bg-transparent flex items-center justify-center [&_span]:flex [&_span]:items-center [&_span]:justify-center [&_span]:size-full [&_svg]:!size-[85%] [&_svg]:fill-current"
                     />
                     <span className="text-sm font-normal text-foreground">{t('patients.form.tutorChoiceYes')}</span>
                   </label>
 
                   {/* Linha Divisória Central */}
-                  <div className="w-px self-stretch bg-gray-300 shrink-0"></div>
+                  <div className="w-px self-stretch bg-slate-300 shrink-0"></div>
 
                   {/* LADO DIREITO: Transforma a div em Label clicável */}
                   <label
                     htmlFor="tutor-no"
-                    className="w-1/2 flex items-center gap-2 p-3 cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors"
+                    className="w-1/2 flex items-center gap-2 p-3 cursor-pointer hover:bg-muted active:bg-muted transition-colors"
                   >
                     <RadioGroupItem
                       value="no"
                       id="tutor-no"
-                      className="size-4 shrink-0 bg-gray-300 data-[state=checked]:bg-transparent flex items-center justify-center [&_span]:flex [&_span]:items-center [&_span]:justify-center [&_span]:size-full [&_svg]:!size-[85%] [&_svg]:fill-current"
+                      className="size-4 shrink-0 bg-slate-300 data-[state=checked]:bg-transparent flex items-center justify-center [&_span]:flex [&_span]:items-center [&_span]:justify-center [&_span]:size-full [&_svg]:!size-[85%] [&_svg]:fill-current"
                     />
                     <span className="text-sm font-normal text-foreground">{t('patients.form.tutorChoiceNo')}</span>
                   </label>

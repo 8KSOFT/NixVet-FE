@@ -78,7 +78,7 @@ function TasksContent() {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-8">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">Tarefas clínicas</h1>
+        <h1 className="text-2xl font-bold flex items-center gap-2">Tarefas clínicas</h1>
         <Button onClick={() => setModalOpen(true)} className="w-full bg-primary sm:w-auto">
           <Plus className="w-4 h-4 mr-2" /> Nova tarefa
         </Button>
@@ -89,16 +89,16 @@ function TasksContent() {
             <Loader2 className="w-6 h-6 animate-spin text-primary" />
           </div>
         ) : list.length === 0 ? (
-          <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
             Nenhuma tarefa cadastrada.
           </div>
         ) : (
           <div>
             {/* Desktop / tablet: tabela */}
-            <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+            <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>Paciente</TableHead>
                     <TableHead>Tipo</TableHead>
                     <TableHead>Vencimento</TableHead>
@@ -108,7 +108,7 @@ function TasksContent() {
                 </TableHeader>
                 <TableBody>
                   {list.map((task) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={task.id}>
+                    <TableRow className="border-b border-border-strong h-15" key={task.id}>
                       <TableCell>
                         <div className="flex items-center gap-2">
                           <ProfilePhoto url={task.patient?.photo_url} name={task.patient?.name} className="size-8" />
@@ -145,7 +145,7 @@ function TasksContent() {
             {/* Mobile: cards */}
             <div className="space-y-3 md:hidden">
               {list.map((task) => (
-                <div key={task.id} className="rounded-lg border border-gray-300 bg-white p-4">
+                <div key={task.id} className="rounded-lg border border-border-strong bg-white p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">
                       <ProfilePhoto url={task.patient?.photo_url} name={task.patient?.name} className="size-8 shrink-0" />
@@ -159,7 +159,7 @@ function TasksContent() {
                     </Badge>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-gray-200 pt-2 text-sm">
+                  <div className="mt-3 flex items-center justify-between border-t border-border pt-2 text-sm">
                     <div>
                       <p className="text-xs text-muted-foreground">Vencimento</p>
                       <p>{task.due_date || '—'}</p>

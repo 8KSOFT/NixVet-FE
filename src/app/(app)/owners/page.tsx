@@ -116,11 +116,11 @@ function OwnerPetsList({ tutorId }: { tutorId: string }) {
   }
 
   if (!pets || pets.length === 0) {
-    return <p className="py-2 text-sm text-slate-500">{t('owners.pets.empty')}</p>;
+    return <p className="py-2 text-sm text-muted-foreground">{t('owners.pets.empty')}</p>;
   }
 
   return (
-    <ul className="divide-y divide-gray-200">
+    <ul className="divide-y divide-border">
       {pets.map((pet) => (
         <li key={pet.id} className="flex items-center justify-between gap-3 py-2">
           <div className="flex min-w-0 items-center gap-2">
@@ -344,14 +344,14 @@ export default function OwnersPage() {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mb-8">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">{t('owners.title')}</h1>
+        <h1 className="text-2xl font-bold flex items-center gap-2">{t('owners.title')}</h1>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-md border border-gray-300 bg-white p-0.5">
+          <div className="flex rounded-md border border-border-strong bg-white p-0.5">
             <Button
               variant="ghost"
               size="sm"
               aria-pressed={!somentePendentes}
-              className={!somentePendentes ? 'bg-slate-100 font-semibold' : 'text-slate-500'}
+              className={!somentePendentes ? 'bg-muted font-semibold' : 'text-muted-foreground'}
               onClick={() => {
                 setSomentePendentes(false);
                 setListPage(1);
@@ -364,7 +364,7 @@ export default function OwnersPage() {
               size="sm"
               aria-pressed={somentePendentes}
               title={t('owners.pendingHint')}
-              className={somentePendentes ? 'bg-amber-100 font-semibold text-amber-900' : 'text-slate-500'}
+              className={somentePendentes ? 'bg-amber-100 font-semibold text-amber-900' : 'text-muted-foreground'}
               onClick={() => {
                 // Volta para a primeira página: a página 3 da lista completa
                 // quase nunca existe na lista filtrada, e cairia em "vazio".
@@ -382,20 +382,20 @@ export default function OwnersPage() {
       </div>
 
       {loading ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center">
           <Loader2 className="mx-auto h-6 w-6 animate-spin text-muted-foreground" />
         </div>
       ) : tutors.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {somentePendentes ? t('owners.pendingEmpty') : t('owners.empty')}
         </div>
       ) : (
         <>
           {/* Desktop / tablet: tabela */}
-          <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+          <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('owners.table.name')}</TableHead>
                   <TableHead>{t('owners.table.email')}</TableHead>
                   <TableHead>{t('owners.table.phone')}</TableHead>
@@ -409,7 +409,7 @@ export default function OwnersPage() {
                   return (
                   <React.Fragment key={tutor.id}>
                   <TableRow
-                    className="border-b border-gray-300 h-15 cursor-pointer"
+                    className="border-b border-border-strong h-15 cursor-pointer"
                     onClick={() => togglePets(tutor.id)}
                     aria-expanded={expanded}
                   >
@@ -423,7 +423,7 @@ export default function OwnersPage() {
                           }}
                           aria-expanded={expanded}
                           aria-label={t('owners.pets.toggleAria', { name: tutor.name })}
-                          className="shrink-0 rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                          className="shrink-0 rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
                         >
                           <ChevronDown className={cn('h-4 w-4 transition-transform', expanded && 'rotate-180')} />
                         </button>
@@ -474,9 +474,9 @@ export default function OwnersPage() {
                     </TableCell>
                   </TableRow>
                   {expanded && (
-                    <TableRow className="border-b border-gray-300 bg-slate-50 hover:bg-slate-50">
+                    <TableRow className="border-b border-border-strong bg-muted hover:bg-muted">
                       <TableCell colSpan={5} className="py-3">
-                        <div className="flex items-center gap-1.5 pb-1 text-xs font-medium text-slate-500">
+                        <div className="flex items-center gap-1.5 pb-1 text-xs font-medium text-muted-foreground">
                           <PawPrint className="h-3.5 w-3.5" />
                           {t('owners.pets.sectionTitle', { name: tutor.name })}
                         </div>
@@ -498,7 +498,7 @@ export default function OwnersPage() {
               return (
               <div
                 key={tutor.id}
-                className="cursor-pointer rounded-lg border border-gray-300 bg-white p-4"
+                className="cursor-pointer rounded-lg border border-border-strong bg-white p-4"
                 onClick={() => togglePets(tutor.id)}
                 aria-expanded={expanded}
               >
@@ -518,7 +518,7 @@ export default function OwnersPage() {
                     }}
                     aria-expanded={expanded}
                     aria-label={t('owners.pets.toggleAria', { name: tutor.name })}
-                    className="ml-auto shrink-0 rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                    className="ml-auto shrink-0 rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
                   >
                     <ChevronDown className={cn('h-4 w-4 transition-transform', expanded && 'rotate-180')} />
                   </button>
@@ -540,8 +540,8 @@ export default function OwnersPage() {
                 </div>
 
                 {expanded && (
-                  <div className="mt-3 border-t border-gray-200 pt-2" onClick={(e) => e.stopPropagation()}>
-                    <div className="flex items-center gap-1.5 pb-1 text-xs font-medium text-slate-500">
+                  <div className="mt-3 border-t border-border pt-2" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex items-center gap-1.5 pb-1 text-xs font-medium text-muted-foreground">
                       <PawPrint className="h-3.5 w-3.5" />
                       {t('owners.pets.sectionTitle', { name: tutor.name })}
                     </div>
@@ -550,7 +550,7 @@ export default function OwnersPage() {
                 )}
 
                 <div
-                  className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2"
+                  className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => handleEdit(tutor)}>

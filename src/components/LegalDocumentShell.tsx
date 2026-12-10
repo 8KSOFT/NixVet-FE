@@ -40,7 +40,7 @@ export default function LegalDocumentShell({
         </header>
 
         <div className="mx-auto mt-12 max-w-4xl px-2 md:mt-16">
-          <h1 className="font-heading text-3xl font-black leading-tight text-white md:text-5xl">{title}</h1>
+          <h1 className="font-heading text-3xl font-bold leading-tight text-white md:text-5xl">{title}</h1>
           <p className="mt-4 inline-block rounded-full border border-white/30 bg-white/15 px-3 py-1 text-[13px] font-semibold text-white">
             Última atualização: {lastUpdated}
           </p>

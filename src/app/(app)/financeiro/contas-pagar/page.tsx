@@ -388,17 +388,17 @@ export default function ContasPagarPage() {
           ) : payables.length === 0 ? (
             <p className="py-8 text-center text-sm text-muted-foreground">{t('financeiroContasPagar.emptyState')}</p>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-slate-200">
+            <div className="overflow-x-auto rounded-lg border border-border">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.tableHeaderDueDate')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.supplierLabel')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.descriptionLabel')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.categoryLabel')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.amountLabel')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-left text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.statusLabel')}</TableHead>
-                    <TableHead className="border-l border-slate-200 px-3 py-2 text-right text-xs uppercase tracking-[0.12em] text-slate-600">{t('financeiroContasPagar.tableHeaderActions')}</TableHead>
+                    <TableHead className="px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroContasPagar.tableHeaderDueDate')}</TableHead>
+                    <TableHead className="border-l border-border px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroContasPagar.supplierLabel')}</TableHead>
+                    <TableHead className="border-l border-border px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroContasPagar.descriptionLabel')}</TableHead>
+                    <TableHead className="border-l border-border px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroContasPagar.categoryLabel')}</TableHead>
+                    <TableHead className="border-l border-border px-3 py-2 text-right text-xs text-muted-foreground">{t('financeiroContasPagar.amountLabel')}</TableHead>
+                    <TableHead className="border-l border-border px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroContasPagar.statusLabel')}</TableHead>
+                    <TableHead className="border-l border-border px-3 py-2 text-right text-xs text-muted-foreground">{t('financeiroContasPagar.tableHeaderActions')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -406,19 +406,19 @@ export default function ContasPagarPage() {
                     const meta = STATUS_META[p.status];
                     return (
                       <TableRow key={p.id} className={cn(p.status === 'overdue' && 'bg-red-50/50')}>
-                        <TableCell className="border border-slate-200 px-3 py-3 text-slate-600">
+                        <TableCell className="border border-border px-3 py-3 text-muted-foreground">
                           {new Date(`${p.due_date}T12:00:00`).toLocaleDateString('pt-BR')}
                         </TableCell>
-                        <TableCell className="border border-slate-200 px-3 py-3 text-slate-600">{p.supplier ?? '—'}</TableCell>
-                        <TableCell className="max-w-[260px] truncate border border-slate-200 px-3 py-3 text-slate-600">{p.description}</TableCell>
-                        <TableCell className="border border-slate-200 px-3 py-3 text-slate-600">
+                        <TableCell className="border border-border px-3 py-3 text-muted-foreground">{p.supplier ?? '—'}</TableCell>
+                        <TableCell className="max-w-[260px] truncate border border-border px-3 py-3 text-muted-foreground">{p.description}</TableCell>
+                        <TableCell className="border border-border px-3 py-3 text-muted-foreground">
                           <Badge variant="secondary">{catLabel(p.category)}</Badge>
                         </TableCell>
-                        <TableCell className="border border-slate-200 px-3 py-3 text-right tabular-nums text-slate-600">{fmt(p.amount)}</TableCell>
-                        <TableCell className="border border-slate-200 px-3 py-3">
+                        <TableCell className="border border-border px-3 py-3 text-right tabular-nums text-muted-foreground">{fmt(p.amount)}</TableCell>
+                        <TableCell className="border border-border px-3 py-3">
                           <Badge variant={meta.variant} className={meta.className}>{meta.label}</Badge>
                         </TableCell>
-                        <TableCell className="border border-slate-200 px-3 py-3 text-right">
+                        <TableCell className="border border-border px-3 py-3 text-right">
                           {p.status === 'pending' || p.status === 'overdue' ? (
                             <div className="flex justify-end gap-2">
                               <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => openPay(p)}>
@@ -480,7 +480,7 @@ export default function ContasPagarPage() {
         preventOutsideClose
         footer={
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Button type="button" variant="outline" className="border border-gray-300" onClick={() => setDrawerOpen(false)} disabled={saving}>
+            <Button type="button" variant="outline" className="border border-border-strong" onClick={() => setDrawerOpen(false)} disabled={saving}>
               {t('financeiroContasPagar.cancel')}
             </Button>
             <Button type="button" onClick={submitForm} disabled={saving}>

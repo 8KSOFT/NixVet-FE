@@ -216,7 +216,7 @@ export default function HolidaysPage() {
               <div className="hidden overflow-x-auto md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsHolidays.date')}</TableHead>
                     <TableHead>{t('settingsHolidays.name')}</TableHead>
                     <TableHead>{t('settingsHolidays.type')}</TableHead>
@@ -226,7 +226,7 @@ export default function HolidaysPage() {
                 </TableHeader>
                 <TableBody>
                   {holidays.map((h) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={h.id}>
+                    <TableRow className="border-b border-border-strong h-15" key={h.id}>
                       <TableCell className="font-mono">{formatDate(h.date)}</TableCell>
                       <TableCell>{h.name}</TableCell>
                       <TableCell>
@@ -275,7 +275,7 @@ export default function HolidaysPage() {
               {/* Mobile: cards */}
               <div className="space-y-2 md:hidden">
                 {holidays.map((h) => (
-                  <div key={h.id} className="rounded-lg border border-gray-300 p-3">
+                  <div key={h.id} className="rounded-lg border border-border-strong p-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{h.name}</p>
@@ -415,10 +415,10 @@ export default function HolidaysPage() {
                   </div>
                 </div>
                 {/* Desktop / tablet: tabela */}
-                <div className="hidden max-h-[40vh] overflow-y-auto overflow-x-auto rounded-lg border border-gray-300 md:block">
+                <div className="hidden max-h-[40vh] overflow-y-auto overflow-x-auto rounded-lg border border-border-strong md:block">
                   <Table className="min-w-full border-collapse bg-white text-sm">
                     <TableHeader>
-                      <TableRow className="border-b border-gray-300 h-15">
+                      <TableRow className="border-b border-border-strong h-15">
                         <TableHead className="w-10"></TableHead>
                         <TableHead>{t('settingsHolidays.date')}</TableHead>
                         <TableHead>{t('settingsHolidays.name')}</TableHead>
@@ -427,7 +427,7 @@ export default function HolidaysPage() {
                     </TableHeader>
                     <TableBody>
                       {suggestions.map((s, i) => (
-                        <TableRow key={i} className={selectedSuggestions.has(i) ? 'border-b border-gray-300 h-15' : 'opacity-50 border-b border-gray-300 h-15'}>
+                        <TableRow key={i} className={selectedSuggestions.has(i) ? 'border-b border-border-strong h-15' : 'opacity-50 border-b border-border-strong h-15'}>
                           <TableCell>
                             <Checkbox
                               checked={selectedSuggestions.has(i)}
@@ -454,7 +454,7 @@ export default function HolidaysPage() {
                   {suggestions.map((s, i) => (
                     <label
                       key={i}
-                      className={`flex items-start gap-3 rounded-lg border border-gray-300 p-3 ${
+                      className={`flex items-start gap-3 rounded-lg border border-border-strong p-3 ${
                         selectedSuggestions.has(i) ? '' : 'opacity-50'
                       }`}
                     >

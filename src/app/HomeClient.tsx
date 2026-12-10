@@ -108,7 +108,7 @@ export default function HomeClient() {
               </span>
             </RevealOnScroll>
             <RevealOnScroll>
-              <h1 className="flex flex-col font-black text-white mb-6 text-5xl md:text-7xl sm:text-6xl tracking-wide leading-thight">
+              <h1 className="flex flex-col font-bold text-white mb-6 text-5xl md:text-7xl sm:text-6xl leading-thight">
                 Sua clínica <p>organizada.</p>
                 <span className="text-white/90 bg-clip-text">
                   Seu WhatsApp, <p>respondendo sozinho.</p>
@@ -184,13 +184,13 @@ export default function HomeClient() {
 
             <RevealOnScroll delayClassName="motion-safe:[transition-delay:140ms]">
               {isTinyScreen ? (
-                <h2 className="text-white font-extralight text-[22px]">
+                <h2 className="text-white font-normal text-[22px]">
                   <span>Tecnologia de ponta</span>
                   <p> desenvolvida para otimizar</p>
                   <p>cada aspecto da sua clínica</p>
                 </h2>
               ) : (
-                <h2 className="text-white font-extralight text-[25px] lg:text-[25px] md:text-[20px] sm:text-[18px]">
+                <h2 className="text-white font-normal text-[25px] lg:text-[25px] md:text-[20px] sm:text-[18px]">
                   <span>Tecnologia de ponta desenvolvida para</span>
                   <p>otimizar cada aspecto da sua clínica</p>
                 </h2>
@@ -276,7 +276,7 @@ export default function HomeClient() {
                                 {feature.title}
                               </h4>
                             </div>
-                            <p className="mb-4 text-[15px] leading-relaxed text-gray-500">
+                            <p className="mb-4 text-[15px] leading-relaxed text-muted-foreground">
                               {feature.description}
                             </p>
                             <ul className="flex flex-wrap gap-2">
@@ -294,7 +294,7 @@ export default function HomeClient() {
                           </div>
                           <div className="w-full shrink-0 rounded-xl border border-border bg-white p-4 shadow-sm sm:w-55">
                             <div className="mb-3 flex items-center justify-between">
-                              <span className="text-xs font-bold tracking-wide text-brand-deep-dark uppercase">
+                              <span className="text-xs font-bold text-brand-deep-dark ">
                                 Receita.pdf
                               </span>
                               <FileSignature className="size-4 text-primary" />
@@ -320,7 +320,7 @@ export default function HomeClient() {
                               {feature.title}
                             </h4>
                           </div>
-                          <p className="text-[15px] leading-relaxed text-gray-500">
+                          <p className="text-[15px] leading-relaxed text-muted-foreground">
                             {feature.description}
                           </p>
                         </>
@@ -352,10 +352,10 @@ export default function HomeClient() {
       <section id="demo" className="relative w-full bg-[#eef7f3] px-4 py-20 lg:px-6">
         <div className="mx-auto max-w-6xl">
           <RevealOnScroll className="mx-auto mb-12 max-w-2xl text-center">
-            <span className="mb-2.5 block text-[13px] font-bold tracking-wider text-brand-deep-dark uppercase">
+            <span className="mb-2.5 block text-[13px] font-bold text-brand-deep-dark ">
               Veja por dentro
             </span>
-            <h2 className="text-brand-deep-dark text-[32px] font-black leading-tight lg:text-[42px] md:text-[36px]">
+            <h2 className="text-brand-deep-dark text-[32px] font-bold leading-tight lg:text-[42px] md:text-[36px]">
               O sistema, na prática
             </h2>
             <p className="mt-4 text-[16px] text-[#565656] lg:text-[18px]">
@@ -373,10 +373,10 @@ export default function HomeClient() {
       <section className="relative w-full bg-white px-4 py-20 lg:px-6">
         <div className="mx-auto max-w-4xl">
           <RevealOnScroll className="mx-auto mb-12 max-w-2xl text-center">
-            <span className="mb-2.5 block text-[13px] font-bold tracking-wider text-brand-deep-dark uppercase">
+            <span className="mb-2.5 block text-[13px] font-bold text-brand-deep-dark ">
               Retorno sobre o investimento
             </span>
-            <h2 className="text-brand-deep-dark text-[32px] font-black leading-tight lg:text-[42px] md:text-[36px]">
+            <h2 className="text-brand-deep-dark text-[32px] font-bold leading-tight lg:text-[42px] md:text-[36px]">
               Quanto tempo isso economiza da sua equipe?
             </h2>
           </RevealOnScroll>
@@ -400,7 +400,7 @@ export default function HomeClient() {
                 <div className="border-t border-brand-deep/10 p-4 text-[14px] font-semibold text-brand-deep-dark sm:text-inherit">
                   {row.task}
                 </div>
-                <div className="border-t border-brand-deep/10 p-4 text-[14px] leading-relaxed text-gray-500">
+                <div className="border-t border-brand-deep/10 p-4 text-[14px] leading-relaxed text-muted-foreground">
                   {row.before}
                 </div>
                 <div className="border-t border-brand-deep/10 border-l-2 border-l-brand-deep/40 bg-brand-deep/5 p-4 text-[14px] leading-relaxed font-semibold text-primary">
@@ -423,7 +423,7 @@ export default function HomeClient() {
       <section id="planos" className="relative w-full py-20 px-4 lg:px-6 bg-white">
         <div className="mx-auto max-w-6xl">
           <RevealOnScroll className="mx-auto mb-14 max-w-2xl text-center">
-            <h2 className="text-brand-deep-dark text-[32px] font-black leading-tight lg:text-[48px] md:text-[38px]">
+            <h2 className="text-brand-deep-dark text-[32px] font-bold leading-tight lg:text-[48px] md:text-[38px]">
               Planos para cada tamanho de clínica
             </h2>
             <p className="mt-4 text-[16px] text-[#565656] lg:text-[20px]">
@@ -452,16 +452,16 @@ export default function HomeClient() {
                   )}
                   <CardContent className="flex h-full flex-col p-0">
                     <h3 className="text-xl font-semibold text-brand-deep-dark">{plan.name}</h3>
-                    <p className="mt-1 text-sm text-gray-500">{plan.tagline}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{plan.tagline}</p>
                     <div className="mt-4 flex items-end gap-1">
-                      <span className="text-4xl font-extrabold text-brand-deep-dark">
+                      <span className="text-4xl font-bold text-brand-deep-dark">
                         R${plan.price}
                       </span>
-                      <span className="mb-1 text-sm text-gray-500">/mês</span>
+                      <span className="mb-1 text-sm text-muted-foreground">/mês</span>
                     </div>
                     <ul className="mt-6 flex-1 space-y-2.5">
                       {plan.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2 text-sm text-gray-600">
+                        <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
                           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
                           {feature}
                         </li>
@@ -489,10 +489,10 @@ export default function HomeClient() {
       <section id="faq" className="relative w-full bg-white px-4 py-20 lg:px-6">
         <div className="mx-auto max-w-3xl">
           <RevealOnScroll className="mx-auto mb-12 max-w-2xl text-center">
-            <span className="mb-2.5 block text-[13px] font-bold tracking-wider text-brand-deep-dark uppercase">
+            <span className="mb-2.5 block text-[13px] font-bold text-brand-deep-dark ">
               Dúvidas frequentes
             </span>
-            <h2 className="text-brand-deep-dark text-[32px] font-black leading-tight lg:text-[42px] md:text-[36px]">
+            <h2 className="text-brand-deep-dark text-[32px] font-bold leading-tight lg:text-[42px] md:text-[36px]">
               Perguntas frequentes
             </h2>
           </RevealOnScroll>
@@ -507,7 +507,7 @@ export default function HomeClient() {
       <section className="py-20 px-0 lg:px-6">
         <div className="relative flex flex-col items-center mx-auto max-w-5xl overflow-hiddenc px-2 py-12 text-center lg:p-12">
           <RevealOnScroll>
-            <h2 className="text-primary mb-6 text-[32px] font-black relative word-spacing-wide leading-tight lg:text-[60px] md:text-[42px] sm:text-[32px] ">
+            <h2 className="text-primary mb-6 text-[32px] font-bold relative word-spacing-wide leading-tight lg:text-[60px] md:text-[42px] sm:text-[32px] ">
               {isMobile ? (
                 <div>
                   <p className="text-[#565656]">Pronto para</p>
@@ -558,7 +558,7 @@ export default function HomeClient() {
         </div>
       </section>
 
-      <footer className="flex flex-col items-center justify-center text-center bg-white text-gray-500 border-t-2 border-gray-200/80 py-18">
+      <footer className="flex flex-col items-center justify-center text-center bg-white text-muted-foreground border-t-2 border-border/80 py-18">
         <div className="mb-4">
           <LogoColored
             width={isMobile ? "200px" : "400px"}
@@ -573,28 +573,28 @@ export default function HomeClient() {
           >
             Recursos
           </Link>
-          <div className="w-0.5 h-5 bg-gray-600 lg:w-0.5 lg:h-7" />
+          <div className="w-0.5 h-5 bg-slate-600 lg:w-0.5 lg:h-7" />
           <Link
             href="#planos"
             className="text-[16px] text-primary hover:text-primary/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
           >
             Planos
           </Link>
-          <div className="w-0.5 h-5 bg-gray-600 lg:w-0.5 lg:h-7" />
+          <div className="w-0.5 h-5 bg-slate-600 lg:w-0.5 lg:h-7" />
           <Link
             href="#faq"
             className="text-[16px] text-primary hover:text-primary/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
           >
             Dúvidas frequentes
           </Link>
-          <div className="w-0.5 h-5 bg-gray-600 lg:w-0.5 lg:h-7" />
+          <div className="w-0.5 h-5 bg-slate-600 lg:w-0.5 lg:h-7" />
           <Link
             href="/politicas-uso"
             className="text-[16px] text-primary hover:text-primary/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"
           >
             Políticas de uso
           </Link>
-          <div className="w-0.5 h-5 bg-gray-600 lg:w-0.5 lg:h-7" />
+          <div className="w-0.5 h-5 bg-slate-600 lg:w-0.5 lg:h-7" />
           <Link
             href="/termos-servicos-aplicativo"
             className="text-[16px] text-primary hover:text-primary/80 transition-colors lg:text-[22px] md:text-[22px] sm:text-[16px]"

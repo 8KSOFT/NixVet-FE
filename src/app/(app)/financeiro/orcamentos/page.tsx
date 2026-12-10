@@ -287,22 +287,22 @@ export default function OrcamentosPage() {
       </div>
 
       {loading ? (
-        <div className="space-y-2 rounded-lg border border-gray-300 bg-white p-6">
+        <div className="space-y-2 rounded-lg border border-border-strong bg-white p-6">
           {Array.from({ length: 4 }).map((_, i) => (
             <Skeleton key={i} className="h-12 w-full" />
           ))}
         </div>
       ) : budgets.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('financeiroOrcamentos.emptyState')}
         </div>
       ) : (
         <>
           {/* Desktop / tablet: tabela */}
-          <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+          <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('financeiroOrcamentos.columnNumber')}</TableHead>
                   <TableHead>{t('financeiroOrcamentos.patient')}</TableHead>
                   <TableHead>{t('financeiroOrcamentos.type')}</TableHead>
@@ -321,7 +321,7 @@ export default function OrcamentosPage() {
                   const planFmt = b.summary?.plan_coverage_formatted ?? fmt(totals.plan);
                   const tutorFmt = b.summary?.tutor_responsibility_formatted ?? fmt(totals.tutor);
                   return (
-                    <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-gray-300 h-15" key={b.id}>
+                    <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-border-strong h-15" key={b.id}>
                       <TableCell className="font-mono text-xs">{b.id.substring(0, 8).toUpperCase()}</TableCell>
                       <TableCell>{b.patient?.name}</TableCell>
                       <TableCell>
@@ -380,7 +380,7 @@ export default function OrcamentosPage() {
               const planFmt = b.summary?.plan_coverage_formatted ?? fmt(totals.plan);
               const tutorFmt = b.summary?.tutor_responsibility_formatted ?? fmt(totals.tutor);
               return (
-                <div key={b.id} className="rounded-lg border border-gray-300 bg-white p-4">
+                <div key={b.id} className="rounded-lg border border-border-strong bg-white p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="truncate font-medium">{b.patient?.name}</p>
@@ -415,7 +415,7 @@ export default function OrcamentosPage() {
                     </div>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
+                  <div className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2">
                     <Button variant="ghost" size="icon" onClick={() => setSelected(b)} title={t('financeiroOrcamentos.viewAction')}>
                       <Eye className="size-4" />
                     </Button>
@@ -461,7 +461,7 @@ export default function OrcamentosPage() {
         contentClassName="md:max-w-3xl"
         footer={
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Button type="button" variant="outline" className="border border-gray-300" onClick={() => setOpenNew(false)}>
+            <Button type="button" variant="outline" className="border border-border-strong" onClick={() => setOpenNew(false)}>
               {t('financeiroOrcamentos.cancel')}
             </Button>
             <Button type="button" onClick={handleCreate}>

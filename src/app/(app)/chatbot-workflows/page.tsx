@@ -195,7 +195,7 @@ function ChatbotWorkflowsPageContent() {
                   <Workflow className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-0.5">
+                  <p className="text-xs font-semibold text-muted-foreground mb-0.5">
                     {t('chatbotWorkflows.activeWorkflow.badge')}
                   </p>
                   <p className="font-semibold text-foreground">{activeWorkflow.name}</p>
@@ -250,10 +250,10 @@ function ChatbotWorkflowsPageContent() {
           ) : (
             <div>
               {/* Desktop / tablet: tabela */}
-              <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+              <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('chatbotWorkflows.list.table.name')}</TableHead>
                       <TableHead>{t('chatbotWorkflows.list.table.status')}</TableHead>
                       <TableHead>{t('chatbotWorkflows.list.table.createdAt')}</TableHead>
@@ -262,7 +262,7 @@ function ChatbotWorkflowsPageContent() {
                   </TableHeader>
                   <TableBody>
                     {workflows.map((wf) => (
-                      <TableRow className="border-b border-gray-300 h-15" key={wf.id}>
+                      <TableRow className="border-b border-border-strong h-15" key={wf.id}>
                         <TableCell>
                           <span className="font-medium text-foreground">{wf.name}</span>
                         </TableCell>
@@ -325,7 +325,7 @@ function ChatbotWorkflowsPageContent() {
               {/* Mobile: cards */}
               <div className="space-y-3 md:hidden">
                 {workflows.map((wf) => (
-                  <div key={wf.id} className="rounded-lg border border-gray-300 p-4">
+                  <div key={wf.id} className="rounded-lg border border-border-strong p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-medium text-foreground">{wf.name}</p>
@@ -343,7 +343,7 @@ function ChatbotWorkflowsPageContent() {
                         </Badge>
                       )}
                     </div>
-                    <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
+                    <div className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2">
                       <Button
                         variant="ghost"
                         size="icon"

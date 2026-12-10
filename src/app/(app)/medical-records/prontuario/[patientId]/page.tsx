@@ -130,7 +130,7 @@ function StatPill({
     <div className="flex shrink-0 flex-col gap-0.5 rounded-[10px] border border-white/22 bg-white/13 px-3 py-2 sm:flex-row sm:shrink sm:items-center sm:gap-2.25 sm:rounded-xl sm:px-3.5 sm:py-2.25">
       <Icon className="hidden size-4 shrink-0 opacity-90 sm:block" />
       <div className="min-w-0">
-        <div className="text-[9.5px] font-semibold tracking-wide whitespace-nowrap text-white/70 uppercase sm:text-xs">
+        <div className="text-[9.5px] font-semibold whitespace-nowrap text-white/70 sm:text-xs">
           {label}
         </div>
         <div className="truncate text-[12.5px] font-bold whitespace-nowrap sm:text-sm">{value}</div>
@@ -179,7 +179,7 @@ function PetPolaroidPhoto({
  * banner. Menor no mobile, mesmo tratamento "clipada no topo" nos dois.
  * Clicável: a foto "sai" do clipe e cresce por cima da tela num clone
  * (portal), enquanto o clipe e o card original ficam parados no lugar. */
-const JUICY_EASE = "ease-[cubic-bezier(0.34,1.56,0.64,1)]";
+const JUICY_EASE = "ease-[cubic-bezier(0.16,1,0.3,1)]";
 
 /** Quanto a foto cresce ao clicar. */
 const ZOOM_SCALE = 2.75;
@@ -462,11 +462,11 @@ function ProntuarioDetailContent() {
               <PawPrint className="size-7 sm:size-9.5" />
             </div>
             <div className="min-w-0 flex-1 pr-19 sm:pr-37">
-              <div className="mb-1.5 inline-flex items-center gap-1.25 rounded-full border border-white/28 bg-white/16 px-2.5 py-0.75 text-[10.5px] font-bold tracking-wide sm:mb-2 sm:gap-1.5 sm:px-3 sm:py-1 sm:text-xs">
+              <div className="mb-1.5 inline-flex items-center gap-1.25 rounded-full border border-white/28 bg-white/16 px-2.5 py-0.75 text-[10.5px] font-bold sm:mb-2 sm:gap-1.5 sm:px-3 sm:py-1 sm:text-xs">
                 <Check className="size-2.75 sm:size-3" strokeWidth={3} />
                 {t("prontuario.activePatient")}
               </div>
-              <h1 className="truncate text-[26px] leading-none font-extrabold tracking-[-0.02em] sm:text-4xl">
+              <h1 className="truncate text-[26px] leading-none font-bold sm:text-4xl">
                 {patient.name}
               </h1>
               <div className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-white/85 sm:mt-2 sm:gap-1.75 sm:text-[14.5px]">
@@ -527,14 +527,14 @@ function ProntuarioDetailContent() {
             <div className="lg:col-span-2">
               <div className="mb-3 flex items-center gap-2">
                 <FileText className="h-4 w-4 text-primary" />
-                <h2 className="text-sm font-bold text-slate-900">{t("prontuario.overview.recordsTitle")}</h2>
+                <h2 className="text-sm font-bold text-foreground">{t("prontuario.overview.recordsTitle")}</h2>
                 <span className="text-xs text-muted-foreground">
                   {t("prontuario.countTotal", { count: sortedRecords.length })}
                 </span>
               </div>
 
               {sortedRecords.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-slate-200 bg-white py-10 text-center text-sm text-muted-foreground">
+                <div className="rounded-xl border border-dashed border-border bg-white py-10 text-center text-sm text-muted-foreground">
                   {t("prontuario.overview.emptyRecordsPrefix")} <strong>{t("prontuario.newRecord")}</strong>{" "}
                   {t("prontuario.overview.emptyRecordsSuffix")}
                 </div>
@@ -545,11 +545,11 @@ function ProntuarioDetailContent() {
                       key={r.id}
                       type="button"
                       onClick={() => router.push(`/medical-records/${r.id}?patient=${patientId}`)}
-                      className="group flex w-full flex-col gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-3 text-left transition hover:border-primary/50 hover:shadow-sm sm:flex-row sm:items-center sm:gap-3"
+                      className="group flex w-full flex-col gap-1.5 rounded-lg border border-border bg-white px-4 py-3 text-left transition hover:border-primary/50 hover:shadow-sm sm:flex-row sm:items-center sm:gap-3"
                     >
                       {/* Mobile: data + status no topo do card (ficha empilhada). */}
                       <div className="flex items-center justify-between gap-2 sm:hidden">
-                        <span className="text-xs text-slate-500">
+                        <span className="text-xs text-muted-foreground">
                           {dayjs(r.record_date).format("DD/MM/YYYY")}
                         </span>
                         {r.status === "closed" ? (
@@ -561,13 +561,13 @@ function ProntuarioDetailContent() {
 
                       {/* Desktop: data + tipo, linha única. */}
                       <div className="hidden items-center gap-2 sm:flex">
-                        <span className="text-sm font-medium text-slate-900 whitespace-nowrap">
+                        <span className="text-sm font-medium text-foreground whitespace-nowrap">
                           {dayjs(r.record_date).format("DD/MM/YYYY")}
                         </span>
                         <Badge variant="outline">{recordTypeLabel(r.record_type, t)}</Badge>
                       </div>
 
-                      <span className="text-sm font-medium text-slate-900 sm:flex-1 sm:truncate sm:font-normal sm:text-muted-foreground">
+                      <span className="text-sm font-medium text-foreground sm:flex-1 sm:truncate sm:font-normal sm:text-muted-foreground">
                         {r.chief_complaint || r.veterinarian?.name || t("prontuario.overview.noChiefComplaint")}
                       </span>
 
@@ -590,9 +590,9 @@ function ProntuarioDetailContent() {
             <div>
               <div className="mb-3 flex items-center gap-2">
                 <Clock className="h-4 w-4 text-primary" />
-                <h2 className="text-sm font-bold text-slate-900">{t("prontuario.overview.timelineTitle")}</h2>
+                <h2 className="text-sm font-bold text-foreground">{t("prontuario.overview.timelineTitle")}</h2>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="rounded-xl border border-border bg-white p-4">
                 {sortedEvents.length === 0 ? (
                   <p className="text-sm text-muted-foreground">{t("prontuario.overview.noEvents")}</p>
                 ) : (
@@ -627,7 +627,7 @@ function ProntuarioDetailContent() {
                           </div>
                           <div className="flex flex-1 items-start justify-between gap-2 pb-4 pt-0.5">
                             <div>
-                              <div className="text-sm font-medium text-slate-900">
+                              <div className="text-sm font-medium text-foreground">
                                 {label}
                               </div>
                               <div className="text-xs text-muted-foreground">
@@ -640,7 +640,7 @@ function ProntuarioDetailContent() {
                                 isso não fica óbvio à primeira vista. */}
                             {isFirst && (
                               <span
-                                className="mt-0.5 shrink-0 bg-primary py-1 pl-2.5 pr-4 text-xs font-bold uppercase tracking-wide whitespace-nowrap text-primary-foreground"
+                                className="mt-0.5 shrink-0 bg-primary py-1 pl-2.5 pr-4 text-xs font-bold whitespace-nowrap text-primary-foreground"
                                 style={{
                                   clipPath:
                                     "polygon(0% 50%, 10px 0%, 100% 0%, calc(100% - 10px) 50%, 100% 100%, 10px 100%)",
@@ -668,13 +668,13 @@ function ProntuarioDetailContent() {
         <TabsContent value="vaccines">
           <div className="mb-3 flex items-center gap-2">
             <Syringe className="h-4 w-4 text-primary" />
-            <h2 className="text-sm font-bold text-slate-900">{t("prontuario.tabs.vaccines")}</h2>
+            <h2 className="text-sm font-bold text-foreground">{t("prontuario.tabs.vaccines")}</h2>
             <span className="text-xs text-muted-foreground">
               {t("prontuario.countTotal", { count: sortedVaccineHistory.length })}
             </span>
           </div>
           {sortedVaccineHistory.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-200 bg-white py-10 text-center text-sm text-muted-foreground">
+            <div className="rounded-xl border border-dashed border-border bg-white py-10 text-center text-sm text-muted-foreground">
               {t("prontuario.vaccines.empty")}
             </div>
           ) : (
@@ -684,9 +684,9 @@ function ProntuarioDetailContent() {
                 return (
                   <div
                     key={v.id}
-                    className="flex flex-col gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:gap-3"
+                    className="flex flex-col gap-2 rounded-lg border border-border bg-white px-4 py-3 sm:flex-row sm:items-center sm:gap-3"
                   >
-                    <span className="text-sm font-medium text-slate-900 sm:flex-1">{v.vaccine_name}</span>
+                    <span className="text-sm font-medium text-foreground sm:flex-1">{v.vaccine_name}</span>
                     <span className="text-xs text-muted-foreground">
                       {t("prontuario.vaccines.appliedOn", { date: dayjs(v.application_date).format("DD/MM/YYYY") })}
                     </span>
@@ -705,13 +705,13 @@ function ProntuarioDetailContent() {
         <TabsContent value="followups">
           <div className="mb-3 flex items-center gap-2">
             <CalendarClock className="h-4 w-4 text-primary" />
-            <h2 className="text-sm font-bold text-slate-900">{t("prontuario.tabs.followupsFull")}</h2>
+            <h2 className="text-sm font-bold text-foreground">{t("prontuario.tabs.followupsFull")}</h2>
             <span className="text-xs text-muted-foreground">
               {t("prontuario.countTotal", { count: patientFollowups.length })}
             </span>
           </div>
           {patientFollowups.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-200 bg-white py-10 text-center text-sm text-muted-foreground">
+            <div className="rounded-xl border border-dashed border-border bg-white py-10 text-center text-sm text-muted-foreground">
               {t("prontuario.followups.empty")}
             </div>
           ) : (
@@ -719,9 +719,9 @@ function ProntuarioDetailContent() {
               {patientFollowups.map((f) => (
                 <div
                   key={f.id}
-                  className="flex flex-col gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:gap-3"
+                  className="flex flex-col gap-2 rounded-lg border border-border bg-white px-4 py-3 sm:flex-row sm:items-center sm:gap-3"
                 >
-                  <span className="text-sm text-slate-900 sm:flex-1">
+                  <span className="text-sm text-foreground sm:flex-1">
                     {t("prontuario.followups.expectedReturn", {
                       date: f.expected_result_date ? dayjs(f.expected_result_date).format("DD/MM/YYYY") : "—",
                     })}

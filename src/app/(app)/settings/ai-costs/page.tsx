@@ -123,7 +123,7 @@ export default function AiCostsPage() {
             <div className="hidden overflow-x-auto md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsAiCosts.table.operation')}</TableHead>
                     <TableHead className="text-right">{t('settingsAiCosts.table.calls')}</TableHead>
                     <TableHead className="text-right">{t('settingsAiCosts.table.tokens')}</TableHead>
@@ -132,7 +132,7 @@ export default function AiCostsPage() {
                 </TableHeader>
                 <TableBody>
                   {data!.by_operation.map((op) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={op.operation}>
+                    <TableRow className="border-b border-border-strong h-15" key={op.operation}>
                       <TableCell className="font-medium">
                         {OP_LABELS[op.operation] || op.operation}
                       </TableCell>
@@ -148,7 +148,7 @@ export default function AiCostsPage() {
             {/* Mobile: cards */}
             <div className="space-y-2 md:hidden">
               {data!.by_operation.map((op) => (
-                <div key={op.operation} className="rounded-lg border border-gray-300 p-3 text-sm">
+                <div key={op.operation} className="rounded-lg border border-border-strong p-3 text-sm">
                   <p className="font-medium">{OP_LABELS[op.operation] || op.operation}</p>
                   <div className="mt-2 flex justify-between text-muted-foreground">
                     <span>{t('settingsAiCosts.mobile.calls', { count: Number(op.calls) })}</span>
@@ -170,7 +170,7 @@ export default function AiCostsPage() {
             <div className="hidden overflow-x-auto md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsAiCosts.table.date')}</TableHead>
                     <TableHead className="text-right">{t('settingsAiCosts.table.calls')}</TableHead>
                     <TableHead className="text-right">{t('settingsAiCosts.table.tokens')}</TableHead>
@@ -179,7 +179,7 @@ export default function AiCostsPage() {
                 </TableHeader>
                 <TableBody>
                   {data!.daily.map((d) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={d.date}>
+                    <TableRow className="border-b border-border-strong h-15" key={d.date}>
                       <TableCell>{dayjs(d.date).format('DD/MM/YYYY')}</TableCell>
                       <TableCell className="text-right">{Number(d.calls)}</TableCell>
                       <TableCell className="text-right">{formatTokens(Number(d.tokens))}</TableCell>
@@ -193,7 +193,7 @@ export default function AiCostsPage() {
             {/* Mobile: cards */}
             <div className="space-y-2 md:hidden">
               {data!.daily.map((d) => (
-                <div key={d.date} className="rounded-lg border border-gray-300 p-3 text-sm">
+                <div key={d.date} className="rounded-lg border border-border-strong p-3 text-sm">
                   <p className="font-medium">{dayjs(d.date).format('DD/MM/YYYY')}</p>
                   <div className="mt-2 flex justify-between text-muted-foreground">
                     <span>{t('settingsAiCosts.mobile.calls', { count: Number(d.calls) })}</span>
@@ -215,7 +215,7 @@ export default function AiCostsPage() {
             <div className="hidden overflow-x-auto md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsAiCosts.table.dateTime')}</TableHead>
                     <TableHead>{t('settingsAiCosts.table.operation')}</TableHead>
                     <TableHead>{t('settingsAiCosts.table.model')}</TableHead>
@@ -227,7 +227,7 @@ export default function AiCostsPage() {
                 </TableHeader>
                 <TableBody>
                   {data!.recent.map((log) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={log.id}>
+                    <TableRow className="border-b border-border-strong h-15" key={log.id}>
                       <TableCell className="text-xs whitespace-nowrap">
                         {dayjs(log.created_at).format('DD/MM HH:mm')}
                       </TableCell>
@@ -248,7 +248,7 @@ export default function AiCostsPage() {
             {/* Mobile: cards */}
             <div className="space-y-2 md:hidden">
               {data!.recent.map((log) => (
-                <div key={log.id} className="rounded-lg border border-gray-300 p-3 text-xs">
+                <div key={log.id} className="rounded-lg border border-border-strong p-3 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-medium">{OP_LABELS[log.operation] || log.operation}</span>
                     <span className="text-muted-foreground">{dayjs(log.created_at).format('DD/MM HH:mm')}</span>
@@ -268,7 +268,7 @@ export default function AiCostsPage() {
       )}
 
       {!loading && !data && (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('settingsAiCosts.noData')}
         </div>
       )}

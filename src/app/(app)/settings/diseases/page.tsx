@@ -93,16 +93,16 @@ export default function SettingsDiseasesPage() {
               <Loader2 className="w-6 h-6 animate-spin text-primary" />
             </div>
           ) : list.length === 0 ? (
-            <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
               {t('settingsDiseases.emptyState')}
             </div>
           ) : (
             <div>
               {/* Desktop / tablet: tabela */}
-              <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+              <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsDiseases.columnName')}</TableHead>
                     <TableHead>{t('settingsDiseases.columnCategory')}</TableHead>
                     <TableHead className="w-30">{t('settingsDiseases.columnActions')}</TableHead>
@@ -110,7 +110,7 @@ export default function SettingsDiseasesPage() {
                 </TableHeader>
                 <TableBody>
                   {list.map((r) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={r.id}>
+                    <TableRow className="border-b border-border-strong h-15" key={r.id}>
                       <TableCell>{r.name}</TableCell>
                       <TableCell>{r.disease_category?.name ?? r.disease_category_id ?? '—'}</TableCell>
                       <TableCell>
@@ -132,7 +132,7 @@ export default function SettingsDiseasesPage() {
               {/* Mobile: cards */}
               <div className="space-y-2 md:hidden">
                 {list.map((r) => (
-                  <div key={r.id} className="rounded-lg border border-gray-300 p-3">
+                  <div key={r.id} className="rounded-lg border border-border-strong p-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{r.name}</p>
@@ -175,7 +175,7 @@ export default function SettingsDiseasesPage() {
             <Button
               type="button"
               variant="outline"
-              className="border border-gray-300"
+              className="border border-border-strong"
               onClick={() => setModalOpen(false)}
             >
               {t('settingsDiseases.cancel')}

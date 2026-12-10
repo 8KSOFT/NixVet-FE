@@ -202,7 +202,7 @@ export function StockEntryFormDialog({ open, onOpenChange, products, suppliers }
           </div>
         </div>
 
-        <div className="flex items-center justify-between rounded-md border border-gray-300 p-3">
+        <div className="flex items-center justify-between rounded-md border border-border-strong p-3">
           <div>
             <Label className="cursor-pointer">{t('settingsProdutos.entries.paidLabel')}</Label>
             <p className="text-xs text-muted-foreground">{t('settingsProdutos.entries.paidHint')}</p>

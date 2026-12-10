@@ -239,7 +239,7 @@ export default function SuperadminFinancePage() {
               <div className="overflow-x-auto">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('superadminFinance.monthlyRevenue.columns.month')}</TableHead>
                     <TableHead className="text-right">{t('superadminFinance.monthlyRevenue.columns.payments')}</TableHead>
                     <TableHead className="text-right">{t('superadminFinance.monthlyRevenue.columns.value')}</TableHead>
@@ -247,7 +247,7 @@ export default function SuperadminFinancePage() {
                 </TableHeader>
                 <TableBody>
                   {dashboard!.monthly_revenue.map((r) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={r.month}>
+                    <TableRow className="border-b border-border-strong h-15" key={r.month}>
                       <TableCell>{formatMonth(r.month)}</TableCell>
                       <TableCell className="text-right">{r.payments}</TableCell>
                       <TableCell className="text-right font-medium">{fmt(r.value_brl)}</TableCell>
@@ -269,7 +269,7 @@ export default function SuperadminFinancePage() {
               <div className="overflow-x-auto">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('superadminFinance.monthlyAiCost.columns.month')}</TableHead>
                     <TableHead className="text-right">{t('superadminFinance.monthlyAiCost.columns.calls')}</TableHead>
                     <TableHead className="text-right">{t('superadminFinance.monthlyAiCost.columns.tokens')}</TableHead>
@@ -278,7 +278,7 @@ export default function SuperadminFinancePage() {
                 </TableHeader>
                 <TableBody>
                   {dashboard!.monthly_ai_cost.map((r) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={r.month}>
+                    <TableRow className="border-b border-border-strong h-15" key={r.month}>
                       <TableCell>{formatMonth(r.month)}</TableCell>
                       <TableCell className="text-right">{r.calls}</TableCell>
                       <TableCell className="text-right">{formatTokens(r.tokens)}</TableCell>
@@ -303,7 +303,7 @@ export default function SuperadminFinancePage() {
               <div className="overflow-x-auto">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('superadminFinance.aiByOperation.columns.operation')}</TableHead>
                     <TableHead className="text-right">{t('superadminFinance.aiByOperation.columns.calls')}</TableHead>
                     <TableHead className="text-right">{t('superadminFinance.aiByOperation.columns.usd')}</TableHead>
@@ -311,7 +311,7 @@ export default function SuperadminFinancePage() {
                 </TableHeader>
                 <TableBody>
                   {dashboard!.ai_by_operation.map((op) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={op.operation}>
+                    <TableRow className="border-b border-border-strong h-15" key={op.operation}>
                       <TableCell>{OP_LABELS[op.operation] || op.operation}</TableCell>
                       <TableCell className="text-right">{op.calls}</TableCell>
                       <TableCell className="text-right">{formatUsd(op.cost_usd)}</TableCell>
@@ -333,7 +333,7 @@ export default function SuperadminFinancePage() {
               <div className="overflow-x-auto">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('superadminFinance.topAiTenants.columns.clinic')}</TableHead>
                     <TableHead className="text-right">{t('superadminFinance.topAiTenants.columns.calls')}</TableHead>
                     <TableHead className="text-right">{t('superadminFinance.topAiTenants.columns.usd')}</TableHead>
@@ -341,7 +341,7 @@ export default function SuperadminFinancePage() {
                 </TableHeader>
                 <TableBody>
                   {dashboard!.top_ai_tenants.map((row) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={row.tenant_id}>
+                    <TableRow className="border-b border-border-strong h-15" key={row.tenant_id}>
                       <TableCell>
                         <div className="font-medium">{row.tenant_name}</div>
                         <div className="text-xs text-muted-foreground">{row.tenant_code}</div>
@@ -375,11 +375,11 @@ export default function SuperadminFinancePage() {
           </div>
 
           {loadingTenants ? (
-            <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
               {t('superadminFinance.loading')}
             </div>
           ) : tenants.length === 0 ? (
-            <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
               {t('superadminFinance.emptyFilterList')}
             </div>
           ) : (
@@ -388,7 +388,7 @@ export default function SuperadminFinancePage() {
               <div className="hidden overflow-x-auto md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('superadminFinance.table.clinic')}</TableHead>
                       <TableHead>{t('superadminFinance.table.admin')}</TableHead>
                       <TableHead>{t('superadminFinance.table.status')}</TableHead>
@@ -405,7 +405,7 @@ export default function SuperadminFinancePage() {
                         variant: 'outline' as const,
                       };
                       return (
-                        <TableRow className="border-b border-gray-300 h-15" key={row.id}>
+                        <TableRow className="border-b border-border-strong h-15" key={row.id}>
                           <TableCell>
                             <div className="font-medium">{row.name}</div>
                             <div className="text-xs text-muted-foreground">{row.code}</div>
@@ -450,7 +450,7 @@ export default function SuperadminFinancePage() {
                     variant: 'outline' as const,
                   };
                   return (
-                    <div key={row.id} className="rounded-lg border border-gray-300 bg-white p-4">
+                    <div key={row.id} className="rounded-lg border border-border-strong bg-white p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="truncate font-medium">{row.name}</p>

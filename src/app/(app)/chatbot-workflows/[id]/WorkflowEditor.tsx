@@ -422,7 +422,7 @@ export default function WorkflowEditor() {
       <div className="flex flex-1 gap-3 overflow-hidden">
         {/* Node palette */}
         <div className="w-44 shrink-0 flex flex-col gap-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground px-1">Adicionar nó</p>
+          <p className="text-xs font-semibold text-muted-foreground px-1">Adicionar nó</p>
           <TooltipProvider>
             {NODE_PALETTE.map((item) => {
               const Icon = item.icon;
@@ -461,7 +461,7 @@ export default function WorkflowEditor() {
 
           {/* Legend */}
           <div className="space-y-1.5 mt-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground px-1">Legenda</p>
+            <p className="text-xs font-semibold text-muted-foreground px-1">Legenda</p>
             {Object.entries(NODE_COLORS).map(([type, color]) => (
               <div key={type} className="flex items-center gap-2 px-1">
                 <div className="size-2.5 rounded-sm shrink-0" style={{ background: color }} />

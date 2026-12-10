@@ -57,6 +57,8 @@
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --border: #e0e6ed;
+  /* Divisor/contorno de tabela e cartão um degrau acima de --border (E1). */
+  --border-strong: #cbd5e1;
   /* A11y (revalidação de design, A1/A3): borda de campo >= 3:1 sobre branco
      (WCAG 1.4.11) e anel de foco na mesma cor de ação. --border segue claro
      para cartões e divisórias. */
@@ -125,6 +127,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand-deep: var(--brand-deep);

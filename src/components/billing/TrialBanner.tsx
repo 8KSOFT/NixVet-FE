@@ -62,8 +62,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
   // Suspenso
   if (status === 'suspended') {
     return (
-      <div className="flex items-center gap-3 border-b border-slate-300 bg-slate-800 px-5 py-3 text-sm text-slate-100">
-        <AlertTriangle className="size-4 shrink-0 text-slate-500" />
+      <div className="flex items-center gap-3 border-b border-border-strong bg-slate-800 px-5 py-3 text-sm text-slate-100">
+        <AlertTriangle className="size-4 shrink-0 text-muted-foreground" />
         <span className="flex-1">Conta suspensa. Entre em contato com o suporte.</span>
       </div>
     );

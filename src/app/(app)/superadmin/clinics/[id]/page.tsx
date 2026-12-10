@@ -29,7 +29,7 @@ const STATUS_MAP: Record<string, { label: string; color: string }> = {
   trial:        { label: 'Trial',            color: 'bg-blue-100 text-blue-800 border-blue-200' },
   trial_expired:{ label: 'Trial Expirado',   color: 'bg-red-100 text-red-800 border-red-200' },
   overdue:      { label: 'Em Atraso',        color: 'bg-yellow-100 text-yellow-800 border-yellow-200' },
-  suspended:    { label: 'Suspenso',         color: 'bg-gray-100 text-gray-700 border-gray-200' },
+  suspended:    { label: 'Suspenso',         color: 'bg-muted text-foreground border-border' },
   cancelled:    { label: 'Cancelado',        color: 'bg-red-100 text-red-800 border-red-200' },
 };
 
