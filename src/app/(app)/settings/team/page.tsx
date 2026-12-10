@@ -281,7 +281,7 @@ function TeamContent() {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-8">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">{t('team.title')}</h1>
+        <h1 className="text-2xl font-bold flex items-center gap-2">{t('team.title')}</h1>
         <Button onClick={handleAdd} className="w-full bg-primary sm:w-auto">
           <Plus className="w-4 h-4 mr-2" /> {t('team.newMember')}
         </Button>
@@ -289,7 +289,7 @@ function TeamContent() {
 
       {!invitesLoading && (pendingInvites?.length ?? 0) > 0 && (
         <div className="mb-8 rounded-lg border border-blue-100 bg-blue-50/60 p-4">
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-700">
+          <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-foreground">
             <Mail className="size-4 text-blue-500" /> {t('team.inviteTitle')}
           </h2>
           <div className="space-y-2">
@@ -301,7 +301,7 @@ function TeamContent() {
                   className="flex flex-col gap-2 rounded-md border border-blue-100 bg-white p-3 text-sm sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-slate-800">{invite.name}</p>
+                    <p className="truncate font-medium text-foreground">{invite.name}</p>
                     <p className="truncate text-xs text-muted-foreground">{invite.email}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
@@ -348,16 +348,16 @@ function TeamContent() {
           <Loader2 className="w-6 h-6 animate-spin text-primary" />
         </div>
       ) : users.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('team.empty')}
         </div>
       ) : (
         <div>
           {/* Desktop / tablet: tabela */}
-          <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+          <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('team.colName')}</TableHead>
                   <TableHead>{t('team.colEmail')}</TableHead>
                   <TableHead>{t('team.colCrmv')}</TableHead>
@@ -369,7 +369,7 @@ function TeamContent() {
               </TableHeader>
               <TableBody>
                 {users.map((user) => (
-                  <TableRow className="border-b border-gray-300 h-15" key={user.id}>
+                  <TableRow className="border-b border-border-strong h-15" key={user.id}>
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <ProfilePhoto url={user.photo_url} name={user.name} className="size-8" />
@@ -387,12 +387,12 @@ function TeamContent() {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
-                        <Button variant="ghost" size="icon" className="p-0" onClick={() => handleEdit(user)}>
+                        <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => handleEdit(user)}>
                           <Pencil className="w-4 h-4" />
                         </Button>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="p-0">
+                            <Button variant="ghost" size="icon" aria-label={t('a11y.delete')} className="p-0">
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           </AlertDialogTrigger>
@@ -418,7 +418,7 @@ function TeamContent() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {users.map((user) => (
-              <div key={user.id} className="rounded-lg border border-gray-300 bg-white p-4">
+              <div key={user.id} className="rounded-lg border border-border-strong bg-white p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
                     <ProfilePhoto url={user.photo_url} name={user.name} className="size-9 shrink-0" />
@@ -447,13 +447,13 @@ function TeamContent() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
-                  <Button variant="ghost" size="icon" className="p-0" onClick={() => handleEdit(user)}>
+                <div className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2">
+                  <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => handleEdit(user)}>
                     <Pencil className="w-4 h-4" />
                   </Button>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="icon" className="p-0">
+                      <Button variant="ghost" size="icon" aria-label={t('a11y.delete')} className="p-0">
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </AlertDialogTrigger>
@@ -605,7 +605,7 @@ function TeamContent() {
               {accessProfilesPanelOpen && (
                 <div
                   className={cn(
-                    'absolute left-0 right-0 z-50 rounded-lg border border-gray-300 bg-white p-2 shadow-md',
+                    'absolute left-0 right-0 z-50 rounded-lg border border-border-strong bg-white p-2 shadow-md',
                     accessProfilesPanelPlacement === 'top' ? 'bottom-full mb-1' : 'top-full mt-1',
                   )}
                 >

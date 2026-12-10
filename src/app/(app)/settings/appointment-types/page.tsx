@@ -113,7 +113,7 @@ export default function AppointmentTypesPage() {
             <div className="hidden overflow-x-auto md:block">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('settingsAppointmentTypes.colName')}</TableHead>
                   <TableHead>{t('settingsAppointmentTypes.colDuration')}</TableHead>
                   <TableHead>{t('settingsAppointmentTypes.color')}</TableHead>
@@ -122,7 +122,7 @@ export default function AppointmentTypesPage() {
               </TableHeader>
               <TableBody>
                 {list.map((r) => (
-                  <TableRow className="border-b border-gray-300 h-15" key={r.id}>
+                  <TableRow className="border-b border-border-strong h-15" key={r.id}>
                     <TableCell>
                       <div className="flex items-center gap-2">
                         {r.color && (
@@ -174,7 +174,7 @@ export default function AppointmentTypesPage() {
             {/* Mobile: cards */}
             <div className="space-y-2 md:hidden">
               {list.map((r) => (
-                <div key={r.id} className="rounded-lg border border-gray-300 p-3">
+                <div key={r.id} className="rounded-lg border border-border-strong p-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">
                       {r.color && (

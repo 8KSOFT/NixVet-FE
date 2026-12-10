@@ -112,7 +112,7 @@ function NodeChip({ type, label }: { type: string; label: string }) {
   const fg = NODE_TEXT_COLORS[type] || '#fff';
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold"
+      className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold"
       style={{ background: bg, color: fg }}
     >
       {label}
@@ -155,7 +155,7 @@ function ConditionNode({ data }: WorkflowNodeProps) {
       </div>
       {branches.length > 0 && (
         <div
-          className="text-[10px] text-muted-foreground space-y-0.5 border-t border-dashed pt-1"
+          className="text-xs text-muted-foreground space-y-0.5 border-t border-dashed pt-1"
           style={{ borderColor: `${NODE_COLORS.condition}40` }}
         >
           {branches.map((b, i) => (
@@ -186,7 +186,7 @@ function ActionNode({ data }: WorkflowNodeProps) {
           {getNodeData(data).label || t('chatbotWorkflowEditor.nodeTypes.action')}
         </span>
       </div>
-      {actionDef && <div className="text-[10px] text-muted-foreground mt-0.5">{actionDef.label}</div>}
+      {actionDef && <div className="text-xs text-muted-foreground mt-0.5">{actionDef.label}</div>}
       <Handle type="source" position={Position.Bottom} style={{ background: NODE_COLORS.action }} />
     </div>
   );
@@ -425,7 +425,7 @@ export default function WorkflowEditor() {
       <div className="flex flex-1 gap-3 overflow-hidden">
         {/* Node palette */}
         <div className="w-44 shrink-0 flex flex-col gap-2">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground px-1">{t('chatbotWorkflowEditor.addNode')}</p>
+          <p className="text-xs font-semibold text-muted-foreground px-1">{t('chatbotWorkflowEditor.addNode')}</p>
           <TooltipProvider>
             {NODE_PALETTE.map((item) => {
               const Icon = item.icon;
@@ -458,17 +458,17 @@ export default function WorkflowEditor() {
           </TooltipProvider>
 
           <Separator className="my-1" />
-          <p className="text-[10px] text-muted-foreground/70 px-1 leading-relaxed">
+          <p className="text-xs text-muted-foreground/70 px-1 leading-relaxed">
             {t('chatbotWorkflowEditor.hint')}
           </p>
 
           {/* Legend */}
           <div className="space-y-1.5 mt-1">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground px-1">{t('chatbotWorkflowEditor.legend')}</p>
+            <p className="text-xs font-semibold text-muted-foreground px-1">{t('chatbotWorkflowEditor.legend')}</p>
             {Object.entries(NODE_COLORS).map(([type, color]) => (
               <div key={type} className="flex items-center gap-2 px-1">
                 <div className="size-2.5 rounded-sm shrink-0" style={{ background: color }} />
-                <span className="text-[11px] text-muted-foreground">{t(`chatbotWorkflowEditor.nodeTypes.${type}`)}</span>
+                <span className="text-xs text-muted-foreground">{t(`chatbotWorkflowEditor.nodeTypes.${type}`)}</span>
               </div>
             ))}
           </div>
@@ -644,7 +644,7 @@ export default function WorkflowEditor() {
                         } catch {}
                       }}
                     />
-                    <p className="text-[11px] text-muted-foreground/60 mt-1">
+                    <p className="text-xs text-muted-foreground/60 mt-1">
                       {'[{"value":"AGENDAMENTO","target":"node_key"}, {"value":"__default__","target":"..."}]'}
                     </p>
                   </div>

@@ -33,16 +33,16 @@ export default function SuperadminNotaFiscalPage() {
       <div>
         <Link
           href="/superadmin/finance"
-          className="mb-2 inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-700"
+          className="mb-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-3" /> {t('superadminNfse.back')}
         </Link>
-        <h1 className="text-xl font-semibold text-slate-900">{t('superadminNfse.title')}</h1>
-        <p className="text-sm text-slate-500">{t('superadminNfse.subtitle')}</p>
+        <h1 className="text-xl font-semibold text-foreground">{t('superadminNfse.title')}</h1>
+        <p className="text-sm text-muted-foreground">{t('superadminNfse.subtitle')}</p>
       </div>
 
       {!noCliente || isLoading ? (
-        <div className="flex items-center gap-2 text-sm text-slate-400">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 className="size-4 animate-spin" /> {t('superadminNfse.loading')}
         </div>
       ) : isError || !config ? (

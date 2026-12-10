@@ -91,7 +91,7 @@ export default function PagamentosSettingsPage() {
               <div className="hidden overflow-x-auto md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsPagamentos.methodColumn')}</TableHead>
                     <TableHead>{t('settingsPagamentos.feeColumn')}</TableHead>
                     <TableHead>{t('settingsPagamentos.settlementColumn')}</TableHead>
@@ -103,7 +103,7 @@ export default function PagamentosSettingsPage() {
                   {settings.map((s) => {
                     const row = editing[s.method];
                     return (
-                      <TableRow className="border-b border-gray-300 h-15" key={s.id}>
+                      <TableRow className="border-b border-border-strong h-15" key={s.id}>
                         <TableCell className="font-medium">{METHOD_LABELS[s.method] ?? s.method}</TableCell>
                         <TableCell>
                           {row ? (
@@ -131,7 +131,7 @@ export default function PagamentosSettingsPage() {
                           )}
                         </TableCell>
                         <TableCell>
-                          <Badge variant={s.active ? 'default' : 'secondary'}>
+                          <Badge variant={s.active ? 'success' : 'secondary'}>
                             {s.active ? t('settingsPagamentos.active') : t('settingsPagamentos.inactive')}
                           </Badge>
                         </TableCell>
@@ -191,10 +191,10 @@ export default function PagamentosSettingsPage() {
                 {settings.map((s) => {
                   const row = editing[s.method];
                   return (
-                    <div key={s.id} className="rounded-lg border border-gray-300 p-3">
+                    <div key={s.id} className="rounded-lg border border-border-strong p-3">
                       <div className="flex items-start justify-between gap-2">
                         <p className="font-medium">{METHOD_LABELS[s.method] ?? s.method}</p>
-                        <Badge variant={s.active ? 'default' : 'secondary'} className="shrink-0">
+                        <Badge variant={s.active ? 'success' : 'secondary'} className="shrink-0">
                           {s.active ? t('settingsPagamentos.active') : t('settingsPagamentos.inactive')}
                         </Badge>
                       </div>

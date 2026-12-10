@@ -94,14 +94,14 @@ export function MovementsTab({ products }: MovementsTabProps) {
           ))}
         </div>
       ) : !data || data.data.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('settingsProdutos.movements.empty')}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-gray-300">
+        <div className="overflow-x-auto rounded-lg border border-border-strong">
           <Table className="min-w-full border-collapse bg-white text-sm">
             <TableHeader>
-              <TableRow className="border-b border-gray-300 h-15">
+              <TableRow className="border-b border-border-strong h-15">
                 <TableHead>{t('settingsProdutos.movements.colDate')}</TableHead>
                 <TableHead>{t('settingsProdutos.movements.colProduct')}</TableHead>
                 <TableHead>{t('settingsProdutos.movements.colReason')}</TableHead>
@@ -111,7 +111,7 @@ export function MovementsTab({ products }: MovementsTabProps) {
             </TableHeader>
             <TableBody>
               {data.data.map((movement) => (
-                <TableRow key={movement.id} className="border-b border-gray-300 h-15">
+                <TableRow key={movement.id} className="border-b border-border-strong h-15">
                   <TableCell>{new Date(movement.created_at).toLocaleString('pt-BR')}</TableCell>
                   <TableCell>{productById.get(movement.product_id)?.name ?? '—'}</TableCell>
                   <TableCell>

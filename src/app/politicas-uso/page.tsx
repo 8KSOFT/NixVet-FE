@@ -15,7 +15,7 @@ export default function PoliticasUsoPage() {
   return (
     <LegalDocumentShell title="Políticas de uso e privacidade" lastUpdated={LAST}>
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">1. Introdução</h2>
+        <h2 className="text-lg font-semibold text-foreground">1. Introdução</h2>
         <p>
           O <strong>NixVetApp</strong> é uma plataforma de gestão para clínicas e profissionais veterinários. Este documento
           descreve como tratamos dados pessoais e informações da operação, em conformidade com a Lei Geral de Proteção de
@@ -25,7 +25,7 @@ export default function PoliticasUsoPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">2. Controlador e contato</h2>
+        <h2 className="text-lg font-semibold text-foreground">2. Controlador e contato</h2>
         <p>
           O controlador dos dados pessoais tratados em razão do contrato de uso da plataforma é a empresa responsável pela
           operação do NixVetApp na sua relação com cada clínica ou titular, conforme contrato ou termos comerciais
@@ -35,7 +35,7 @@ export default function PoliticasUsoPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">3. Dados que podemos tratar</h2>
+        <h2 className="text-lg font-semibold text-foreground">3. Dados que podemos tratar</h2>
         <p>Dependendo dos módulos utilizados, podemos tratar, entre outros:</p>
         <ul className="list-disc space-y-1 pl-6">
           <li>Dados de cadastro de usuários (nome, e-mail, perfil de acesso, identificação da clínica/tenant);</li>
@@ -50,7 +50,7 @@ export default function PoliticasUsoPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">4. Finalidades</h2>
+        <h2 className="text-lg font-semibold text-foreground">4. Finalidades</h2>
         <p>Tratamos dados para:</p>
         <ul className="list-disc space-y-1 pl-6">
           <li>Prestação do serviço SaaS (acesso, autenticação, multi-tenant por clínica);</li>
@@ -65,7 +65,7 @@ export default function PoliticasUsoPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">5. Integração com Google (Calendar API)</h2>
+        <h2 className="text-lg font-semibold text-foreground">5. Integração com Google (Calendar API)</h2>
         <p>
           Se a clínica ou usuário habilitar a integração, o NixVetApp utilizará as credenciais OAuth fornecidas pelo Google,
           dentro dos escopos solicitados no fluxo de consentimento (por exemplo, criação/gerenciamento de eventos no
@@ -87,7 +87,7 @@ export default function PoliticasUsoPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">6. Compartilhamento</h2>
+        <h2 className="text-lg font-semibold text-foreground">6. Compartilhamento</h2>
         <p>
           Podemos utilizar provedores de infraestrutura (hospedagem, banco de dados, e-mail transacional) e, quando ativa a
           integração, o <strong>Google</strong> como processador/fornecedor do serviço de calendário, conforme as políticas
@@ -97,7 +97,7 @@ export default function PoliticasUsoPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">7. Retenção</h2>
+        <h2 className="text-lg font-semibold text-foreground">7. Retenção</h2>
         <p>
           Mantemos os dados pelo tempo necessário para cumprir as finalidades descritas, obrigações legais e resolução de
           litígios. Integrações com Google podem ser revogadas pelo usuário nas configurações da conta Google ou
@@ -106,7 +106,7 @@ export default function PoliticasUsoPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">8. Direitos dos titulares (LGPD)</h2>
+        <h2 className="text-lg font-semibold text-foreground">8. Direitos dos titulares (LGPD)</h2>
         <p>
           Nos termos da LGPD, o titular pode solicitar confirmação de tratamento, acesso, correção, anonimização, eliminação,
           portabilidade, informação sobre compartilhamentos e revogação de consentimento, quando aplicável. Solicitações
@@ -115,7 +115,7 @@ export default function PoliticasUsoPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">9. Segurança</h2>
+        <h2 className="text-lg font-semibold text-foreground">9. Segurança</h2>
         <p>
           Adotamos medidas técnicas e administrativas proporcionais ao risco, como controle de acesso, HTTPS em trânsito,
           segregação por tenant e boas práticas de desenvolvimento. Nenhum sistema é 100% invulnerável; em caso de incidente
@@ -124,7 +124,7 @@ export default function PoliticasUsoPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">10. Alterações</h2>
+        <h2 className="text-lg font-semibold text-foreground">10. Alterações</h2>
         <p>
           Podemos atualizar esta política para refletir mudanças legais ou no produto. A data no topo desta página indica a
           última revisão. O uso continuado após alterações materialmente relevantes pode exigir novo aceite, conforme
@@ -133,12 +133,12 @@ export default function PoliticasUsoPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">11. Disposições gerais</h2>
+        <h2 className="text-lg font-semibold text-foreground">11. Disposições gerais</h2>
         <p>
           Este documento complementa os <Link href="/termos-servicos-aplicativo" className="text-blue-600 underline">Termos de serviço do aplicativo</Link>.
           Em caso de conflito entre documentos, prevalecerá o acordo específico firmado com a clínica, quando existir.
         </p>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-muted-foreground">
           Texto modelo para fins de transparência e requisitos de plataformas (Google, lojas de app). Revise com assessoria
           jurídica antes da produção final.
         </p>

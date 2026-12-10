@@ -106,6 +106,7 @@ export default function TurnstileWidget({ onToken, className }: Props) {
       // caixa da Cloudflare se resolve sozinha na esmagadora maioria dos
       // casos, sem pedir clique.
       appearance: 'always',
+      size: 'flexible',
       callback: (token: string) => aoToken.current(token),
       'expired-callback': () => aoToken.current(null),
       'error-callback': () => aoToken.current(null),

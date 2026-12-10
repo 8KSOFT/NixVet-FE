@@ -160,7 +160,7 @@ function CloseConversationDialog({
                 type="button"
                 onClick={() => setClassification(c.value)}
                 className={cn(
-                  'rounded-wa border px-3 py-2 text-sm font-medium text-left transition-all',
+                  'rounded-wa border px-3 py-2 text-sm font-medium text-left transition',
                   classification === c.value
                     ? `${c.badgeClass} ring-2 ring-offset-1 ring-current`
                     : 'border-wa-line hover:bg-wa-line-2',
@@ -243,7 +243,7 @@ const ActionButton = React.forwardRef<
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex w-full flex-col items-center justify-center gap-0.5 rounded-wa border border-wa-line bg-white px-1 py-1.5 text-center text-[10px] leading-none font-semibold text-wa-ink transition-colors duration-150 hover:bg-wa-line-2 disabled:pointer-events-none disabled:opacity-50 sm:w-auto sm:flex-row sm:gap-1.75 sm:whitespace-nowrap sm:px-3.5 sm:py-2.25 sm:text-[13.5px]"
+      className="flex w-full flex-col items-center justify-center gap-0.5 rounded-wa border border-wa-line bg-white px-1 py-1.5 text-center text-xs leading-none font-semibold text-wa-ink transition-colors duration-150 hover:bg-wa-line-2 disabled:pointer-events-none disabled:opacity-50 sm:w-auto sm:flex-row sm:gap-1.75 sm:whitespace-nowrap sm:px-3.5 sm:py-2.25 sm:text-[13.5px]"
       {...rest}
     >
       {loading ? <Loader2 className="size-3.5 animate-spin sm:size-3.75" /> : <Icon className="size-3.5 sm:size-3.75" />}
@@ -442,7 +442,7 @@ export default function WhatsAppPage() {
         <h1 className="m-0 flex items-center gap-2 text-[22px] font-bold text-wa-ink">
           <MessageSquare className="size-5.5 text-wa-brand-600" /> WhatsApp
         </h1>
-        <span className="ml-auto text-[11px] text-wa-ink-3">
+        <span className="ml-auto text-xs text-wa-ink-3">
           {t('whatsapp.refresh', { seconds: WHATSAPP_REFRESH_MS / 1000 })}
         </span>
       </div>
@@ -514,7 +514,7 @@ export default function WhatsAppPage() {
                     key={c.id}
                     className={cn(
                       'flex cursor-pointer flex-col gap-1.25 rounded-wa border px-3.5 py-3 transition-colors duration-150',
-                      selected ? 'border-wa-brand-500 bg-wa-brand-50' : 'border-transparent hover:bg-wa-line-2',
+                      selected ? 'border-primary bg-wa-brand-50' : 'border-transparent hover:bg-wa-line-2',
                     )}
                     onClick={() => selectConversation(c.id)}
                   >
@@ -533,7 +533,7 @@ export default function WhatsAppPage() {
                     {c.classification && (
                       <div className="flex flex-wrap items-center gap-2">
                         <ClassificationBadge classification={c.classification} />
-                        {c.closed_by && <span className="text-[11px] text-wa-ink-3">{t('whatsapp.byUser', { name: c.closed_by })}</span>}
+                        {c.closed_by && <span className="text-xs text-wa-ink-3">{t('whatsapp.byUser', { name: c.closed_by })}</span>}
                       </div>
                     )}
                   </div>

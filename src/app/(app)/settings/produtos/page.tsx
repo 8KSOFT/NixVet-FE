@@ -298,16 +298,16 @@ function ProdutosContent() {
           </div>
         ) : tab === 'products' ? (
           productRows.length === 0 ? (
-            <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
               {t('settingsProdutos.emptyProducts')}
             </div>
           ) : (
             <>
               {/* Desktop / tablet: tabela */}
-              <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+              <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsProdutos.colProduct')}</TableHead>
                       <TableHead className="text-right">{t('settingsProdutos.cost')}</TableHead>
                       <TableHead className="text-right">{t('settingsProdutos.colSalePrice')}</TableHead>
@@ -319,7 +319,7 @@ function ProdutosContent() {
                   </TableHeader>
                   <TableBody>
                     {productRows.map((p) => (
-                      <TableRow key={p.id} className={`border-b border-gray-300 h-15${!p.active ? ' opacity-50' : ''}`}>
+                      <TableRow key={p.id} className={`border-b border-border-strong h-15${!p.active ? ' opacity-50' : ''}`}>
                         <TableCell className="font-medium">
                           {p.name}
                           {p.sku ? <span className="ml-2 text-xs text-muted-foreground">{p.sku}</span> : null}
@@ -337,12 +337,12 @@ function ProdutosContent() {
                         <TableCell className="text-right tabular-nums">{p.stock_quantity}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-1">
-                            <Button size="icon" variant="ghost" onClick={() => openEditProduct(p)}>
+                            <Button size="icon" aria-label={t('a11y.edit')} variant="ghost" onClick={() => openEditProduct(p)}>
                               <Pencil className="size-4" />
                             </Button>
                             <AlertDialog>
                               <AlertDialogTrigger asChild>
-                                <Button size="icon" variant="ghost">
+                                <Button size="icon" aria-label={t('a11y.delete')} variant="ghost">
                                   <Trash2 className="size-4" />
                                 </Button>
                               </AlertDialogTrigger>
@@ -377,7 +377,7 @@ function ProdutosContent() {
                 {productRows.map((p) => (
                   <div
                     key={p.id}
-                    className={`rounded-lg border border-gray-300 bg-white p-4${!p.active ? ' opacity-50' : ''}`}
+                    className={`rounded-lg border border-border-strong bg-white p-4${!p.active ? ' opacity-50' : ''}`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
@@ -414,13 +414,13 @@ function ProdutosContent() {
                       </div>
                     </div>
 
-                    <div className="mt-3 flex justify-end gap-1 border-t border-gray-200 pt-2">
-                      <Button size="icon" variant="ghost" onClick={() => openEditProduct(p)}>
+                    <div className="mt-3 flex justify-end gap-1 border-t border-border pt-2">
+                      <Button size="icon" aria-label={t('a11y.edit')} variant="ghost" onClick={() => openEditProduct(p)}>
                         <Pencil className="size-4" />
                       </Button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button size="icon" variant="ghost">
+                          <Button size="icon" aria-label={t('a11y.delete')} variant="ghost">
                             <Trash2 className="size-4" />
                           </Button>
                         </AlertDialogTrigger>
@@ -457,16 +457,16 @@ function ProdutosContent() {
             </>
           )
         ) : sales.length === 0 ? (
-          <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
             {t('settingsProdutos.emptySales')}
           </div>
         ) : (
           <>
             {/* Desktop / tablet: tabela */}
-            <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+            <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsProdutos.colDate')}</TableHead>
                     <TableHead>{t('settingsProdutos.colItems')}</TableHead>
                     <TableHead className="text-right">{t('settingsProdutos.gross')}</TableHead>
@@ -476,7 +476,7 @@ function ProdutosContent() {
                 </TableHeader>
                 <TableBody>
                   {sales.map((s) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={s.id}>
+                    <TableRow className="border-b border-border-strong h-15" key={s.id}>
                       <TableCell>{new Date(s.sold_at).toLocaleString('pt-BR')}</TableCell>
                       <TableCell className="max-w-[320px] truncate">
                         {(s.items ?? []).map((i) => `${i.quantity}× ${i.product_name}`).join(', ')}
@@ -493,7 +493,7 @@ function ProdutosContent() {
             {/* Mobile: cards */}
             <div className="space-y-3 md:hidden">
               {sales.map((s) => (
-                <div key={s.id} className="rounded-lg border border-gray-300 bg-white p-4 text-sm">
+                <div key={s.id} className="rounded-lg border border-border-strong bg-white p-4 text-sm">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-medium">{new Date(s.sold_at).toLocaleString('pt-BR')}</span>
                     <span className="font-semibold tabular-nums">{fmt(s.total_amount)}</span>
@@ -501,7 +501,7 @@ function ProdutosContent() {
                   <p className="mt-1 truncate text-xs text-muted-foreground">
                     {(s.items ?? []).map((i) => `${i.quantity}× ${i.product_name}`).join(', ')}
                   </p>
-                  <div className="mt-2 flex justify-between border-t border-gray-200 pt-2 text-xs text-muted-foreground">
+                  <div className="mt-2 flex justify-between border-t border-border pt-2 text-xs text-muted-foreground">
                     <span>{t('settingsProdutos.gross')}: {fmt(s.total_gross)}</span>
                     <span>{t('settingsProdutos.tax')}: {fmt(s.total_tax)}</span>
                   </div>
@@ -665,7 +665,7 @@ function ProdutosContent() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between rounded-md border border-gray-300 p-3">
+          <div className="flex items-center justify-between rounded-md border border-border-strong p-3">
             <Label htmlFor="active" className="cursor-pointer">
               {t('settingsProdutos.activeProductLabel')}
             </Label>

@@ -64,7 +64,7 @@ export const FAQ_ITEMS: FaqItem[] = [
           href={GOOGLE_PLAY_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-brand-deep underline underline-offset-2 hover:text-brand-deep/80"
+          className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
         >
           Google Play
         </a>

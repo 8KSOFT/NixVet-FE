@@ -203,7 +203,7 @@ export default function BalcaoPage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon"
+                    size="icon" aria-label={t('a11y.delete')}
                     className="size-6 shrink-0 text-muted-foreground hover:text-destructive"
                     onClick={() => removeFromCart(item.product_id)}
                   >
@@ -215,7 +215,7 @@ export default function BalcaoPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      size="icon"
+                      size="icon" aria-label={t('a11y.decrease')}
                       className="size-7"
                       onClick={() => setQty(item.product_id, item.quantity - 1)}
                     >
@@ -225,7 +225,7 @@ export default function BalcaoPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      size="icon"
+                      size="icon" aria-label={t('a11y.increase')}
                       className="size-7"
                       onClick={() => setQty(item.product_id, item.quantity + 1)}
                       disabled={item.quantity >= Number(p.stock_quantity)}
@@ -275,7 +275,7 @@ export default function BalcaoPage() {
   const paymentStepContent = (
     <>
       <div className="flex items-center gap-2">
-        <Button type="button" variant="ghost" size="icon" className="size-7 -ml-1" onClick={backToCart}>
+        <Button type="button" variant="ghost" size="icon" aria-label={t('a11y.back')} className="size-7 -ml-1" onClick={backToCart}>
           <ArrowLeft className="size-4" />
         </Button>
         <div className="flex items-center gap-2 font-semibold">
@@ -382,7 +382,7 @@ export default function BalcaoPage() {
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="rounded-lg border border-gray-300 bg-white py-12 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-border-strong bg-white py-12 text-center text-sm text-muted-foreground">
             {t('balcao.noProductsFound')}
           </div>
         ) : (
@@ -455,7 +455,7 @@ export default function BalcaoPage() {
           <span className="flex items-center gap-3 font-semibold">
             <span className="relative flex shrink-0 items-center">
               <ShoppingCart className="size-5" />
-              <span className="absolute -top-2 -right-2 flex size-4.5 min-w-4.5 items-center justify-center rounded-full bg-white px-0.5 text-[10px] font-bold text-primary">
+              <span className="absolute -top-2 -right-2 flex size-4.5 min-w-4.5 items-center justify-center rounded-full bg-white px-0.5 text-xs font-bold text-primary">
                 {totalItems}
               </span>
             </span>

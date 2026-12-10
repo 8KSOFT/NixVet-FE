@@ -452,7 +452,7 @@ export default function SettingsPage() {
                     <Input {...register('cep')} disabled={loadingCep} placeholder="00000-000" className="flex-1" />
                     <Button
                       type="button"
-                      size="icon"
+                      size="icon" aria-label={t('a11y.search')}
                       onClick={handleCepSearch}
                       disabled={loadingCep}
                       className="bg-primary"

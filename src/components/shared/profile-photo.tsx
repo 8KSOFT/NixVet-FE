@@ -36,7 +36,7 @@ export function ProfilePhoto({ url, name, className }: ProfilePhotoProps) {
   return (
     <Avatar className={cn('size-9 border border-border', className)}>
       {url ? <AvatarImage src={url} alt={name ?? ''} className="object-cover" /> : null}
-      <AvatarFallback className="bg-brand-deep text-xs font-semibold text-white">
+      <AvatarFallback className="bg-primary text-xs font-semibold text-white">
         {initialsOf(name)}
       </AvatarFallback>
     </Avatar>

@@ -148,7 +148,7 @@ export default function TermosPage() {
             <div className="overflow-x-auto">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('termos.columnDate')}</TableHead>
                   <TableHead>{t('termos.columnType')}</TableHead>
                   <TableHead>{t('termos.columnResponsible')}</TableHead>
@@ -158,7 +158,7 @@ export default function TermosPage() {
               </TableHeader>
               <TableBody>
                 {terms.map((term) => (
-                  <TableRow className="border-b border-gray-300 h-15" key={term.id}>
+                  <TableRow className="border-b border-border-strong h-15" key={term.id}>
                     <TableCell>{new Date(term.created_at).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>
                       <Badge variant="secondary">{typeLabels[term.type] ?? term.type}</Badge>

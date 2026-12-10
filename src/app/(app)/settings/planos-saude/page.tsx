@@ -122,14 +122,14 @@ export default function PlanosSaudePage() {
               {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}
             </div>
           ) : plans.length === 0 ? (
-            <div className="p-6 text-center text-sm text-slate-500">{t('settingsPlanosSaude.emptyState')}</div>
+            <div className="p-6 text-center text-sm text-muted-foreground">{t('settingsPlanosSaude.emptyState')}</div>
           ) : (
             <>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsPlanosSaude.columns.name')}</TableHead>
                     <TableHead>{t('settingsPlanosSaude.columns.document')}</TableHead>
                     <TableHead>{t('settingsPlanosSaude.columns.contact')}</TableHead>
@@ -140,23 +140,23 @@ export default function PlanosSaudePage() {
                 </TableHeader>
                 <TableBody>
                   {plans.map((p) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={p.id}>
+                    <TableRow className="border-b border-border-strong h-15" key={p.id}>
                       <TableCell className="font-medium">{p.name}</TableCell>
                       <TableCell>{p.document ?? '—'}</TableCell>
                       <TableCell>{p.contact_phone ?? p.contact_email ?? '—'}</TableCell>
                       <TableCell className="text-right">{t('settingsPlanosSaude.daysSuffix', { days: p.reimbursement_days })}</TableCell>
                       <TableCell>
-                        <Badge variant={p.active ? 'default' : 'secondary'}>
+                        <Badge variant={p.active ? 'success' : 'secondary'}>
                           {p.active ? t('settingsPlanosSaude.statusActive') : t('settingsPlanosSaude.statusInactive')}
                         </Badge>
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1">
-                          <Button variant="ghost" size="icon" onClick={() => openEdit(p)}>
+                          <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} onClick={() => openEdit(p)}>
                             <Pencil className="size-4" />
                           </Button>
                           {p.active && (
-                            <Button variant="ghost" size="icon" onClick={() => handleDeactivate(p.id)}>
+                            <Button variant="ghost" size="icon" aria-label={t('a11y.deactivate')} onClick={() => handleDeactivate(p.id)}>
                               <PowerOff className="size-4 text-orange-500" />
                             </Button>
                           )}
@@ -171,13 +171,13 @@ export default function PlanosSaudePage() {
               {/* Mobile: cards */}
               <div className="space-y-3 p-4 md:hidden">
                 {plans.map((p) => (
-                  <div key={p.id} className="rounded-lg border border-gray-300 p-4">
+                  <div key={p.id} className="rounded-lg border border-border-strong p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{p.name}</p>
                         <p className="text-xs text-muted-foreground">{p.document ?? '—'}</p>
                       </div>
-                      <Badge variant={p.active ? 'default' : 'secondary'} className="shrink-0">
+                      <Badge variant={p.active ? 'success' : 'secondary'} className="shrink-0">
                         {p.active ? t('settingsPlanosSaude.statusActive') : t('settingsPlanosSaude.statusInactive')}
                       </Badge>
                     </div>
@@ -191,12 +191,12 @@ export default function PlanosSaudePage() {
                         <p>{t('settingsPlanosSaude.daysSuffix', { days: p.reimbursement_days })}</p>
                       </div>
                     </div>
-                    <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
-                      <Button variant="ghost" size="icon" onClick={() => openEdit(p)}>
+                    <div className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2">
+                      <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} onClick={() => openEdit(p)}>
                         <Pencil className="size-4" />
                       </Button>
                       {p.active && (
-                        <Button variant="ghost" size="icon" onClick={() => handleDeactivate(p.id)}>
+                        <Button variant="ghost" size="icon" aria-label={t('a11y.deactivate')} onClick={() => handleDeactivate(p.id)}>
                           <PowerOff className="size-4 text-orange-500" />
                         </Button>
                       )}
@@ -218,7 +218,7 @@ export default function PlanosSaudePage() {
             <Button
               type="button"
               variant="outline"
-              className="border border-gray-300"
+              className="border border-border-strong"
               onClick={() => setModalOpen(false)}
             >
               {t('settingsPlanosSaude.cancel')}

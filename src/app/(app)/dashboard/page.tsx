@@ -269,9 +269,9 @@ export default function DashboardPage() {
         label: t("dashboardHome.statsCancelled"),
         value: stats.cancelledThisMonth,
         icon: MenuIconsColored.canceladas,
-        color: "text-slate-500",
-        bg: "bg-slate-100",
-        valueColor: "text-slate-600",
+        color: "text-muted-foreground",
+        bg: "bg-muted",
+        valueColor: "text-muted-foreground",
         href: undefined,
       },
       {
@@ -321,7 +321,7 @@ export default function DashboardPage() {
   const statusTextClass = (statusKey: string) => {
     if (statusKey === "completed") return "text-emerald-700";
     if (statusKey === "cancelled") return "text-red-700";
-    return "text-slate-700";
+    return "text-foreground";
   };
 
   return (
@@ -337,7 +337,7 @@ export default function DashboardPage() {
         />
       )}
 
-      <h2 className="text-[26px] sm:text-[30px] font-extrabold text-foreground mb-6">
+      <h2 className="text-[26px] sm:text-[30px] font-bold text-foreground mb-6">
         {t("dashboardHome.title")}
       </h2>
 
@@ -368,7 +368,7 @@ export default function DashboardPage() {
               <div className="flex items-start justify-between">
                 <div>
                   <div className="text-[13px] font-semibold text-white/80">{t("dashboardHome.statsToday")}</div>
-                  <div className="text-[38px] leading-none font-extrabold tracking-tight text-white">
+                  <div className="text-[38px] leading-none font-bold tracking-tight text-white">
                     {stats.appointmentsToday}
                   </div>
                 </div>
@@ -390,7 +390,7 @@ export default function DashboardPage() {
                   <MiniBars data={monthBuckets.patientBuckets} colorLight="var(--wa-pink-soft)" colorDark="var(--wa-pink)" />
                 </div>
                 <div>
-                  <div className="text-[22px] leading-none font-extrabold tracking-tight text-wa-ink">
+                  <div className="text-[22px] leading-none font-bold tracking-tight text-wa-ink">
                     {stats.newPatientsMonth}
                   </div>
                   <div className="mt-1 text-xs leading-snug text-wa-ink-2">{t("dashboardHome.statsNewPatients")}</div>
@@ -406,7 +406,7 @@ export default function DashboardPage() {
                     <Sparkline data={monthBuckets.revenueBuckets} color="var(--wa-blue)" width={46} height={24} />
                   </div>
                   <div>
-                    <div className="text-[22px] leading-none font-extrabold tracking-tight text-wa-ink">
+                    <div className="text-[22px] leading-none font-bold tracking-tight text-wa-ink">
                       {formatCompactCurrency(
                         stats.revenueMonth,
                         t("dashboardHome.currencyPrefix"),
@@ -423,7 +423,7 @@ export default function DashboardPage() {
                   <XCircle className="size-4" />
                 </div>
                 <div>
-                  <div className="text-[22px] leading-none font-extrabold tracking-tight text-wa-ink">
+                  <div className="text-[22px] leading-none font-bold tracking-tight text-wa-ink">
                     {stats.cancelledThisMonth}
                   </div>
                   <div className="mt-1 text-xs leading-snug text-wa-ink-2">{t("dashboardHome.statsCancelled")}</div>
@@ -438,7 +438,7 @@ export default function DashboardPage() {
                   <MessageCircle className="size-4" />
                 </div>
                 <div>
-                  <div className="text-[22px] leading-none font-extrabold tracking-tight text-wa-ink">
+                  <div className="text-[22px] leading-none font-bold tracking-tight text-wa-ink">
                     {stats.unansweredConversations}
                   </div>
                   <div className="mt-1 text-xs leading-snug text-wa-ink-2">{t("dashboardHome.statsWhatsApp")}</div>
@@ -456,7 +456,7 @@ export default function DashboardPage() {
           const cardContent = (
             <Card
               className={cn(
-                "m-0 p-0 w-full h-33.75 rounded-xl border border-gray-300",
+                "m-0 p-0 w-full h-33.75 rounded-xl border border-border-strong",
                 card.href && "cursor-pointer hover:shadow-md",
               )}
             >
@@ -475,7 +475,7 @@ export default function DashboardPage() {
                       <p className="text-[18px] text-black font-medium">
                         {card.label}
                       </p>
-                      <p className="font-extrabold text-[40px] leading-none">
+                      <p className="font-bold text-[40px] leading-none">
                         {card.value}
                       </p>
                     </div>
@@ -499,7 +499,7 @@ export default function DashboardPage() {
 
       <div>
         <div className="px-2 mb-8 mt-4 flex items-center justify-between">
-          <h3 className="text-base sm:text-[20px] font-bold text-slate-900">
+          <h3 className="text-base sm:text-[20px] font-bold text-foreground">
             {t("dashboardHome.tableTitle")}
           </h3>
           <Link href="/calendar" className="text-sm font-medium text-primary hover:underline">
@@ -514,16 +514,16 @@ export default function DashboardPage() {
               ))}
             </div>
           ) : recentAppointments.length === 0 ? (
-            <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
               {t("dashboardHome.noAppointments")}
             </div>
           ) : (
             <>
               {/* Desktop / tablet: tabela */}
-              <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+              <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t("dashboardHome.colDate")}</TableHead>
                       <TableHead>{t("dashboardHome.colTime")}</TableHead>
                       <TableHead>{t("dashboardHome.colPatient")}</TableHead>
@@ -533,7 +533,7 @@ export default function DashboardPage() {
                   </TableHeader>
                   <TableBody>
                     {recentAppointments.map((row) => (
-                      <TableRow className="border-b border-gray-300 h-15" key={row.key}>
+                      <TableRow className="border-b border-border-strong h-15" key={row.key}>
                         <TableCell>{row.date}</TableCell>
                         <TableCell>{row.time}</TableCell>
                         <TableCell className="font-medium">{row.patient}</TableCell>
@@ -550,7 +550,7 @@ export default function DashboardPage() {
               {/* Mobile: cards */}
               <div className="space-y-3 md:hidden">
                 {recentAppointments.map((row) => (
-                  <div key={row.key} className="rounded-lg border border-gray-300 bg-white p-4">
+                  <div key={row.key} className="rounded-lg border border-border-strong bg-white p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{row.patient}</p>
@@ -560,7 +560,7 @@ export default function DashboardPage() {
                         {row.status}
                       </span>
                     </div>
-                    <div className="mt-3 flex items-center gap-3 border-t border-gray-200 pt-2 text-xs text-muted-foreground">
+                    <div className="mt-3 flex items-center gap-3 border-t border-border pt-2 text-xs text-muted-foreground">
                       <span>{row.date}</span>
                       <span>{row.time}</span>
                     </div>
@@ -574,7 +574,7 @@ export default function DashboardPage() {
 
       <div>
         <div className="px-2 mb-4 flex items-center justify-between">
-          <h3 className="text-[20px] font-bold text-slate-900">{t("dashboardHome.pendingTasksTitle")}</h3>
+          <h3 className="text-[20px] font-bold text-foreground">{t("dashboardHome.pendingTasksTitle")}</h3>
           <Link href="/tasks" className="text-sm font-medium text-primary hover:underline">
             {t("dashboardHome.viewAll")}
           </Link>
@@ -586,7 +586,7 @@ export default function DashboardPage() {
             ))}
           </div>
         ) : pendingTasks.length === 0 ? (
-          <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
             {t("dashboardHome.noPendingTasks")}
           </div>
         ) : (
@@ -594,13 +594,13 @@ export default function DashboardPage() {
             {pendingTasks.map((task) => (
               <div
                 key={task.id}
-                className="flex items-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-3"
+                className="flex items-center gap-3 rounded-lg border border-border-strong bg-white px-4 py-3"
               >
                 <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <ListChecks className="size-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-slate-900">{task.task_type}</p>
+                  <p className="truncate text-sm font-medium text-foreground">{task.task_type}</p>
                   <p className="truncate text-xs text-muted-foreground">{task.patient?.name ?? t("dashboardHome.na")}</p>
                 </div>
                 <Badge variant="secondary" className="shrink-0">

@@ -127,7 +127,7 @@ function CelebrationOverlay({ items, onComplete }: { items: ChecklistItem[]; onC
     >
       <div
         className="relative w-full max-w-sm rounded-wa-lg border border-wa-line bg-white p-6 text-center shadow-2xl"
-        style={{ animation: 'wa-modal-pop 420ms cubic-bezier(.34,1.56,.64,1)' }}
+        style={{ animation: 'wa-modal-pop 420ms cubic-bezier(0.16, 1, 0.3, 1)' }}
       >
         {phase === 'items' ? (
           <>
@@ -155,11 +155,11 @@ function CelebrationOverlay({ items, onComplete }: { items: ChecklistItem[]; onC
               ))}
               <Star
                 className="size-28 fill-wa-brand-600 text-wa-brand-700 drop-shadow-lg"
-                style={{ animation: 'wa-star-pop 550ms cubic-bezier(.34,1.56,.64,1) both' }}
+                style={{ animation: 'wa-star-pop 550ms cubic-bezier(0.16, 1, 0.3, 1) both' }}
               />
-              <span className="absolute text-xl font-extrabold text-white">100%</span>
+              <span className="absolute text-xl font-bold text-white">100%</span>
             </div>
-            <p className="text-lg font-extrabold text-wa-ink">{t('setupChecklist.allSet')}</p>
+            <p className="text-lg font-bold text-wa-ink">{t('setupChecklist.allSet')}</p>
             <p className="text-sm text-wa-ink-2">{t('setupChecklist.clinicDone')}</p>
           </div>
         )}
@@ -439,13 +439,13 @@ export function SetupChecklistWidget() {
   const panel = (
     <div className="mb-3 flex items-center justify-between">
       <div>
-        <h3 className="text-sm font-bold text-slate-900">{t('setupChecklist.panelTitle', { percent })}</h3>
-        <p className="text-xs text-slate-500">Opcional, mas ajuda a aproveitar tudo do NixVet.</p>
+        <h3 className="text-sm font-bold text-foreground">{t('setupChecklist.panelTitle', { percent })}</h3>
+        <p className="text-xs text-muted-foreground">Opcional, mas ajuda a aproveitar tudo do NixVet.</p>
       </div>
       <button
         type="button"
         onClick={handleDismiss}
-        className="text-slate-400 hover:text-slate-600"
+        className="text-muted-foreground hover:text-muted-foreground"
         aria-label={t('setupChecklist.dismissAria')}
         title={t('setupChecklist.dismissTitle')}
       >
@@ -462,14 +462,14 @@ export function SetupChecklistWidget() {
             href={item.href}
             onClick={() => setOpen(false)}
             className={cn(
-              'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-slate-50',
-              item.done ? 'text-slate-400 line-through' : 'text-slate-700',
+              'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-muted',
+              item.done ? 'text-muted-foreground line-through' : 'text-foreground',
             )}
           >
             {item.done ? (
               <CheckCircle2 className="size-4 shrink-0 text-green-500" />
             ) : (
-              <Circle className="size-4 shrink-0 text-slate-300" />
+              <Circle className="size-4 shrink-0 text-muted-foreground" />
             )}
             {item.label}
           </Link>
@@ -481,7 +481,7 @@ export function SetupChecklistWidget() {
   return (
     <>
       {open && (
-        <div className="fixed inset-x-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-lg sm:inset-x-auto sm:right-5 sm:bottom-20 sm:mx-0 sm:w-80">
+        <div className="fixed inset-x-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-xl border border-border bg-white p-4 shadow-lg sm:inset-x-auto sm:right-5 sm:bottom-20 sm:mx-0 sm:w-80">
           {panel}
           {itemList}
         </div>
@@ -521,7 +521,7 @@ export function SetupChecklistWidget() {
         className="fixed right-5 bottom-5 z-40 hidden touch-none items-center gap-2 rounded-full bg-wa-brand-600 px-4.5 py-3 text-[13.5px] font-bold text-white shadow-[0_6px_18px_rgba(14,158,110,.35)] hover:bg-wa-brand-700 sm:flex"
         style={{
           transform: `translate3d(${dragOffset.x}px, ${dragOffset.y}px, 0)`,
-          transition: dragging ? 'none' : 'transform 450ms cubic-bezier(0.34,1.56,0.64,1)',
+          transition: dragging ? 'none' : 'transform 450ms cubic-bezier(0.16,1,0.3,1)',
           cursor: dragging ? 'grabbing' : 'grab',
         }}
       >

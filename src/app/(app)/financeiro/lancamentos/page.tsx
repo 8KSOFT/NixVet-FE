@@ -248,7 +248,7 @@ function StatCard({
         {loading ? (
           <Skeleton className="h-7.5 w-28 bg-white/20" />
         ) : (
-          <span className="text-[26px] font-extrabold tracking-[-0.01em] text-white">{value}</span>
+          <span className="text-[26px] font-bold text-white">{value}</span>
         )}
         {delta && <span className="text-xs font-semibold text-wa-brand-100">{delta}</span>}
       </div>
@@ -271,7 +271,7 @@ function StatCard({
       {loading ? (
         <Skeleton className="h-7.5 w-24" />
       ) : (
-        <span className="text-[26px] font-extrabold tracking-[-0.01em] text-wa-ink">{value}</span>
+        <span className="text-[26px] font-bold text-wa-ink">{value}</span>
       )}
       {delta && <span className={cn('text-xs font-semibold', deltaColor)}>{delta}</span>}
     </div>
@@ -302,7 +302,7 @@ function MiniStat({
           <Icon className={cn('size-3.25', iconColor)} />
         </div>
       </div>
-      {loading ? <Skeleton className="h-5.5 w-16" /> : <span className="text-lg font-extrabold text-wa-ink">{value}</span>}
+      {loading ? <Skeleton className="h-5.5 w-16" /> : <span className="text-lg font-bold text-wa-ink">{value}</span>}
     </div>
   );
 }
@@ -794,13 +794,13 @@ export default function LancamentosPage() {
             <table className="w-full border-collapse">
               <thead>
                 <tr>
-                  <th className="border-b border-wa-line-2 px-5 py-2.75 text-left text-xs font-semibold tracking-wide text-wa-ink-3 uppercase">{t('financeiroLancamentos.tableHeaderDescription')}</th>
-                  <th className="border-b border-wa-line-2 px-5 py-2.75 text-left text-xs font-semibold tracking-wide text-wa-ink-3 uppercase">{t('financeiroLancamentos.tableHeaderCategory')}</th>
-                  <th className="border-b border-wa-line-2 px-5 py-2.75 text-left text-xs font-semibold tracking-wide text-wa-ink-3 uppercase">{t('financeiroLancamentos.tableHeaderDate')}</th>
+                  <th className="border-b border-wa-line-2 px-5 py-2.75 text-left text-xs font-semibold text-wa-ink-3 ">{t('financeiroLancamentos.tableHeaderDescription')}</th>
+                  <th className="border-b border-wa-line-2 px-5 py-2.75 text-left text-xs font-semibold text-wa-ink-3 ">{t('financeiroLancamentos.tableHeaderCategory')}</th>
+                  <th className="border-b border-wa-line-2 px-5 py-2.75 text-left text-xs font-semibold text-wa-ink-3 ">{t('financeiroLancamentos.tableHeaderDate')}</th>
                   {status === 'confirmed' && (
-                    <th className="border-b border-wa-line-2 px-5 py-2.75 text-left text-xs font-semibold tracking-wide text-wa-ink-3 uppercase">{t('financeiroLancamentos.tableHeaderPaymentMethod')}</th>
+                    <th className="border-b border-wa-line-2 px-5 py-2.75 text-left text-xs font-semibold text-wa-ink-3 ">{t('financeiroLancamentos.tableHeaderPaymentMethod')}</th>
                   )}
-                  <th className="border-b border-wa-line-2 px-5 py-2.75 text-right text-xs font-semibold tracking-wide text-wa-ink-3 uppercase">
+                  <th className="border-b border-wa-line-2 px-5 py-2.75 text-right text-xs font-semibold text-wa-ink-3 ">
                     {status === 'confirmed' ? t('financeiroLancamentos.tableHeaderReceived') : t('financeiroLancamentos.tableHeaderCashValue')}
                   </th>
                   <th className="border-b border-wa-line-2 px-5 py-2.75" />

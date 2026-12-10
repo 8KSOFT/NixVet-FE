@@ -39,7 +39,7 @@ export function CheckboxMultiSelect({ options, selected, onChange, emptyMessage,
   return (
     <div
       className={cn(
-        'max-h-64 space-y-2 overflow-y-auto rounded-md border border-gray-300 p-3',
+        'max-h-64 space-y-2 overflow-y-auto rounded-md border border-border-strong p-3',
         disabled && 'opacity-60',
         className,
       )}

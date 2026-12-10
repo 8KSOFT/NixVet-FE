@@ -115,7 +115,7 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
           <p>{t('superadminNfse.originEnv')}</p>
         </div>
       ) : (
-        atualizadoEm && <p className="text-xs text-slate-500">{t('superadminNfse.updatedAt', { date: atualizadoEm })}</p>
+        atualizadoEm && <p className="text-xs text-muted-foreground">{t('superadminNfse.updatedAt', { date: atualizadoEm })}</p>
       )}
       {!config.aliquotas && (
         <div className="flex gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
@@ -126,7 +126,7 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
 
       <Card>
         <CardContent className="space-y-4 p-5">
-          <h2 className="text-base font-semibold text-slate-800">{t('superadminNfse.serviceTitle')}</h2>
+          <h2 className="text-base font-semibold text-foreground">{t('superadminNfse.serviceTitle')}</h2>
           <div className="space-y-1.5">
             <Label htmlFor="nfse-codigo">{t('superadminNfse.serviceCode')}</Label>
             <Input
@@ -136,7 +136,7 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
               onChange={(e) => setCodigo(e.target.value)}
               className="md:max-w-xs"
             />
-            <p className="text-xs text-slate-500">{t('superadminNfse.serviceCodeHint')}</p>
+            <p className="text-xs text-muted-foreground">{t('superadminNfse.serviceCodeHint')}</p>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="nfse-descricao">{t('superadminNfse.serviceDescription')}</Label>
@@ -154,8 +154,8 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
       <Card>
         <CardContent className="space-y-4 p-5">
           <div>
-            <h2 className="text-base font-semibold text-slate-800">{t('superadminNfse.taxesTitle')}</h2>
-            <p className="text-xs text-slate-500">{t('superadminNfse.taxesHint')}</p>
+            <h2 className="text-base font-semibold text-foreground">{t('superadminNfse.taxesTitle')}</h2>
+            <p className="text-xs text-muted-foreground">{t('superadminNfse.taxesHint')}</p>
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
             {ALIQUOTAS.map((k) => {
@@ -172,7 +172,7 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
                       onChange={(e) => setTaxas((atual) => ({ ...atual, [k]: e.target.value }))}
                       className="pr-7"
                     />
-                    <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">
+                    <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
                       %
                     </span>
                   </div>
@@ -193,13 +193,13 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
           {salvar.isPending ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
           {t('superadminNfse.save')}
         </Button>
-        <p className="text-xs text-slate-500">{t('superadminNfse.saveHint')}</p>
+        <p className="text-xs text-muted-foreground">{t('superadminNfse.saveHint')}</p>
       </div>
 
       <Card>
         <CardContent className="space-y-3 p-5">
-          <h2 className="text-base font-semibold text-slate-800">{t('superadminNfse.applyTitle')}</h2>
-          <p className="text-sm text-slate-600">
+          <h2 className="text-base font-semibold text-foreground">{t('superadminNfse.applyTitle')}</h2>
+          <p className="text-sm text-muted-foreground">
             {t('superadminNfse.applyDescription', { count: config.assinaturas })}
           </p>
           <Button
@@ -211,14 +211,14 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
             {t('superadminNfse.apply')}
           </Button>
           {alterado ? (
-            <p className="text-xs text-slate-500">{t('superadminNfse.applyNeedsSave')}</p>
+            <p className="text-xs text-muted-foreground">{t('superadminNfse.applyNeedsSave')}</p>
           ) : (
-            !config.aliquotas && <p className="text-xs text-slate-500">{t('superadminNfse.applyNeedsIss')}</p>
+            !config.aliquotas && <p className="text-xs text-muted-foreground">{t('superadminNfse.applyNeedsIss')}</p>
           )}
 
           {resultado && (
             <div className="space-y-2 border-t pt-3">
-              <p className="flex items-center gap-1.5 text-sm text-slate-700">
+              <p className="flex items-center gap-1.5 text-sm text-foreground">
                 <CheckCircle2 className="size-4 text-green-600" />
                 {t('superadminNfse.result', { updated: resultado.atualizadas, total: resultado.total })}
               </p>

@@ -135,7 +135,7 @@ function CustosPagamentoPageContent() {
                 <div className="hidden md:block">
                   <Table className="min-w-full border-collapse bg-white text-sm">
                     <TableHeader>
-                      <TableRow className="border-b border-gray-300 h-15">
+                      <TableRow className="border-b border-border-strong h-15">
                         <TableHead>{t('financeiroCustos.methodColumn')}</TableHead>
                         <TableHead className="text-right">{t('financeiroCustos.volumeColumn')}</TableHead>
                         <TableHead className="text-right">{t('financeiroCustos.totalCostColumn')}</TableHead>
@@ -143,7 +143,7 @@ function CustosPagamentoPageContent() {
                     </TableHeader>
                     <TableBody>
                       {methods.map(([method, v]) => (
-                        <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-gray-300 h-15" key={method}>
+                        <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-border-strong h-15" key={method}>
                           <TableCell>{METHOD_LABELS[method] ?? method}</TableCell>
                           <TableCell className="text-right tabular-nums">{fmt(v.volume)}</TableCell>
                           <TableCell className="text-right tabular-nums text-orange-500">{fmt(v.fee_total)}</TableCell>
@@ -158,7 +158,7 @@ function CustosPagamentoPageContent() {
                     monetários não cabem lado a lado num viewport de 375px). */}
                 <div className="space-y-2 md:hidden">
                   {methods.map(([method, v]) => (
-                    <div key={method} className="flex items-center justify-between rounded-lg border border-gray-200 p-3">
+                    <div key={method} className="flex items-center justify-between rounded-lg border border-border p-3">
                       <span className="text-sm font-medium">{METHOD_LABELS[method] ?? method}</span>
                       <div className="text-right">
                         <p className="text-sm tabular-nums">{fmt(v.volume)}</p>

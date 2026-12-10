@@ -763,12 +763,12 @@ function CalendarContent() {
     const gEvents = getGoogleByDay(day);
     return (
       <div className="h-full bg-white rounded-sm overflow-hidden">
-        <div className="h-full divide-y overflow-y-auto border-gray-300">
+        <div className="h-full divide-y overflow-y-auto border-border-strong">
           {HOURS.map((h) => {
             const hourItems = items.filter((c) => dayjs(c.consultation_date).hour() === h);
             const hourGoogle = gEvents.filter((e) => dayjs(e.start).hour() === h);
             return (
-              <div key={h} className="flex min-h-13.5 border-gray-300">
+              <div key={h} className="flex min-h-13.5 border-border-strong">
                 <div className="flex flex-col items-center justify-center py-0.5">
                   <div className="w-12 h-1/2 text-xs flex items-center justify-end pr-1 text-muted-foreground/60 shrink-0">
                     {String(h).padStart(2, '0')}:00
@@ -777,7 +777,7 @@ function CalendarContent() {
                     {String(h).padStart(2, '0')}:30
                   </div>
                 </div>
-                <div className="flex-1 border-l border-gray-300 px-0.5 py-0.5 space-y-0.5">
+                <div className="flex-1 border-l border-border-strong px-0.5 py-0.5 space-y-0.5">
                   {hourItems.map((c) => (
                     <div
                       key={c.id}
@@ -816,12 +816,12 @@ function CalendarContent() {
               assim as colunas ficam garantidamente alinhadas — inclusive no mobile. */}
           <div ref={scrollRef} className="h-full overflow-y-auto hide-scrollbar">
             <div className="grid grid-cols-[56px_repeat(7,1fr)]">
-              <div className="sticky top-0 z-20 border-b border-gray-300 bg-white" />
+              <div className="sticky top-0 z-20 border-b border-border-strong bg-white" />
               {weekDays.map((d, i) => (
                 <div
                   key={`hd-${i}`}
                   className={cn(
-                    'sticky top-0 z-20 border-b border-l border-gray-300 bg-white text-center px-1 py-2 text-sm font-medium cursor-pointer hover:bg-muted/50 transition',
+                    'sticky top-0 z-20 border-b border-l border-border-strong bg-white text-center px-1 py-2 text-sm font-medium cursor-pointer hover:bg-muted/50 transition',
                     d.isSame(dayjs(), 'day') && 'bg-primary/10',
                   )}
                   onClick={() => {
@@ -844,7 +844,7 @@ function CalendarContent() {
 
               {HOURS.map((h) => (
                 <React.Fragment key={h}>
-                  <div className="min-h-10 w-14 flex flex-col border-b border-gray-300">
+                  <div className="min-h-10 w-14 flex flex-col border-b border-border-strong">
                     <div className="w-full flex items-center justify-end text-xs text-muted-foreground/60 text-right pr-1">
                       {String(h).padStart(2, '0')}:00
                     </div>
@@ -858,13 +858,13 @@ function CalendarContent() {
                     return (
                       <div
                         key={di}
-                        className="min-h-10 min-w-0 border-b border-l px-1 py-0.5 space-y-0.5 border-gray-300"
+                        className="min-h-10 min-w-0 border-b border-l px-1 py-0.5 space-y-0.5 border-border-strong"
                       >
                         {items.map((c) => (
                           <div
                             key={c.id}
                             className={cn(
-                              'text-[10px] px-1 rounded cursor-pointer truncate',
+                              'text-xs px-1 rounded cursor-pointer truncate',
                               statusColor(c.status),
                               'text-white',
                             )}
@@ -876,7 +876,7 @@ function CalendarContent() {
                         {gEv.map((e) => (
                           <div
                             key={`g-${e.id}`}
-                            className="text-[10px] px-1 rounded bg-purple-100 text-purple-700 truncate"
+                            className="text-xs px-1 rounded bg-purple-100 text-purple-700 truncate"
                           >
                             {e.title}
                           </div>
@@ -922,7 +922,7 @@ function CalendarContent() {
           </div>
         ))}
       </div>
-      <div className="flex-1 min-h-0 overflow-y-auto grid grid-cols-7 auto-rows-[minmax(5rem,1fr)] border-l border-t border-gray-300">
+      <div className="flex-1 min-h-0 overflow-y-auto grid grid-cols-7 auto-rows-[minmax(5rem,1fr)] border-l border-t border-border-strong">
         {calendarDays.map((day, idx) => {
           const isCur = day.isSame(currentMonth, 'month');
           const isToday = day.isSame(dayjs(), 'day');
@@ -933,7 +933,7 @@ function CalendarContent() {
             <div
               key={idx}
               className={cn(
-                'border-r border-b border-gray-300 min-h-20 p-1 hover:bg-muted/50',
+                'border-r border-b border-border-strong min-h-20 p-1 hover:bg-muted/50',
                 !isCur && 'bg-muted/50',
                 isSel && 'bg-primary/10',
               )}
@@ -947,7 +947,7 @@ function CalendarContent() {
                 className={cn(
                   'text-sm font-medium w-6 h-6 flex items-center justify-center rounded-full mb-1 cursor-pointer hover:ring-2 ring-primary/50 transition',
                   isToday && 'bg-primary text-white',
-                  !isToday && !isCur && 'text-gray-300',
+                  !isToday && !isCur && 'text-muted-foreground',
                   !isToday && isCur && 'text-foreground hover:bg-primary/10',
                 )}
                 onClick={(e) => {
@@ -964,7 +964,7 @@ function CalendarContent() {
                 {items.slice(0, 3).map(renderDot)}
                 {items.length > 3 && (
                   <li
-                    className="text-[10px] text-muted-foreground/60 cursor-pointer hover:text-primary"
+                    className="text-xs text-muted-foreground/60 cursor-pointer hover:text-primary"
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedDate(day);
@@ -1016,8 +1016,8 @@ function CalendarContent() {
                     <div
                       key={i}
                       className={cn(
-                        'text-[9px] text-center rounded',
-                        !isCur && 'text-gray-200',
+                        'text-xs text-center rounded',
+                        !isCur && 'text-slate-200',
                         hasEvent && 'bg-primary text-white font-bold',
                         day.isSame(dayjs(), 'day') && !hasEvent && 'ring-1 ring-blue-400',
                       )}
@@ -1028,7 +1028,7 @@ function CalendarContent() {
                 })}
               </div>
               {monthConsultations.length > 0 && (
-                <div className="text-[10px] text-primary mt-1">
+                <div className="text-xs text-primary mt-1">
                   {t('calendar.yearView.consultationsCount', { count: monthConsultations.length })}
                 </div>
               )}
@@ -1042,7 +1042,7 @@ function CalendarContent() {
   return (
     <div>
       <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">
+        <h1 className="text-2xl font-bold flex items-center gap-2">
           {t('calendar.title')}
           {googleConnected && (
             <span className="text-sm font-normal text-primary bg-primary/10 px-2 py-0.5 rounded-full">
@@ -1101,7 +1101,7 @@ function CalendarContent() {
             </Button>
           </div>
 
-          <Button onClick={handleAdd} className="w-full bg-brand-deep hover:bg-brand-deep/80 sm:w-auto">
+          <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/80 sm:w-auto">
             + {t('calendar.scheduleConsultation')}
           </Button>
         </div>
@@ -1146,7 +1146,7 @@ function CalendarContent() {
 
       {/* Navigation */}
       <div className="flex items-center justify-center gap-4 mb-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
+        <Button variant="ghost" size="icon" aria-label={t('a11y.previous')} onClick={() => navigate(-1)}>
           <ChevronLeft className="h-4 w-4" />
         </Button>
         <Popover open={datePickerOpen} onOpenChange={setDatePickerOpen}>
@@ -1172,7 +1172,7 @@ function CalendarContent() {
             />
           </PopoverContent>
         </Popover>
-        <Button variant="ghost" size="icon" onClick={() => navigate(1)}>
+        <Button variant="ghost" size="icon" aria-label={t('a11y.next')} onClick={() => navigate(1)}>
           <ChevronRight className="h-4 w-4" />
         </Button>
       </div>
@@ -1601,7 +1601,7 @@ function CalendarContent() {
             />
           </div>
           <div className="space-y-2">
-            <Label className="">{t('calendar.appointmentDialog.priceLabel', { symbol: currencySymbol })}</Label>
+            <Label>{t('calendar.appointmentDialog.priceLabel', { symbol: currencySymbol })}</Label>
             <Input
               type="number"
               step="0.01"

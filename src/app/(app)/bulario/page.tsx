@@ -65,7 +65,7 @@ export default function BularioPage() {
   return (
     <div>
       <div className="flex justify-between items-center flex-wrap gap-2 mb-8">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">
+        <h1 className="text-2xl font-bold flex items-center gap-2">
           {t('bulario.title')}
         </h1>
       </div>
@@ -117,10 +117,10 @@ export default function BularioPage() {
         ) : (
           <div>
             {/* Desktop / tablet: tabela */}
-            <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+            <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('bulario.medicine')}</TableHead>
                     <TableHead>{t('bulario.subtitle')}</TableHead>
                     <TableHead className="w-30">{t('bulario.actions')}</TableHead>
@@ -128,7 +128,7 @@ export default function BularioPage() {
                 </TableHeader>
                 <TableBody>
                   {dataSource.map((item) => (
-                    <TableRow className="border-b border-gray-300 h-15" key={item.id}>
+                    <TableRow className="border-b border-border-strong h-15" key={item.id}>
                       <TableCell className="font-medium">{item.title}</TableCell>
                       <TableCell>{item.subtitle ?? "—"}</TableCell>
                       <TableCell>
@@ -152,7 +152,7 @@ export default function BularioPage() {
             {/* Mobile: cards */}
             <div className="space-y-3 md:hidden">
               {dataSource.map((item) => (
-                <div key={item.id} className="rounded-lg border border-gray-300 bg-white p-4">
+                <div key={item.id} className="rounded-lg border border-border-strong bg-white p-4">
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <p className="truncate font-medium">{item.title}</p>
@@ -218,7 +218,7 @@ export default function BularioPage() {
                   <div className="flex items-center gap-2 mb-2">
                     <h4 className="font-semibold text-primary">{t('bulario.posology')}</h4>
                     {detailItem.vetalpha_validated && (
-                      <span className="rounded-full bg-green-100 px-2 py-0.5 text-[11px] text-green-700">
+                      <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700">
                         {t('bulario.vetalphaValidated')}
                       </span>
                     )}
@@ -299,7 +299,7 @@ export default function BularioPage() {
                         >
                           {section.title}
                           {isDose && (
-                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">
                               {t('bulario.doses')}
                             </span>
                           )}

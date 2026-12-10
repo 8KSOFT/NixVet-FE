@@ -56,7 +56,7 @@ const FICHA_STACK_HOVER = [
   'group-hover:-translate-y-11',
 ];
 const FICHA_STACK_DELAY = ['delay-0', 'delay-75', 'delay-150', 'delay-200', 'delay-300'];
-const JUICY_EASE = 'ease-[cubic-bezier(0.34,1.56,0.64,1)]';
+const JUICY_EASE = 'ease-[cubic-bezier(0.16,1,0.3,1)]';
 
 const emptyForm = () => ({
   patient_id: '',
@@ -237,7 +237,7 @@ export default function MedicalRecordsListPage() {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-8">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">
+        <h1 className="text-2xl font-bold flex items-center gap-2">
           {t('medicalRecords.title')}
         </h1>
         <Button
@@ -393,7 +393,7 @@ export default function MedicalRecordsListPage() {
                         de arquivo de verdade. Gradiente simulando luz vindo de
                         cima: mais clara no topo, mais escura perto da borda da
                         pasta (onde ela "entra" por baixo, fazendo sombra). */}
-                    <div className="absolute -top-3.5 left-2 flex h-4 w-3/8 items-center rounded-t-2xl border border-b-0 border-gray-400 bg-linear-to-b from-gray-100 from-45% to-gray-300 px-3 transition-colors duration-200 group-hover:border-primary/40 group-hover:from-primary/15 group-hover:to-primary/30">
+                    <div className="absolute -top-3.5 left-2 flex h-4 w-3/8 items-center rounded-t-2xl border border-b-0 border-slate-400 bg-linear-to-b from-slate-100 from-45% to-slate-300 px-3 transition-colors duration-200 group-hover:border-primary/40 group-hover:from-primary/15 group-hover:to-primary/30">
                       <p className="truncate text-xs font-bold text-foreground transition-colors duration-200 group-hover:text-primary">
                         {group.patient.name}
                       </p>
@@ -408,7 +408,7 @@ export default function MedicalRecordsListPage() {
                       <div
                         key={record.id}
                         className={cn(
-                          'pointer-events-none absolute inset-x-3 top-1 h-9 overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm transition-transform duration-300',
+                          'pointer-events-none absolute inset-x-3 top-1 h-9 overflow-hidden rounded-md border border-border bg-white shadow-sm transition-transform duration-300',
                           JUICY_EASE,
                           FICHA_STACK_HOVER[i],
                           FICHA_STACK_DELAY[i],
@@ -417,14 +417,14 @@ export default function MedicalRecordsListPage() {
                         {/* Headerzinho da ficha — sempre o primeiro a aparecer,
                             mesmo quando é a única e sobe pouco. */}
                         <div className="flex h-4 items-center bg-primary/10 px-2">
-                          <p className="truncate text-[9px] font-bold uppercase tracking-wide text-primary/80">
+                          <p className="truncate text-xs font-bold text-primary/80">
                             {RECORD_TYPE_LABEL_KEYS[record.record_type]
                               ? t(RECORD_TYPE_LABEL_KEYS[record.record_type])
                               : record.record_type}
                           </p>
                         </div>
                         <div className="px-2 py-1">
-                          <p className="truncate text-[9px] text-muted-foreground">
+                          <p className="truncate text-xs text-muted-foreground">
                             {dayjs(record.record_date ?? record.createdAt).format('DD/MM/YYYY')}
                           </p>
                         </div>
@@ -436,7 +436,7 @@ export default function MedicalRecordsListPage() {
                         dobra de baixo), como se abrisse. */}
                     <div
                       className={cn(
-                        'relative flex h-64 origin-bottom flex-col justify-between rounded-xl rounded-tl-none border border-gray-300 bg-white p-3.5 shadow-sm transition-all duration-300',
+                        'relative flex h-64 origin-bottom flex-col justify-between rounded-xl rounded-tl-none border border-border-strong bg-white p-3.5 shadow-sm transition duration-300',
                         JUICY_EASE,
                         'group-hover:border-primary/40 group-hover:shadow-xl group-hover:translate-y-0.5 group-hover:-rotate-x-14',
                         'group-focus-visible:ring-2 group-focus-visible:ring-primary/50',
@@ -451,9 +451,9 @@ export default function MedicalRecordsListPage() {
                               precisa do responsável mesmo (evita repetir). Visual
                               de adesivo de etiqueta, com a linha de escrever o
                               nome. */}
-                          <div className="min-w-0 rounded-[3px] border border-gray-200 bg-white px-2 pt-1.5 pb-1 shadow-sm">
+                          <div className="min-w-0 rounded-[3px] border border-border bg-white px-2 pt-1.5 pb-1 shadow-sm">
                             <p
-                              className="truncate border-b border-dashed border-gray-300 pb-0.5 text-[10px] font-medium text-muted-foreground"
+                              className="truncate border-b border-dashed border-border-strong pb-0.5 text-xs font-medium text-muted-foreground"
                               title={group.patient.tutor?.name ?? undefined}
                             >
                               {group.patient.tutor?.name ?? t('medicalRecords.noGuardian')}
@@ -474,7 +474,7 @@ export default function MedicalRecordsListPage() {
                               stroke="currentColor"
                               strokeWidth="2.5"
                               strokeLinecap="round"
-                              className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-gray-400 transition-transform duration-300 group-hover:rotate-6"
+                              className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-muted-foreground transition-transform duration-300 group-hover:rotate-6"
                             >
                               <rect x="7" y="7" width="8" height="16" rx="4" />
                             </svg>
@@ -509,7 +509,7 @@ export default function MedicalRecordsListPage() {
                               stroke="currentColor"
                               strokeWidth="2.5"
                               strokeLinecap="round"
-                              className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-gray-400 drop-shadow transition-transform duration-300 group-hover:rotate-6"
+                              className="absolute -top-3 right-1 h-7 w-5 rotate-3 text-muted-foreground drop-shadow transition-transform duration-300 group-hover:rotate-6"
                             >
                               <rect x="3" y="3" width="14" height="27" rx="7" />
                             </svg>
@@ -517,16 +517,16 @@ export default function MedicalRecordsListPage() {
                         </div>
                       </div>
                       {/* Rodapé em forma de etiqueta da pasta — separado por uma linha pontilhada, como uma perfuração */}
-                      <div className="flex items-end justify-between border-t border-dashed border-gray-200 pt-2">
+                      <div className="flex items-end justify-between border-t border-dashed border-border pt-2">
                         <div>
                           <p className="text-xs text-muted-foreground">
                             {t('medicalRecords.fichaCount', { count: group.records.length })}
                           </p>
-                          <p className="text-[11px] text-muted-foreground/70">
+                          <p className="text-xs text-muted-foreground/70">
                             {lastUpdated ? dayjs(lastUpdated).format('DD/MM/YYYY') : '—'}
                           </p>
                         </div>
-                        <ChevronRight className="h-4 w-4 shrink-0 text-gray-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
                       </div>
                     </div>
                   </Link>

@@ -301,7 +301,7 @@ export default function SettingsHoursPage() {
                 <div className="hidden overflow-x-auto md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsHours.table.day')}</TableHead>
                       <TableHead>{t('settingsHours.business.table.opens')}</TableHead>
                       <TableHead>{t('settingsHours.business.table.closes')}</TableHead>
@@ -311,7 +311,7 @@ export default function SettingsHoursPage() {
                   </TableHeader>
                   <TableBody>
                     {businessHours.map((r) => (
-                      <TableRow className="border-b border-gray-300 h-15" key={r.id ?? r.day_of_week}>
+                      <TableRow className="border-b border-border-strong h-15" key={r.id ?? r.day_of_week}>
                         <TableCell>{DAYS.find((x) => x.value === r.day_of_week)?.label ?? r.day_of_week}</TableCell>
                         <TableCell>{r.is_closed ? '—' : r.is_24h ? '00:00' : (r.open_time ?? '—')}</TableCell>
                         <TableCell>{r.is_closed ? '—' : r.is_24h ? '23:59' : (r.close_time ?? '—')}</TableCell>
@@ -345,7 +345,7 @@ export default function SettingsHoursPage() {
                 {/* Mobile: cards */}
                 <div className="space-y-2 md:hidden">
                   {businessHours.map((r) => (
-                    <div key={r.id ?? r.day_of_week} className="rounded-lg border border-gray-300 p-3">
+                    <div key={r.id ?? r.day_of_week} className="rounded-lg border border-border-strong p-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="truncate font-medium">
@@ -394,7 +394,7 @@ export default function SettingsHoursPage() {
                 <div className="hidden overflow-x-auto md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsHours.table.day')}</TableHead>
                       <TableHead>{t('settingsHours.table.start')}</TableHead>
                       <TableHead>{t('settingsHours.table.end')}</TableHead>
@@ -404,7 +404,7 @@ export default function SettingsHoursPage() {
                   </TableHeader>
                   <TableBody>
                     {emergencyHours.map((r) => (
-                      <TableRow className="border-b border-gray-300 h-15" key={r.id ?? r.day_of_week}>
+                      <TableRow className="border-b border-border-strong h-15" key={r.id ?? r.day_of_week}>
                         <TableCell>{DAYS.find((x) => x.value === r.day_of_week)?.label ?? r.day_of_week}</TableCell>
                         <TableCell>{r.start_time}</TableCell>
                         <TableCell>{r.end_time}</TableCell>
@@ -436,7 +436,7 @@ export default function SettingsHoursPage() {
                 {/* Mobile: cards */}
                 <div className="space-y-2 md:hidden">
                   {emergencyHours.map((r) => (
-                    <div key={r.id ?? r.day_of_week} className="rounded-lg border border-gray-300 p-3">
+                    <div key={r.id ?? r.day_of_week} className="rounded-lg border border-border-strong p-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="truncate font-medium">
@@ -488,7 +488,7 @@ export default function SettingsHoursPage() {
                 <div className="hidden overflow-x-auto md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsHours.vet.table.vet')}</TableHead>
                       <TableHead>{t('settingsHours.table.day')}</TableHead>
                       <TableHead>{t('settingsHours.table.start')}</TableHead>
@@ -500,7 +500,7 @@ export default function SettingsHoursPage() {
                   </TableHeader>
                   <TableBody>
                     {vetSchedules.map((r) => (
-                      <TableRow className="border-b border-gray-300 h-15" key={r.id}>
+                      <TableRow className="border-b border-border-strong h-15" key={r.id}>
                         <TableCell>
                           {r.user?.name ?? veterinarians.find((v) => v.id === r.user_id)?.name ?? r.user_id}
                         </TableCell>
@@ -518,7 +518,7 @@ export default function SettingsHoursPage() {
                         <TableCell>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="destructive" size="icon" className="h-7 w-7">
+                              <Button variant="destructive" size="icon" aria-label={t('a11y.delete')} className="h-7 w-7">
                                 <Trash2 className="w-3.5 h-3.5" />
                               </Button>
                             </AlertDialogTrigger>
@@ -547,7 +547,7 @@ export default function SettingsHoursPage() {
                 {/* Mobile: cards */}
                 <div className="space-y-2 md:hidden">
                   {vetSchedules.map((r) => (
-                    <div key={r.id} className="rounded-lg border border-gray-300 p-3">
+                    <div key={r.id} className="rounded-lg border border-border-strong p-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="truncate font-medium">
@@ -568,10 +568,10 @@ export default function SettingsHoursPage() {
                           <Badge className="shrink-0 bg-primary/100">{t('settingsHours.scheduleTypes.regularShort')}</Badge>
                         )}
                       </div>
-                      <div className="mt-2 flex justify-end border-t border-gray-200 pt-2">
+                      <div className="mt-2 flex justify-end border-t border-border pt-2">
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button variant="destructive" size="icon" className="h-7 w-7">
+                            <Button variant="destructive" size="icon" aria-label={t('a11y.delete')} className="h-7 w-7">
                               <Trash2 className="w-3.5 h-3.5" />
                             </Button>
                           </AlertDialogTrigger>

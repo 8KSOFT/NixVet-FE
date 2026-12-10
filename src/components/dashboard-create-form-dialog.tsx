@@ -54,7 +54,7 @@ export function DashboardCreateFormDialog({
       >
         <div
           className={cn(
-            'flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-gray-300 bg-[#F2F2F7]',
+            'flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-border-strong bg-[#F2F2F7]',
             containerClassName,
           )}
         >
@@ -74,7 +74,7 @@ export function DashboardCreateFormDialog({
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="h-9 w-9 text-gray-800 hover:bg-transparent"
+                    className="h-9 w-9 text-foreground hover:bg-transparent"
                   >
                     <X className="size-5" />
                     <span className="sr-only">{t('shared.close')}</span>
@@ -88,7 +88,7 @@ export function DashboardCreateFormDialog({
             <div
               data-slot="dialog-scroll-body"
               className={cn(
-                'w-full min-h-0 flex-1 overflow-y-auto rounded-2xl border-t border-gray-300 bg-white p-5',
+                'w-full min-h-0 flex-1 overflow-y-auto rounded-2xl border-t border-border-strong bg-white p-5',
                 bodyClassName,
               )}
             >

@@ -78,7 +78,7 @@ const CLINICAL_TABS = [
  * escanear rapidamente o que é o quê, em vez de tudo com o mesmo peso. */
 function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2.5 pl-0.5 text-[11px] font-bold tracking-[.06em] text-wa-ink-3 uppercase">
+    <div className="mb-2.5 pl-0.5 text-xs font-bold text-wa-ink-3 ">
       {children}
     </div>
   );
@@ -378,7 +378,7 @@ export default function MedicalRecordDetailPage() {
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="truncate text-lg font-extrabold tracking-[-0.01em] text-wa-ink sm:text-xl">
+                <span className="truncate text-lg font-bold text-wa-ink sm:text-xl">
                   {record.patient?.name || t('medicalRecordDetail.header.defaultTitle', { id: id.substring(0, 8) })}
                 </span>
                 <span
@@ -876,7 +876,7 @@ export default function MedicalRecordDetailPage() {
         title={t('medicalRecordDetail.vaccineModal.title')}
         footer={
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Button variant="outline" className="border border-gray-300" onClick={() => setVaccineModal(false)}>{t('medicalRecordDetail.vaccineModal.cancel')}</Button>
+            <Button variant="outline" className="border border-border-strong" onClick={() => setVaccineModal(false)}>{t('medicalRecordDetail.vaccineModal.cancel')}</Button>
             <Button onClick={handleAddVaccine} className="bg-primary">{t('medicalRecordDetail.vaccineModal.submit')}</Button>
           </div>
         }
@@ -896,7 +896,7 @@ export default function MedicalRecordDetailPage() {
         title={t('medicalRecordDetail.attachModal.title')}
         footer={
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Button variant="outline" className="border border-gray-300" onClick={() => setAttachModal(false)}>{t('medicalRecordDetail.attachModal.cancel')}</Button>
+            <Button variant="outline" className="border border-border-strong" onClick={() => setAttachModal(false)}>{t('medicalRecordDetail.attachModal.cancel')}</Button>
             <Button onClick={handleAddAttachment} disabled={attachUploading} className="bg-primary">
               {attachUploading && <Loader2 className="h-4 w-4 mr-1 animate-spin" />} {t('medicalRecordDetail.attachModal.submit')}
             </Button>
@@ -929,7 +929,7 @@ export default function MedicalRecordDetailPage() {
         contentClassName="md:max-w-2xl"
         footer={
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Button variant="outline" className="border border-gray-300" onClick={() => setPresModal(false)}>{t('medicalRecordDetail.prescriptionModal.cancel')}</Button>
+            <Button variant="outline" className="border border-border-strong" onClick={() => setPresModal(false)}>{t('medicalRecordDetail.prescriptionModal.cancel')}</Button>
             <Button onClick={handleCreatePrescription} disabled={presSaving} className="bg-primary">
               {presSaving && <Loader2 className="h-4 w-4 mr-1 animate-spin" />} {t('medicalRecordDetail.prescriptionModal.submit')}
             </Button>
@@ -957,7 +957,7 @@ export default function MedicalRecordDetailPage() {
               </Button>
             </div>
             {presForm.medications.map((m, i) => (
-              <div key={i} className="rounded-lg border border-slate-200 p-3 space-y-2">
+              <div key={i} className="rounded-lg border border-border p-3 space-y-2">
                 <div className="flex items-center gap-2">
                   <Input className="flex-1" placeholder={t('medicalRecordDetail.prescriptionModal.medicationNamePlaceholder')} value={m.name} onChange={e => updateMed(i, { name: e.target.value })} />
                   {presForm.medications.length > 1 && (

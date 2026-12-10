@@ -413,10 +413,10 @@ function FinanceiroDREPageContent() {
               <Skeleton className="h-7 w-28" />
             ) : (
               <>
-                <p className="text-2xl font-bold text-purple-600">{fmt(kpis.receita_plano)}</p>
+                <p className="text-2xl font-bold text-state-info-fg">{fmt(kpis.receita_plano)}</p>
                 <div className="mt-1 h-1.5 w-full rounded-full bg-muted">
                   <div
-                    className="h-1.5 rounded-full bg-purple-600"
+                    className="h-1.5 rounded-full bg-state-info-fg"
                     style={{ width: `${Math.min(100, kpis.pct_plano)}%` }}
                   />
                 </div>

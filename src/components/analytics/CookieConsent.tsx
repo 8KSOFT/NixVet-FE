@@ -43,6 +43,9 @@ export default function CookieConsent() {
   };
 
   return (
+    <>
+    {/* Espaço no fim da página (só mobile) para o banner fixo não cobrir o rodapé/formulário. */}
+    <div aria-hidden className="h-44 sm:hidden" />
     <div
       role="dialog"
       aria-live="polite"
@@ -50,14 +53,14 @@ export default function CookieConsent() {
       className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4"
     >
       <div className="mx-auto flex max-w-3xl flex-col gap-3 rounded-2xl border border-border bg-white p-4 shadow-lg sm:flex-row sm:items-center sm:gap-4 sm:p-5">
-        <p className="flex-1 text-[13.5px] leading-relaxed text-gray-600">
+        <p className="flex-1 text-[13.5px] leading-relaxed text-muted-foreground">
           <Trans
             i18nKey="cookieConsent.text"
             components={{
               a: (
                 <Link
                   href="/privacidade"
-                  className="font-semibold text-brand-deep underline underline-offset-2 hover:text-brand-deep/80"
+                  className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
                 />
               ),
             }}
@@ -73,12 +76,13 @@ export default function CookieConsent() {
           </Button>
           <Button
             onClick={responder('granted')}
-            className="flex-1 rounded-full bg-brand-deep text-white hover:bg-brand-deep/90 sm:flex-none"
+            className="flex-1 rounded-full bg-primary text-white hover:bg-primary/90 sm:flex-none"
           >
             {t('cookieConsent.accept')}
           </Button>
         </div>
       </div>
     </div>
+    </>
   );
 }

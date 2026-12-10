@@ -42,8 +42,11 @@
   --card-foreground: #0e1e2f;
   --popover: #ffffff;
   --popover-foreground: #0e1e2f;
-  --primary: #12b37f;
-  --primary-hover: #12b380c5;
+  /* A11y (A2): verde de AÇÃO (botão, link, texto) com >= 4,5:1 contra branco
+     (4,93:1). O verde de marca --brand-deep #12b37f (2,7:1) segue só para
+     identidade: logo, painéis e ilustração, nunca para texto ou botão. */
+  --primary: #0b805c;
+  --primary-hover: #09694b;
   --primary-foreground: #ffffff;
   --secondary: #e8ecf1;
   --secondary-foreground: #0e1e2f;
@@ -54,8 +57,23 @@
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --border: #e0e6ed;
-  --input: #e0e6ed;
-  --ring: #7fa48e;
+  /* Divisor/contorno de tabela e cartão um degrau acima de --border (E1). */
+  --border-strong: #cbd5e1;
+  /* Estados semânticos (E2): independentes do verde da marca, texto >= 4,5:1
+     sobre o próprio fundo. Para badges, avisos e valores. */
+  --state-success-bg: #e3f7ee;
+  --state-success-fg: #0a7350;
+  --state-warning-bg: #fef3e2;
+  --state-warning-fg: #8a4b06;
+  --state-danger-bg: #fdeef0;
+  --state-danger-fg: #b4394a;
+  --state-info-bg: #eaf1ff;
+  --state-info-fg: #1d4ed8;
+  /* A11y (revalidação de design, A1/A3): borda de campo >= 3:1 sobre branco
+     (WCAG 1.4.11) e anel de foco na mesma cor de ação. --border segue claro
+     para cartões e divisórias. */
+  --input: #8391a0;
+  --ring: #0b805c;
   --radius: 0.625rem;
   --sidebar: #0e1e2f;
   --sidebar-foreground: #ffffff;
@@ -77,8 +95,8 @@
   --wa-brand-50: #eefaf6;
   --wa-brand-100: #d0f0e5;
   --wa-brand-500: var(--brand-deep);
-  --wa-brand-600: var(--brand-deep);
-  --wa-brand-700: #0e8f66;
+  --wa-brand-600: var(--primary);
+  --wa-brand-700: var(--primary-hover);
   --wa-green-bg: #eefaf6;
   --wa-ink: #1a2420;
   --wa-ink-2: #5a6a63;
@@ -119,6 +137,15 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-state-success-bg: var(--state-success-bg);
+  --color-state-success-fg: var(--state-success-fg);
+  --color-state-warning-bg: var(--state-warning-bg);
+  --color-state-warning-fg: var(--state-warning-fg);
+  --color-state-danger-bg: var(--state-danger-bg);
+  --color-state-danger-fg: var(--state-danger-fg);
+  --color-state-info-bg: var(--state-info-bg);
+  --color-state-info-fg: var(--state-info-fg);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand-deep: var(--brand-deep);
@@ -613,5 +640,32 @@ body {
     .popover-responsive {
       width: calc(100vw - 1rem) !important;
     }
+  }
+}
+
+/* A11y (A7): movimento reduzido — corta animações longas e loops, mas mantém
+   transições curtas de cor/opacidade (feedback de estado não some). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A11y (A10): alvo de toque de 44px em telas de toque para os tamanhos
+   compactos do Button (visual de desktop inalterado). */
+@media (pointer: coarse) {
+  [data-slot="button"][data-size="xs"],
+  [data-slot="button"][data-size="sm"],
+  [data-slot="button"][data-size="icon-xs"],
+  [data-slot="button"][data-size="icon-sm"] {
+    min-height: 44px;
+  }
+  [data-slot="button"][data-size="icon-xs"],
+  [data-slot="button"][data-size="icon-sm"] {
+    min-width: 44px;
   }
 }

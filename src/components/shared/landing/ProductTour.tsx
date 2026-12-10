@@ -17,11 +17,11 @@ function BrowserFrame({
 }) {
   return (
     <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-xl border border-border bg-white shadow-[0_20px_50px_rgba(14,30,47,0.09)] sm:rounded-2xl">
-      <div className="flex items-center gap-1.5 border-b border-border bg-gray-50 px-3 py-2.5 sm:gap-2 sm:px-4 sm:py-3">
+      <div className="flex items-center gap-1.5 border-b border-border bg-muted px-3 py-2.5 sm:gap-2 sm:px-4 sm:py-3">
         <span className="size-2 rounded-full bg-[#ff5f57] sm:size-2.5" />
         <span className="size-2 rounded-full bg-[#febc2e] sm:size-2.5" />
         <span className="size-2 rounded-full bg-[#28c840] sm:size-2.5" />
-        <span className="ml-2 truncate rounded-md border border-border bg-white px-2 py-1 text-[11px] text-gray-500 sm:ml-3 sm:px-2.5 sm:text-xs">
+        <span className="ml-2 truncate rounded-md border border-border bg-white px-2 py-1 text-xs text-muted-foreground sm:ml-3 sm:px-2.5 sm:text-xs">
           {url}
         </span>
       </div>
@@ -31,7 +31,7 @@ function BrowserFrame({
 }
 
 function Caption({ children }: { children: ReactNode }) {
-  return <p className="mt-4 text-center text-[14.5px] font-medium text-gray-500">{children}</p>;
+  return <p className="mt-4 text-center text-[14.5px] font-medium text-muted-foreground">{children}</p>;
 }
 
 /** As telas são print de desktop de propósito (mais informação, layout mais
@@ -92,7 +92,7 @@ function TourShots({ tab, url, shots }: { tab: string; url: string; shots: TourS
             type="button"
             onClick={() => setIndex((i) => (i - 1 + shots.length) % shots.length)}
             aria-label={t('landing.tour.prev')}
-            className="absolute inset-y-0 left-1.5 z-10 my-auto flex size-10 items-center justify-center rounded-full border border-border bg-white/90 text-gray-600 shadow-md backdrop-blur-sm transition-colors hover:bg-white sm:left-3"
+            className="absolute inset-y-0 left-1.5 z-10 my-auto flex size-10 items-center justify-center rounded-full border border-border bg-white/90 text-muted-foreground shadow-md backdrop-blur-sm transition-colors hover:bg-white sm:left-3"
           >
             <ChevronLeft className="size-5" />
           </button>
@@ -100,7 +100,7 @@ function TourShots({ tab, url, shots }: { tab: string; url: string; shots: TourS
             type="button"
             onClick={() => setIndex((i) => (i + 1) % shots.length)}
             aria-label={t('landing.tour.next')}
-            className="absolute inset-y-0 right-1.5 z-10 my-auto flex size-10 items-center justify-center rounded-full border border-border bg-white/90 text-gray-600 shadow-md backdrop-blur-sm transition-colors hover:bg-white sm:right-3"
+            className="absolute inset-y-0 right-1.5 z-10 my-auto flex size-10 items-center justify-center rounded-full border border-border bg-white/90 text-muted-foreground shadow-md backdrop-blur-sm transition-colors hover:bg-white sm:right-3"
           >
             <ChevronRight className="size-5" />
           </button>
@@ -114,7 +114,7 @@ function TourShots({ tab, url, shots }: { tab: string; url: string; shots: TourS
                 aria-label={t('landing.tour.seeShot', { n: i + 1 })}
                 className={cn(
                   "h-2 rounded-full transition-all",
-                  i === index ? "w-6 bg-brand-deep-dark" : "w-2 bg-gray-300 hover:bg-gray-400",
+                  i === index ? "w-6 bg-brand-deep-dark" : "w-2 bg-slate-300 hover:bg-slate-400",
                 )}
               />
             ))}
@@ -176,7 +176,7 @@ export function ProductTour() {
           <TabsTrigger
             key={tab.value}
             value={tab.value}
-            className="rounded-full border border-border bg-white px-5 py-2.5 text-sm font-semibold text-gray-500 shadow-none transition-colors data-[state=active]:border-brand-deep-dark data-[state=active]:bg-brand-deep-dark data-[state=active]:text-white data-[state=active]:shadow-none"
+            className="rounded-full border border-border bg-white px-5 py-2.5 text-sm font-semibold text-muted-foreground shadow-none transition-colors data-[state=active]:border-brand-deep-dark data-[state=active]:bg-brand-deep-dark data-[state=active]:text-white data-[state=active]:shadow-none"
           >
             {t(`landing.tour.tabs.${tab.value}.label`)}
           </TabsTrigger>

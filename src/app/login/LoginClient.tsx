@@ -166,7 +166,7 @@ export default function LoginClient() {
                   <span className="text-white">
                     {brandName.substring(0, 6)}
                   </span>
-                  <span className="text-white/60">
+                  <span className="text-white/90">
                     {brandName.substring(6, 9)}
                   </span>
                 </h1>
@@ -176,7 +176,7 @@ export default function LoginClient() {
 
           <div className="sm:block">
             <div>
-              <p className="text-left text-[29px] leading-9 font-black text-white sm:text-[42px] sm:leading-11 sm:tracking-wider sm:max-w-md">
+              <p className="text-left text-[29px] leading-9 font-bold text-white sm:text-[42px] sm:leading-11 sm:max-w-md">
                 {isMobile
                   ? translation("auth.heroTitle")
                       .split("\n")
@@ -233,6 +233,7 @@ export default function LoginClient() {
                     id="tenantCode"
                     name="tenantCode"
                     className={`h-13 pl-5 shadow-none sm:h-11 ${tenantLocked ? "bg-muted text-muted-foreground cursor-not-allowed" : ""}`}
+                    aria-label={translation("auth.tenantCodePlaceholder")}
                     placeholder={translation("auth.tenantCodePlaceholder")}
                     value={tenantCode}
                     onChange={(e) =>
@@ -251,6 +252,7 @@ export default function LoginClient() {
                     name="email"
                     type="email"
                     className="h-13 pl-5 shadow-none sm:h-11"
+                    aria-label={translation("auth.emailPlaceholder")}
                     placeholder={translation("auth.emailPlaceholder")}
                     value={email}
                     onChange={(e) => setEmail(e.target.value.toLowerCase())}
@@ -265,6 +267,7 @@ export default function LoginClient() {
                     name="password"
                     type="password"
                     className="h-13 pl-5 shadow-none sm:h-11"
+                    aria-label={translation("auth.passwordPlaceholder")}
                     placeholder={translation("auth.passwordPlaceholder")}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -276,7 +279,7 @@ export default function LoginClient() {
 
               <Link
                 href="/esqueci-senha"
-                className="mt-4 self-end text-xs font-medium text-gray-400 transition-colors duration-200 hover:text-(--primary-hover) sm:hidden"
+                className="mt-4 self-end text-xs font-medium text-muted-foreground transition-colors duration-200 hover:text-(--primary-hover) sm:hidden"
               >
                 {translation("auth.forgotPassword")}
               </Link>
@@ -285,7 +288,7 @@ export default function LoginClient() {
                 <div className="flex w-full flex-col items-end gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-0">
                   <Link
                     href="/esqueci-senha"
-                    className="hidden text-xs font-medium text-gray-400 transition-colors duration-200 hover:text-(--primary-hover) sm:inline"
+                    className="hidden text-xs font-medium text-muted-foreground transition-colors duration-200 hover:text-(--primary-hover) sm:inline"
                   >
                     {translation("auth.forgotPassword")}
                   </Link>

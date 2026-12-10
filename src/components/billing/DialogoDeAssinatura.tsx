@@ -104,7 +104,7 @@ export function DialogoDeAssinatura({ plano, aoFechar }: { plano: PlanId; aoFech
       </DialogHeader>
 
       <p className="rounded-lg bg-muted px-4 py-3 text-sm">
-        <span className="text-2xl font-extrabold">R${preco}</span>
+        <span className="text-2xl font-bold">R${preco}</span>
         <span className="text-muted-foreground">{t('billingUpgrade.perMonth')}</span>
         <span className="mt-1 block text-muted-foreground">
           {t(billing?.status === 'trial' ? 'billingUpgrade.firstChargeTrial' : 'billingUpgrade.firstChargeNow')}

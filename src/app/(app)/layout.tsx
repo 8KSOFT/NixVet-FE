@@ -146,7 +146,7 @@ function NotificationsBell() {
       >
         <Bell className="size-4" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white ring-2 ring-card">
+          <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white ring-2 ring-card">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -210,7 +210,7 @@ function NotificationsBell() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                          <span className="text-xs font-semibold text-muted-foreground">
                             {meta.label}
                           </span>
                           {!n.is_read && (
@@ -381,8 +381,8 @@ function SidebarNav({
         ? isActive
           ? "bg-white/12 text-white"
           : isChild
-            ? "text-white/55 hover:bg-white/6 hover:text-white"
-            : "text-white/85 hover:bg-white/6 hover:text-white"
+            ? "text-white/95 hover:bg-white/6 hover:text-white"
+            : "text-white/95 hover:bg-white/6 hover:text-white"
         : isActive
           ? "bg-primary/12 text-primary font-medium"
           : isChild
@@ -544,7 +544,7 @@ function SidebarNav({
               <LogoCompactoDynamic width="22" height="22" />
               <h1 className="font-heading text-[17px] font-bold leading-none tracking-tight">
                 <span className="text-white">{brandName.substring(0, 6)}</span>
-                <span className="text-white/60">
+                <span className="text-white/95">
                   {brandName.substring(6, 9)}
                 </span>
               </h1>
@@ -617,7 +617,7 @@ function SidebarNav({
               type="button"
               onClick={() => setAdminOpen((prev) => !prev)}
               className={cn(
-                "-mx-4 flex cursor-pointer items-center justify-between px-4 py-3.5 text-[10.5px] font-bold tracking-[.06em] uppercase transition-colors duration-150",
+                "-mx-4 flex cursor-pointer items-center justify-between px-4 py-3.5 text-[10.5px] font-bold transition-colors duration-150",
                 medical
                   ? "text-white/90 hover:bg-white/6 hover:text-white"
                   : "text-muted-foreground/70 hover:bg-muted hover:text-foreground",
@@ -678,7 +678,7 @@ function SidebarNav({
           <span
             className={cn(
               "text-xs font-medium",
-              medical ? "text-white/60" : "text-muted-foreground",
+              medical ? "text-white/95" : "text-muted-foreground",
             )}
           >
             {t("shared.language")}
@@ -851,6 +851,13 @@ export default function DashboardLayout({
         menuAllow={menuAllow}
       />
 
+      <a
+        href="#conteudo-principal"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus:ring-2 focus:ring-ring"
+      >
+        {t("a11y.skipToContent")}
+      </a>
+
       {/* Desktop sidebar — painel sólido (menos camadas que card + sombra) */}
       <aside
         className={cn(
@@ -929,7 +936,7 @@ export default function DashboardLayout({
             >
               <Search className="size-4 shrink-0" />
               <span className="flex-1 text-left text-[13.5px]">{t("shared.search")}</span>
-              <kbd className="rounded-[5px] border border-wa-line bg-white px-1.5 py-0.5 text-[11px] font-semibold text-wa-ink-2">
+              <kbd className="rounded-[5px] border border-wa-line bg-white px-1.5 py-0.5 text-xs font-semibold text-wa-ink-2">
                 Ctrl+K
               </kbd>
             </button>
@@ -1021,7 +1028,7 @@ export default function DashboardLayout({
         <EmailConfirmationBanner />
         <TrialBanner billing={billing} />
 
-        <main className="flex-1 px-5 lg:px-8 pt-(--app-main-py) pb-(--app-main-py)">
+        <main id="conteudo-principal" tabIndex={-1} className="flex-1 px-5 lg:px-8 pt-(--app-main-py) pb-(--app-main-py) outline-none">
           {isBillingBlocked && !isAllowedWhileBlocked ? (
             // Nunca desenha a página real aqui — ela dispararia suas próprias
             // buscas de dados, que a API já barra com 402, sobrando toast de

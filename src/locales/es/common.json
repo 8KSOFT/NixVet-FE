@@ -4550,5 +4550,20 @@
       "appliedWithFailures_other": "{{count}} suscripciones rechazaron la configuración. Vea los motivos abajo.",
       "applyError": "No fue posible aplicar la configuración."
     }
+  },
+  "a11y": {
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "back": "Volver",
+    "copy": "Copiar",
+    "deactivate": "Desactivar",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "increase": "Aumentar cantidad",
+    "decrease": "Disminuir cantidad",
+    "close": "Cerrar",
+    "search": "Buscar",
+    "remove": "Quitar",
+    "skipToContent": "Ir al contenido"
   }
 }

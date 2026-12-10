@@ -274,7 +274,7 @@ export default function SettingsWhatsappNumbersPage() {
               <Loader2 className="w-5 h-5 animate-spin text-primary" />
             </div>
           ) : list.length === 0 ? (
-            <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
               {canManage
                 ? t('settingsWhatsappNumbers.empty.withAction', { action: t('settingsWhatsappNumbers.actions.connect') })
                 : t('settingsWhatsappNumbers.empty.none')}
@@ -285,7 +285,7 @@ export default function SettingsWhatsappNumbersPage() {
               <div className="hidden overflow-x-auto md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsWhatsappNumbers.table.number')}</TableHead>
                       <TableHead>{t('settingsWhatsappNumbers.table.status')}</TableHead>
                       <TableHead>{t('settingsWhatsappNumbers.table.actions')}</TableHead>
@@ -293,7 +293,7 @@ export default function SettingsWhatsappNumbersPage() {
                   </TableHeader>
                   <TableBody>
                     {list.map((row) => (
-                      <TableRow className="border-b border-gray-300 h-15" key={row.id}>
+                      <TableRow className="border-b border-border-strong h-15" key={row.id}>
                         <TableCell className={row.display_phone ? '' : 'text-muted-foreground'}>{phoneLabel(row)}</TableCell>
                         <TableCell>
                           <StatusBadge status={statuses[row.id] ?? null} loading={statusLoading[row.id] ?? false} />
@@ -310,7 +310,7 @@ export default function SettingsWhatsappNumbersPage() {
               {/* Mobile: cards */}
               <div className="space-y-2 md:hidden">
                 {list.map((row) => (
-                  <div key={row.id} className="rounded-lg border border-gray-300 p-3">
+                  <div key={row.id} className="rounded-lg border border-border-strong p-3">
                     <div className="flex items-start justify-between gap-2">
                       <p className={`min-w-0 truncate text-sm ${row.display_phone ? '' : 'text-muted-foreground'}`}>
                         {phoneLabel(row)}
@@ -319,7 +319,7 @@ export default function SettingsWhatsappNumbersPage() {
                         <StatusBadge status={statuses[row.id] ?? null} loading={statusLoading[row.id] ?? false} />
                       </div>
                     </div>
-                    <div className="mt-2 flex justify-end gap-1 border-t border-gray-200 pt-2">{rowActions(row)}</div>
+                    <div className="mt-2 flex justify-end gap-1 border-t border-border pt-2">{rowActions(row)}</div>
                   </div>
                 ))}
               </div>

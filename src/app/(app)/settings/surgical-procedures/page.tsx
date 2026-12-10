@@ -125,16 +125,16 @@ function PlanPricesDialog({
         ) : (
           <div className="space-y-4">
             {prices.length === 0 && !addMode ? (
-              <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+              <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
                 {t('settingsSurgicalProcedures.noHealthPlansConfigured')}
               </div>
             ) : (
               <>
                 {/* Desktop / tablet: tabela */}
-                <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+                <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsSurgicalProcedures.healthPlan')}</TableHead>
                       <TableHead>{t('settingsSurgicalProcedures.chargedAmount')}</TableHead>
                       <TableHead>{t('settingsSurgicalProcedures.reimbursementReceived')}</TableHead>
@@ -143,7 +143,7 @@ function PlanPricesDialog({
                   </TableHeader>
                   <TableBody>
                     {prices.map((p) => (
-                      <TableRow className="border-b border-gray-300 h-15" key={p.id}>
+                      <TableRow className="border-b border-border-strong h-15" key={p.id}>
                         <TableCell>{p.health_plan_name ?? p.health_plan_id}</TableCell>
                         <TableCell>{fmt(p.plan_price)}</TableCell>
                         <TableCell>{fmt(p.reimbursement)}</TableCell>
@@ -162,7 +162,7 @@ function PlanPricesDialog({
                       </TableRow>
                     ))}
                     {addMode && (
-                      <TableRow className="border-b border-gray-300 h-15">
+                      <TableRow className="border-b border-border-strong h-15">
                         <TableCell>
                           <Select value={newPlanId} onValueChange={setNewPlanId}>
                             <SelectTrigger className="h-8">
@@ -203,7 +203,7 @@ function PlanPricesDialog({
                 {/* Mobile: cards */}
                 <div className="space-y-2 md:hidden">
                   {prices.map((p) => (
-                    <div key={p.id} className="rounded-lg border border-gray-300 p-3">
+                    <div key={p.id} className="rounded-lg border border-border-strong p-3">
                       <div className="flex items-start justify-between gap-2">
                         <p className="min-w-0 truncate font-medium">{p.health_plan_name ?? p.health_plan_id}</p>
                         <Button
@@ -231,7 +231,7 @@ function PlanPricesDialog({
                   ))}
 
                   {addMode && (
-                    <div className="space-y-3 rounded-lg border border-gray-300 p-3">
+                    <div className="space-y-3 rounded-lg border border-border-strong p-3">
                       <div className="space-y-1.5">
                         <Label>{t('settingsSurgicalProcedures.healthPlan')}</Label>
                         <Select value={newPlanId} onValueChange={setNewPlanId}>
@@ -367,7 +367,7 @@ export default function SettingsSurgicalProceduresPage() {
               <div className="hidden overflow-x-auto md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
-                  <TableRow className="border-b border-gray-300 h-15">
+                  <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsSurgicalProcedures.name')}</TableHead>
                     <TableHead>{t('settingsSurgicalProcedures.category')}</TableHead>
                     <TableHead>{t('settingsSurgicalProcedures.origin')}</TableHead>
@@ -385,7 +385,7 @@ export default function SettingsSurgicalProceduresPage() {
                         : '—';
                     const isBase = isBaseProcedure(r);
                     return (
-                      <TableRow className="border-b border-gray-300 h-15" key={r.id}>
+                      <TableRow className="border-b border-border-strong h-15" key={r.id}>
                         <TableCell>{r.name}</TableCell>
                         <TableCell>{r.category?.name ?? r.category_id ?? '—'}</TableCell>
                         <TableCell>
@@ -458,7 +458,7 @@ export default function SettingsSurgicalProceduresPage() {
                       : '—';
                   const isBase = isBaseProcedure(r);
                   return (
-                    <div key={r.id} className="rounded-lg border border-gray-300 p-4">
+                    <div key={r.id} className="rounded-lg border border-border-strong p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="truncate font-medium">{r.name}</p>
@@ -482,7 +482,7 @@ export default function SettingsSurgicalProceduresPage() {
                           <p>{margin !== '—' ? <Badge variant="secondary">{margin}</Badge> : '—'}</p>
                         </div>
                       </div>
-                      <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
+                      <div className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2">
                         {!isBase && (
                           <Button variant="ghost" size="sm" onClick={() => openEdit(r)} title={t('settingsSurgicalProcedures.edit')}>
                             <Pencil className="w-4 h-4" />
@@ -549,7 +549,7 @@ export default function SettingsSurgicalProceduresPage() {
             <Button
               type="button"
               variant="outline"
-              className="border border-gray-300"
+              className="border border-border-strong"
               onClick={() => setModalOpen(false)}
             >
               {t('settingsSurgicalProcedures.cancel')}
@@ -585,7 +585,7 @@ export default function SettingsSurgicalProceduresPage() {
             <Input id="name" placeholder={t('settingsSurgicalProcedures.procedureNamePlaceholder')} {...register('name', { required: true })} />
             {errors.name && <p className="text-sm text-destructive">{t('settingsSurgicalProcedures.requiredField')}</p>}
           </div>
-          <div className="border-t border-gray-200 pt-4">
+          <div className="border-t border-border pt-4">
             <p className="mb-3 text-sm font-medium text-muted-foreground">{t('settingsSurgicalProcedures.pricing')}</p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="space-y-2">

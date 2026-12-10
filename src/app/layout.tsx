@@ -23,7 +23,7 @@ const inter = Inter({
   // medido pelo Chrome: LCP 3,02s e CLS 0,15 numa página só). Pedir os pesos
   // aqui deixa o Next self-hostar, subsetar e fazer o ajuste de fallback
   // automaticamente, igual já acontece com 400/500.
-  weight: ["200", "400", "500", "800", "900"],
+  weight: ["400", "500", "700"],
 });
 
 const poppins = Poppins({

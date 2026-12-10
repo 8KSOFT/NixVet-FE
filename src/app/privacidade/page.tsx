@@ -14,7 +14,7 @@ export default function PrivacidadePage() {
   return (
     <LegalDocumentShell title="Política de Privacidade — Aplicativos NixVetApp" lastUpdated={LAST}>
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">1. Quem somos</h2>
+        <h2 className="text-lg font-semibold text-foreground">1. Quem somos</h2>
         <p>
           Os aplicativos <strong>NixVetApp Equipe</strong> e <strong>NixVetApp Tutor</strong> são desenvolvidos e mantidos
           pela <strong>8KSOFT Tecnologia da Informação LTDA</strong> (CNPJ 19.868.193/0001-25), com sede na Av. Praia de
@@ -28,7 +28,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">2. Aplicativos cobertos</h2>
+        <h2 className="text-lg font-semibold text-foreground">2. Aplicativos cobertos</h2>
         <ul className="list-disc space-y-1 pl-6">
           <li>
             <strong>NixVetApp Equipe</strong> — uso profissional pela equipe da clínica veterinária: agenda, prontuários,
@@ -42,7 +42,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">3. Papéis no tratamento de dados</h2>
+        <h2 className="text-lg font-semibold text-foreground">3. Papéis no tratamento de dados</h2>
         <p>
           A <strong>clínica veterinária</strong> contratante é a <strong>Controladora</strong> dos dados dos pacientes
           (animais), atendimentos, prontuários e de seus clientes. A <strong>8KSOFT/NixVet</strong> atua como{' '}
@@ -52,7 +52,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">4. Dados que coletamos</h2>
+        <h2 className="text-lg font-semibold text-foreground">4. Dados que coletamos</h2>
         <p>
           <strong>NixVetApp Equipe:</strong> nome e e-mail profissional (autenticação), código da clínica (vínculo ao
           estabelecimento), identificador e token do dispositivo (notificações e segurança) e dados de uso do app.
@@ -62,7 +62,7 @@ export default function PrivacidadePage() {
           quando aplicável, dados dos pets (vacinas, receitas, histórico — exibidos ao próprio tutor) e identificador/token
           do dispositivo.
         </p>
-        <p className="text-slate-600">
+        <p className="text-muted-foreground">
           Não coletamos localização precisa, contatos da agenda ou fotos da galeria (exceto arquivos que você anexa
           deliberadamente), nem dados de cartão dentro do app — pagamentos, quando existirem, são processados pela plataforma
           Asaas fora do aplicativo.
@@ -70,7 +70,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">5. Bases legais (art. 7º e 11 da LGPD)</h2>
+        <h2 className="text-lg font-semibold text-foreground">5. Bases legais (art. 7º e 11 da LGPD)</h2>
         <ul className="list-disc space-y-1 pl-6">
           <li><strong>Execução de contrato</strong> — prestação do serviço à clínica e ao tutor.</li>
           <li><strong>Consentimento</strong> — notificações e comunicações; revogável a qualquer momento.</li>
@@ -80,7 +80,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">6. Com quem compartilhamos</h2>
+        <h2 className="text-lg font-semibold text-foreground">6. Com quem compartilhamos</h2>
         <p>Não vendemos dados pessoais. Compartilhamos apenas com operadores necessários ao funcionamento:</p>
         <ul className="list-disc space-y-1 pl-6">
           <li>Provedor de infraestrutura em nuvem (hospedagem da aplicação e do banco de dados).</li>
@@ -91,7 +91,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">7. Armazenamento e segurança</h2>
+        <h2 className="text-lg font-semibold text-foreground">7. Armazenamento e segurança</h2>
         <ul className="list-disc space-y-1 pl-6">
           <li>Comunicação entre app e servidor sempre por HTTPS/TLS.</li>
           <li>Dados sensíveis (como telefone e e-mail) armazenados de forma criptografada.</li>
@@ -101,7 +101,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">8. Retenção</h2>
+        <h2 className="text-lg font-semibold text-foreground">8. Retenção</h2>
         <p>
           Mantemos os dados enquanto durar a relação com a clínica/tutor e pelos prazos legais aplicáveis. Encerrada a
           finalidade, os dados são eliminados ou anonimizados.
@@ -109,7 +109,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">9. Seus direitos (art. 18 da LGPD)</h2>
+        <h2 className="text-lg font-semibold text-foreground">9. Seus direitos (art. 18 da LGPD)</h2>
         <p>
           Você pode solicitar confirmação e acesso aos dados, correção, anonimização ou eliminação, portabilidade,
           informação sobre compartilhamentos e revogação do consentimento. Para dados sob controle da clínica, encaminhamos
@@ -118,7 +118,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">10. Notificações, menores e transferência</h2>
+        <h2 className="text-lg font-semibold text-foreground">10. Notificações, menores e transferência</h2>
         <p>
           Usamos tokens de push apenas para notificações do serviço, desativáveis nas configurações do dispositivo. Os
           aplicativos não se destinam a menores de 18 anos. Caso algum provedor processe dados fora do Brasil, adotamos as
@@ -127,7 +127,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">11. Cookies e medição de audiência no site</h2>
+        <h2 className="text-lg font-semibold text-foreground">11. Cookies e medição de audiência no site</h2>
         <p>
           No site <strong>nixvetapp.com.br</strong> usamos o Google Analytics 4 para entender de forma agregada
           como as páginas são acessadas — origem da visita, páginas vistas, dispositivo aproximado e quais chamadas
@@ -149,7 +149,7 @@ export default function PrivacidadePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">12. Contato e Encarregado (DPO)</h2>
+        <h2 className="text-lg font-semibold text-foreground">12. Contato e Encarregado (DPO)</h2>
         <p>
           Dúvidas ou solicitações sobre privacidade: <strong>privacidade@nixvetapp.com.br</strong>.<br />
           Encarregado pelo Tratamento de Dados (DPO): <strong>Marcelo Coppini</strong> — dpo@8ksoft.com.<br />

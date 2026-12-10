@@ -110,10 +110,10 @@ export function CostHistoryTab({ products }: CostHistoryTabProps) {
       </Card>
 
       {history.length > 0 ? (
-        <div className="overflow-x-auto rounded-lg border border-gray-300">
+        <div className="overflow-x-auto rounded-lg border border-border-strong">
           <Table className="min-w-full border-collapse bg-white text-sm">
             <TableHeader>
-              <TableRow className="border-b border-gray-300 h-12">
+              <TableRow className="border-b border-border-strong h-12">
                 <TableHead>{t('settingsProdutos.entries.entryDateLabel')}</TableHead>
                 <TableHead>{t('settingsProdutos.supplierLabel')}</TableHead>
                 <TableHead className="text-right">{t('settingsProdutos.entries.colQuantity')}</TableHead>
@@ -123,7 +123,7 @@ export function CostHistoryTab({ products }: CostHistoryTabProps) {
             </TableHeader>
             <TableBody>
               {history.map((point, i) => (
-                <TableRow key={`${point.entry_id}-${i}`} className="border-b border-gray-300 h-12">
+                <TableRow key={`${point.entry_id}-${i}`} className="border-b border-border-strong h-12">
                   <TableCell>{new Date(`${point.entry_date}T12:00:00`).toLocaleDateString('pt-BR')}</TableCell>
                   <TableCell>{point.supplier_name ?? '—'}</TableCell>
                   <TableCell className="text-right tabular-nums">{point.quantity}</TableCell>

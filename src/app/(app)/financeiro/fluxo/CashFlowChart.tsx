@@ -43,8 +43,8 @@ export default function CashFlowChart({
   const renderTooltip = ({ active, payload, label }: TooltipContentProps<ValueType, NameType>) => {
     if (!active || !payload || !payload.length) return null;
     return (
-      <div className="w-40 rounded-md border border-slate-200 bg-white p-2 text-xs shadow-md">
-        <p className="mb-1 font-semibold text-slate-700">{label}</p>
+      <div className="w-40 rounded-md border border-border bg-white p-2 text-xs shadow-md">
+        <p className="mb-1 font-semibold text-foreground">{label}</p>
         {payload.map((entry) => {
           const key = entry.name === 'entrada' ? 'tooltipInflow' : entry.name === 'saida' ? 'tooltipOutflow' : 'tooltipCumulativeBalance';
           return (

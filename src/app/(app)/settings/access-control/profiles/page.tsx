@@ -182,16 +182,16 @@ export default function AccessControlProfilesPage() {
               <Loader2 className="w-6 h-6 animate-spin text-primary" />
             </div>
           ) : list.length === 0 ? (
-            <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
               {t('settingsAccessProfiles.emptyState')}
             </div>
           ) : (
             <div>
               {/* Desktop / tablet: tabela */}
-              <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+              <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
                 <Table className="min-w-full border-collapse bg-white text-sm">
                   <TableHeader>
-                    <TableRow className="border-b border-gray-300 h-15">
+                    <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsAccessProfiles.table.name')}</TableHead>
                       <TableHead>{t('settingsAccessProfiles.table.slug')}</TableHead>
                       <TableHead>{t('settingsAccessProfiles.table.permissions')}</TableHead>
@@ -202,7 +202,7 @@ export default function AccessControlProfilesPage() {
                   </TableHeader>
                   <TableBody>
                     {list.map((r) => (
-                      <TableRow className="border-b border-gray-300 h-15" key={r.id}>
+                      <TableRow className="border-b border-border-strong h-15" key={r.id}>
                         <TableCell>{r.name}</TableCell>
                         <TableCell className="font-mono text-xs">{r.slug}</TableCell>
                         <TableCell>{r.permissions.length}</TableCell>
@@ -212,7 +212,7 @@ export default function AccessControlProfilesPage() {
                           </Badge>
                         </TableCell>
                         <TableCell>
-                          <Badge variant={r.is_active ? 'default' : 'secondary'}>
+                          <Badge variant={r.is_active ? 'success' : 'secondary'}>
                             {r.is_active ? t('settingsAccessProfiles.status.active') : t('settingsAccessProfiles.status.inactive')}
                           </Badge>
                         </TableCell>
@@ -223,14 +223,14 @@ export default function AccessControlProfilesPage() {
                             </div>
                           ) : (
                             <div className="flex items-center gap-2">
-                              <Button variant="ghost" size="icon" className="p-0" onClick={() => openEdit(r)}>
+                              <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => openEdit(r)}>
                                 <Pencil className="w-4 h-4" />
                               </Button>
                               <AlertDialog>
                                 <AlertDialogTrigger asChild>
                                   <Button
                                     variant="ghost"
-                                    size="icon"
+                                    size="icon" aria-label={t('a11y.delete')}
                                     className="p-0 text-destructive hover:text-destructive"
                                   >
                                     <Trash2 className="w-4 h-4" />
@@ -263,7 +263,7 @@ export default function AccessControlProfilesPage() {
               {/* Mobile: cards */}
               <div className="space-y-2 md:hidden">
                 {list.map((r) => (
-                  <div key={r.id} className="rounded-lg border border-gray-300 p-3">
+                  <div key={r.id} className="rounded-lg border border-border-strong p-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{r.name}</p>
@@ -278,14 +278,14 @@ export default function AccessControlProfilesPage() {
                         </div>
                       ) : (
                         <div className="flex shrink-0 items-center gap-2">
-                          <Button variant="ghost" size="icon" className="p-0" onClick={() => openEdit(r)}>
+                          <Button variant="ghost" size="icon" aria-label={t('a11y.edit')} className="p-0" onClick={() => openEdit(r)}>
                             <Pencil className="w-4 h-4" />
                           </Button>
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
                               <Button
                                 variant="ghost"
-                                size="icon"
+                                size="icon" aria-label={t('a11y.delete')}
                                 className="p-0 text-destructive hover:text-destructive"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -313,7 +313,7 @@ export default function AccessControlProfilesPage() {
                       <Badge variant={r.is_system ? 'secondary' : 'default'}>
                         {r.is_system ? t('settingsAccessProfiles.origin.system') : t('settingsAccessProfiles.origin.custom')}
                       </Badge>
-                      <Badge variant={r.is_active ? 'default' : 'secondary'}>
+                      <Badge variant={r.is_active ? 'success' : 'secondary'}>
                         {r.is_active ? t('settingsAccessProfiles.status.active') : t('settingsAccessProfiles.status.inactive')}
                       </Badge>
                       <span className="text-xs text-muted-foreground">{t('settingsAccessProfiles.permissionsCount', { count: r.permissions.length })}</span>
@@ -344,7 +344,7 @@ export default function AccessControlProfilesPage() {
             <Button
               type="button"
               variant="outline"
-              className="border border-gray-300"
+              className="border border-border-strong"
               onClick={() => setModalOpen(false)}
             >
               {t('settingsAccessProfiles.formDialog.cancel')}

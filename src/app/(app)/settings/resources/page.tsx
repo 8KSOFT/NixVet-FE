@@ -71,22 +71,22 @@ export default function SettingsResourcesPage() {
               <Loader2 className="w-5 h-5 animate-spin text-primary" />
             </div>
           ) : list.length === 0 ? (
-            <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
               {t('settingsResources.emptyState')}
             </div>
           ) : (
             <div>
-            <div className="overflow-x-auto rounded-lg border border-gray-300">
+            <div className="overflow-x-auto rounded-lg border border-border-strong">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('settingsResources.columnName')}</TableHead>
                   <TableHead>{t('settingsResources.columnType')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {list.map((r) => (
-                  <TableRow className="border-b border-gray-300 h-15" key={r.id}>
+                  <TableRow className="border-b border-border-strong h-15" key={r.id}>
                     <TableCell>{r.name}</TableCell>
                     <TableCell>{TYPES.find((x) => x.value === r.type)?.label ?? r.type}</TableCell>
                   </TableRow>

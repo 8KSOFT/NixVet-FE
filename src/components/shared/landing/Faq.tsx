@@ -19,10 +19,10 @@ function FaqItems() {
           value={`faq-${itemIndex}`}
           className="mb-3 rounded-2xl border border-l-[6px] border-border px-5 transition-colors last:mb-0 last:border-b last:border-border data-[state=open]:rounded-l-none data-[state=open]:border-l-brand-deep! data-[state=open]:bg-[#eef7f3]"
         >
-          <AccordionTrigger className="text-[15.5px] font-semibold text-brand-deep-dark hover:no-underline data-[state=open]:text-brand-deep [&>svg]:text-brand-deep-dark/50 data-[state=open]:[&>svg]:text-brand-deep">
+          <AccordionTrigger className="text-[15.5px] font-semibold text-brand-deep-dark hover:no-underline data-[state=open]:text-primary [&>svg]:text-brand-deep-dark/50 data-[state=open]:[&>svg]:text-primary">
             {t(`landing.faq.items.${itemIndex}.q`, { defaultValue: item.question })}
           </AccordionTrigger>
-          <AccordionContent className="text-[14.5px] leading-relaxed text-gray-500">
+          <AccordionContent className="text-[14.5px] leading-relaxed text-muted-foreground">
             {item.answerNode ? (
               <Trans
                 i18nKey={`landing.faq.items.${itemIndex}.a`}
@@ -32,7 +32,7 @@ function FaqItems() {
                       href={GOOGLE_PLAY_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-brand-deep underline underline-offset-2 hover:text-brand-deep/80"
+                      className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
                     />
                   ),
                 }}

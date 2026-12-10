@@ -224,7 +224,7 @@ function ExamRequestsContent() {
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-8">
-        <h1 className="text-2xl font-extrabold flex items-center gap-2">
+        <h1 className="text-2xl font-bold flex items-center gap-2">
           {t('exams.pageTitle')}
         </h1>
         <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/70 text-white sm:w-auto">
@@ -237,16 +237,16 @@ function ExamRequestsContent() {
           <Loader2 className="animate-spin w-6 h-6" />
         </div>
       ) : examRequests.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('exams.emptyState')}
         </div>
       ) : (
         <div>
           {/* Desktop / tablet: tabela */}
-          <div className="hidden overflow-x-auto rounded-lg border border-gray-300 md:block">
+          <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
             <Table className="min-w-full border-collapse bg-white text-sm">
               <TableHeader>
-                <TableRow className="border-b border-gray-300 h-15">
+                <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('exams.columnDate')}</TableHead>
                   <TableHead>{t('exams.columnPatient')}</TableHead>
                   <TableHead>{t('exams.columnTutor')}</TableHead>
@@ -257,7 +257,7 @@ function ExamRequestsContent() {
               </TableHeader>
               <TableBody>
                 {examRequests.map((record) => (
-                  <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-gray-300 h-15" key={record.id}>
+                  <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-border-strong h-15" key={record.id}>
                     <TableCell>{new Date(record.createdAt).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>{getPatient(record)?.name ?? '—'}</TableCell>
                     <TableCell>{getPatient(record)?.tutor?.name ?? '—'}</TableCell>
@@ -307,7 +307,7 @@ function ExamRequestsContent() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {examRequests.map((record) => (
-              <div key={record.id} className="rounded-lg border border-gray-300 bg-white p-4">
+              <div key={record.id} className="rounded-lg border border-border-strong bg-white p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{getPatient(record)?.name ?? '—'}</p>
@@ -341,7 +341,7 @@ function ExamRequestsContent() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-end gap-1 border-t border-gray-200 pt-2">
+                <div className="mt-3 flex items-center justify-end gap-1 border-t border-border pt-2">
                   <Button
                     type="button"
                     variant="ghost"

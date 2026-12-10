@@ -34,8 +34,8 @@ const STATUS_CONFIG: Record<string, { labelKey: string; color: string; icon: Rea
   trial: { labelKey: 'settingsBilling.status.trial', color: 'text-blue-600 bg-blue-50 border-blue-200', icon: Clock },
   trial_expired: { labelKey: 'settingsBilling.status.trialExpired', color: 'text-orange-600 bg-orange-50 border-orange-200', icon: AlertTriangle },
   overdue: { labelKey: 'settingsBilling.status.overdue', color: 'text-red-600 bg-red-50 border-red-200', icon: AlertTriangle },
-  suspended: { labelKey: 'settingsBilling.status.suspended', color: 'text-slate-600 bg-slate-50 border-slate-200', icon: XCircle },
-  cancelled: { labelKey: 'settingsBilling.status.cancelled', color: 'text-slate-600 bg-slate-50 border-slate-200', icon: XCircle },
+  suspended: { labelKey: 'settingsBilling.status.suspended', color: 'text-muted-foreground bg-muted border-border', icon: XCircle },
+  cancelled: { labelKey: 'settingsBilling.status.cancelled', color: 'text-muted-foreground bg-muted border-border', icon: XCircle },
 };
 
 export default function BillingSettingsPage() {
@@ -101,14 +101,14 @@ export default function BillingSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">{t('settingsBilling.title')}</h1>
-        <p className="mt-1 text-sm text-slate-500">{t('settingsBilling.subtitle')}</p>
+        <h1 className="text-xl font-bold text-foreground">{t('settingsBilling.title')}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{t('settingsBilling.subtitle')}</p>
       </div>
 
       {/* Status card */}
       {loadingStatus ? (
         <Card className="flex items-center justify-center p-8">
-          <Loader2 className="size-5 animate-spin text-slate-400" />
+          <Loader2 className="size-5 animate-spin text-muted-foreground" />
         </Card>
       ) : billing && cfg ? (
         <Card className="p-6">
@@ -120,13 +120,13 @@ export default function BillingSettingsPage() {
               </div>
 
               {billing.billingPlan && (
-                <p className="text-base font-semibold text-slate-800">
+                <p className="text-base font-semibold text-foreground">
                   {planFullLabel(billing.billingPlan)}
                 </p>
               )}
 
               {billing.status === 'trial' && daysLeft !== null && (
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-muted-foreground">
                   {t('settingsBilling.trialExpiresPrefix')} <strong>{t('settingsBilling.daysCount', { count: daysLeft })}</strong>
                   {billing.trialEndsAt && ` (${new Date(billing.trialEndsAt).toLocaleDateString('pt-BR')})`}
                 </p>
@@ -151,26 +151,26 @@ export default function BillingSettingsPage() {
 
       {/* Planos: escolher e pagar sem sair da tela */}
       <div>
-        <h2 className="mb-1 text-base font-semibold text-slate-800">{t('settingsBilling.plansTitle')}</h2>
-        <p className="mb-3 text-xs text-slate-500">{t('settingsBilling.plansDescription')}</p>
+        <h2 className="mb-1 text-base font-semibold text-foreground">{t('settingsBilling.plansTitle')}</h2>
+        <p className="mb-3 text-xs text-muted-foreground">{t('settingsBilling.plansDescription')}</p>
         <CentralDePlano />
       </div>
 
       {/* Invoices */}
       {podeGerir && (
         <div>
-          <h2 className="mb-3 text-base font-semibold text-slate-800">{t('settingsBilling.invoicesTitle')}</h2>
-          <p className="text-xs text-slate-500 mb-3">
+          <h2 className="mb-3 text-base font-semibold text-foreground">{t('settingsBilling.invoicesTitle')}</h2>
+          <p className="text-xs text-muted-foreground mb-3">
             {t('settingsBilling.invoicesDescription')}
           </p>
           {loadingInvoices ? (
-            <div className="flex items-center gap-2 text-sm text-slate-400">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Loader2 className="size-4 animate-spin" /> {t('settingsBilling.loading')}
             </div>
           ) : invoices.length === 0 ? (
             <Card className="flex flex-col items-center gap-2 p-8 text-center">
               <FileText className="size-8 text-slate-200" />
-              <p className="text-sm text-slate-400">{t('settingsBilling.noInvoices')}</p>
+              <p className="text-sm text-muted-foreground">{t('settingsBilling.noInvoices')}</p>
             </Card>
           ) : (
             <Card className="divide-y overflow-hidden">
@@ -179,13 +179,13 @@ export default function BillingSettingsPage() {
                 return (
                   <div key={i} className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="text-sm font-medium text-slate-800">
+                      <p className="text-sm font-medium text-foreground">
                         {new Date(inv.date).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}
                       </p>
                       <SituacaoNfse status={inv.status} detalhe={inv.statusDetail} />
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="text-sm font-semibold text-slate-700">
+                      <span className="text-sm font-semibold text-foreground">
                         {fmt(inv.value)}
                       </span>
                       {hasNfse ? (

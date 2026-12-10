@@ -4550,5 +4550,20 @@
       "appliedWithFailures_other": "{{count}} subscriptions rejected the settings. See the reasons below.",
       "applyError": "Could not apply the settings."
     }
+  },
+  "a11y": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "copy": "Copy",
+    "deactivate": "Deactivate",
+    "previous": "Previous",
+    "next": "Next",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "close": "Close",
+    "search": "Search",
+    "remove": "Remove",
+    "skipToContent": "Skip to content"
   }
 }

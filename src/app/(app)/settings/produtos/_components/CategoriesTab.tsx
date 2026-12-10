@@ -132,22 +132,22 @@ export function CategoriesTab() {
       </div>
 
       {roots.length === 0 ? (
-        <div className="rounded-lg border border-gray-300 bg-white py-8 text-center text-sm text-slate-500">
+        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
           {t('settingsProdutos.categories.empty')}
         </div>
       ) : (
-        <div className="space-y-1 rounded-lg border border-gray-300 bg-white p-2">
+        <div className="space-y-1 rounded-lg border border-border-strong bg-white p-2">
           {roots.map((root) => (
             <div key={root.id}>
               <div className="flex items-center justify-between gap-2 rounded-md px-3 py-2 hover:bg-muted/50">
                 <span className="font-medium">{root.name}</span>
                 <div className="flex gap-1">
-                  <Button size="icon" variant="ghost" onClick={() => openEdit(root)}>
+                  <Button size="icon" aria-label={t('a11y.edit')} variant="ghost" onClick={() => openEdit(root)}>
                     <Pencil className="size-4" />
                   </Button>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button size="icon" variant="ghost">
+                      <Button size="icon" aria-label={t('a11y.delete')} variant="ghost">
                         <Trash2 className="size-4" />
                       </Button>
                     </AlertDialogTrigger>
@@ -174,16 +174,16 @@ export function CategoriesTab() {
               {(childrenByParent.get(root.id) ?? []).map((child) => (
                 <div
                   key={child.id}
-                  className="ml-6 flex items-center justify-between gap-2 rounded-md border-l border-gray-200 px-3 py-2 hover:bg-muted/50"
+                  className="ml-6 flex items-center justify-between gap-2 rounded-md border-l border-border px-3 py-2 hover:bg-muted/50"
                 >
                   <span className="text-sm text-muted-foreground">{child.name}</span>
                   <div className="flex gap-1">
-                    <Button size="icon" variant="ghost" onClick={() => openEdit(child)}>
+                    <Button size="icon" aria-label={t('a11y.edit')} variant="ghost" onClick={() => openEdit(child)}>
                       <Pencil className="size-4" />
                     </Button>
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
-                        <Button size="icon" variant="ghost">
+                        <Button size="icon" aria-label={t('a11y.delete')} variant="ghost">
                           <Trash2 className="size-4" />
                         </Button>
                       </AlertDialogTrigger>
