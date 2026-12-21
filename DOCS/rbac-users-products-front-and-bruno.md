@@ -46,9 +46,9 @@ http://localhost:8537/api
 
 ```json
 {
-  "email": "suporte@8ksoft.com",
-  "password": "{8Ksoft}",
-  "tenantCode": "NIXVET"
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}",
+  "tenantCode": "{{clinicCode}}"
 }
 ```
 
