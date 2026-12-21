@@ -26,6 +26,7 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { useForm, Controller } from 'react-hook-form';
+import { SpecialtyField } from '@/components/shared/specialty-field';
 import { Plus, Pencil, Trash2, Loader2, ChevronDown, X, Mail, Send, XCircle } from 'lucide-react';
 import { API_PAGE_SIZE } from '@/lib/pagination';
 import {
@@ -578,7 +579,11 @@ function TeamContent() {
             </div>
             <div className="space-y-1">
               <Label>{t('team.formSpecialty')}</Label>
-              <Input {...register('specialty')} />
+              <Controller
+                name="specialty"
+                control={control}
+                render={({ field }) => <SpecialtyField value={field.value} onChange={field.onChange} />}
+              />
             </div>
           </div>
           <div className="space-y-2">

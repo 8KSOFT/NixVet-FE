@@ -15,6 +15,7 @@ import {
   UserRound,
   MessageSquare,
   PackageX,
+  Receipt,
   Menu,
   User,
   ChevronDown,
@@ -103,6 +104,9 @@ function notificationTypeMeta(type: string, t: TFunction): {
   }
   if (type === "low_stock") {
     return { label: t("notifications.types.lowStock"), icon: PackageX, badgeClass: "bg-amber-100 text-amber-600" };
+  }
+  if (type === "payment_reminder") {
+    return { label: t("notifications.types.paymentReminder"), icon: Receipt, badgeClass: "bg-amber-100 text-amber-600" };
   }
   return { label: t("notifications.types.default"), icon: Bell, badgeClass: "bg-primary/10 text-primary" };
 }

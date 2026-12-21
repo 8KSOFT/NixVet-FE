@@ -4,6 +4,9 @@ export interface Tutor {
   email: string;
   phone: string;
   cpf: string;
+  /** Opcionais; a API devolve string vazia quando não há. */
+  rg?: string;
+  cnh?: string;
   address: string;
   cep: string;
   /** URL pré-assinada da foto de perfil — expira, não guardar. */
@@ -19,6 +22,9 @@ export interface Tutor {
 export interface TutorPayload {
   name: string;
   cpf: string;
+  /** Vazio na edição limpa o campo. */
+  rg?: string;
+  cnh?: string;
   email: string;
   cep: string;
   phone: string;

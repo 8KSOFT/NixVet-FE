@@ -126,7 +126,8 @@
       "humanAttention": "Atención humana",
       "conversationAlert": "Conversación esperando respuesta",
       "lowStock": "Stock bajo",
-      "default": "Notificación"
+      "default": "Notificación",
+      "paymentReminder": "Cuenta por pagar"
     }
   },
   "auth": {
@@ -618,7 +619,37 @@
     "validationSelectPatient": "Seleccione el paciente",
     "validationSelectVeterinarian": "Seleccione el veterinario",
     "validationEnterReason": "Indique el motivo",
-    "createError": "Error al abrir la internación"
+    "createError": "Error al abrir la internación",
+    "tabOccupancy": "Ocupación",
+    "occupancy": {
+      "from": "Desde",
+      "to": "Hasta",
+      "hint": "Pacientes internados por día. Sin tasa en porcentaje, porque la clínica no registra la capacidad de camas. Hasta 366 días.",
+      "invalidPeriod": "La fecha final debe ser igual o posterior a la inicial.",
+      "kpi": {
+        "admissions": "Internaciones en el período",
+        "discharges": "Egresos en el período",
+        "averageStay": "Estancia promedio",
+        "averageHospitalized": "Promedio de internados por día"
+      },
+      "days": "{{value}} días",
+      "chartTitle": "Internados por día",
+      "peak_one": "Pico: {{count}} paciente el {{date}}",
+      "peak_other": "Pico: {{count}} pacientes el {{date}}",
+      "chartAria": "Gráfico de barras con los internados en cada uno de los {{days}} días del período",
+      "outcomesTitle": "Resultados de los egresos",
+      "outcome": {
+        "discharged": "Alta",
+        "transferred": "Traslado",
+        "deceased": "Fallecimiento"
+      },
+      "nowTitle": "Internados ahora, por gravedad",
+      "severity": {
+        "stable": "Estable",
+        "attention": "Atención",
+        "critical": "Crítico"
+      }
+    }
   },
   "vaccines": {
     "title": "Vacunas",
@@ -1606,7 +1637,12 @@
       "ageLabel": "Edad (años) *",
       "weightLabel": "Peso (kg) *",
       "sexLabel": "Sexo *",
-      "chipLabel": "N.º de microchip"
+      "chipLabel": "N.º de microchip",
+      "chipInvalid": "Microchip inválido: ingrese 15 dígitos",
+      "chipPlaceholder": "000 000 000 000 000",
+      "deceasedLabel": "Fecha de fallecimiento",
+      "deceasedHint": "Déjelo en blanco si el paciente está vivo. Borre la fecha para reabrir la ficha.",
+      "deceasedFuture": "La fecha de fallecimiento no puede estar en el futuro"
     },
     "address": {
       "types": {
@@ -1717,12 +1753,32 @@
       "complementPlaceholder": "Depto 101",
       "neighborhoodLabel": "Barrio *",
       "requiredField": "Campo obligatorio",
-      "emailInvalid": "Correo inválido"
+      "emailInvalid": "Correo inválido",
+      "rgLabel": "Cédula (RG)",
+      "rgPlaceholder": "12.345.678-9",
+      "cnhLabel": "Licencia de conducir (CNH)",
+      "cnhPlaceholder": "000.000.000-00"
     },
     "validation": {
       "required": "Obligatorio",
       "phoneInvalid": "Teléfono inválido",
-      "emailInvalid": "Correo inválido"
+      "emailInvalid": "Correo inválido",
+      "rgInvalid": "Cédula inválida",
+      "cnhInvalid": "Licencia de conducir inválida",
+      "cepInvalid": "Código postal inválido"
+    },
+    "finance": {
+      "sectionTitle": "Finanzas del responsable",
+      "empty": "Aún no hay pagos confirmados.",
+      "totalSpent": "Total gastado",
+      "biggestSpend": "Mayor gasto",
+      "averageTicket": "Ticket promedio",
+      "lastPayment": "Último pago",
+      "paymentsCount_one": "{{count}} pago confirmado",
+      "paymentsCount_other": "{{count}} pagos confirmados",
+      "showHistory": "Ver historial de pagos",
+      "hideHistory": "Ocultar historial",
+      "noDescription": "Pago"
     }
   },
   "billing": {
@@ -1789,7 +1845,8 @@
     "tableHeaderCost": "Costo",
     "tableHeaderNet": "Neto",
     "tableHeaderSource": "Fuente",
-    "emptyState": "Sin ingresos en el período"
+    "emptyState": "Sin ingresos en el período",
+    "customersLink": "Informe de clientes"
   },
   "financeiroFluxo": {
     "title": "Flujo de Caja Proyectado",
@@ -2526,7 +2583,8 @@
     "clinicsGlobal": "Clínicas (global)",
     "financeGlobal": "Financiero (global)",
     "permissionsCatalog": "Permisos (catálogo)",
-    "platform": "Plataforma"
+    "platform": "Plataforma",
+    "specialties": "Especialidades"
   },
   "settingsAppointmentTypes": {
     "title": "Tipos de Procedimiento",
@@ -4565,5 +4623,58 @@
     "search": "Buscar",
     "remove": "Quitar",
     "skipToContent": "Ir al contenido"
+  },
+  "specialties": {
+    "title": "Especialidades",
+    "description": "Registre las especialidades de su clínica. Al registrar al menos una, el campo de especialidad del equipo y del perfil pasa a ser una lista.",
+    "new": "Nueva especialidad",
+    "empty": "No hay especialidades registradas. Mientras tanto, el campo de especialidad del equipo acepta texto libre.",
+    "suggestions": "Sugerencias (toque para agregar)",
+    "edit": "Editar",
+    "remove": "Eliminar",
+    "cancel": "Cancelar",
+    "deleteTitle": "¿Eliminar especialidad?",
+    "deleteDescription": "Quien ya usa esta especialidad la conserva en su registro, pero deja de aparecer en la lista.",
+    "newTitle": "Nueva especialidad",
+    "editTitle": "Editar especialidad",
+    "nameLabel": "Nombre",
+    "namePlaceholder": "Ej.: Dermatología",
+    "save": "Guardar",
+    "create": "Crear",
+    "saveError": "No se pudo guardar la especialidad.",
+    "removeError": "No se pudo eliminar la especialidad.",
+    "field": {
+      "placeholder": "Seleccione",
+      "none": "Ninguna",
+      "notInList": "\"{{value}}\" no está en la lista de la clínica. Elija una de la lista para guardar."
+    }
+  },
+  "financeiroClientes": {
+    "title": "Informe de clientes",
+    "periodLabel": "Mes",
+    "description": "Quién compró, quién volvió y quién se alejó. Cuenta solo pagos confirmados vinculados al responsable por presupuesto, consulta o internación. Las ventas de mostrador no se incluyen.",
+    "kpi": {
+      "active": "Clientes activos",
+      "new": "Nuevos en el mes",
+      "paying": "Pagadores en el mes",
+      "returning": "Recurrentes / primera vez",
+      "revenue": "Ingresos de clientes",
+      "average": "Promedio por cliente"
+    },
+    "returningHint": "Recurrente es quien ya tenía un pago antes del mes elegido.",
+    "topTitle": "Quién más gastó en el mes",
+    "topEmpty": "No hay pagos confirmados este mes.",
+    "col": {
+      "customer": "Cliente",
+      "payments": "Pagos",
+      "total": "Total"
+    },
+    "returningBadge": "Recurrente",
+    "paymentsCount_one": "{{count}} pago",
+    "paymentsCount_other": "{{count}} pagos",
+    "inactiveTitle": "Sin pagar hace más de {{days}} días",
+    "inactiveEmpty": "No hay clientes inactivos.",
+    "lastPayment": "Último pago el {{date}}",
+    "backToRevenue": "Volver al Análisis de Ingresos"
   }
 }

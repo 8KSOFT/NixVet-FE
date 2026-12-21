@@ -12,6 +12,8 @@ export interface PatientRow {
   weight: number;
   sex: string;
   chip_number?: string;
+  /** Data do óbito; ausente ou null enquanto o paciente está vivo. */
+  deceased_at?: string | null;
   tutor_id: string | null;
   no_tutor_reason?: string | null;
   tutor?: PatientTutor | null;
@@ -36,6 +38,8 @@ export interface PatientFormValues {
   weight: number;
   sex: string;
   chip_number?: string;
+  /** AAAA-MM-DD, como o input de data entrega. */
+  deceased_at?: string;
 }
 
 export interface SupportOptionsEnvelope {
