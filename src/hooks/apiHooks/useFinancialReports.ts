@@ -1,9 +1,11 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/axios';
+import { listQueryParams, parseListResponse } from '@/lib/pagination';
 import type {
   CashFlow,
+  CustomersReport,
   CreateFinancialEntryPayload,
   DRE,
   DRECompareMode,
@@ -19,6 +21,8 @@ import type {
   PaymentSetting,
   PaymentSettingPayload,
   RevenueAnalysis,
+  TutorPayment,
+  TutorSpending,
 } from '@/app/types/financial-report';
 
 export const financialReportKeys = {
@@ -301,5 +305,44 @@ export function useRevenueAnalysisQuery(from: string, to: string, healthPlanId: 
       return data;
     },
     enabled: !!from && !!to,
+  });
+}
+
+/** Gasto do tutor (total, maior gasto, ticket médio). Só busca quando `enabled`. */
+export function useTutorSpendingQuery(tutorId: string, enabled = true) {
+  return useQuery({
+    queryKey: [...financialReportKeys.all, 'tutor-spending', tutorId] as const,
+    queryFn: async () => {
+      const { data } = await api.get<TutorSpending>(`/financial-reports/tutors/${tutorId}/spending`);
+      return data;
+    },
+    enabled: enabled && !!tutorId,
+  });
+}
+
+/** Histórico de pagamentos do tutor, paginado, do mais recente ao mais antigo. */
+export function useTutorPaymentsQuery(tutorId: string, page: number, enabled = true) {
+  return useQuery({
+    queryKey: [...financialReportKeys.all, 'tutor-payments', tutorId, page] as const,
+    queryFn: async () => {
+      const { data } = await api.get('/financial-reports/tutors/' + tutorId + '/payments', {
+        params: listQueryParams(page),
+      });
+      return parseListResponse<TutorPayment>(data, page);
+    },
+    enabled: enabled && !!tutorId,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** Relatório de clientes do mês (AAAA-MM). */
+export function useCustomersReportQuery(period: string) {
+  return useQuery({
+    queryKey: [...financialReportKeys.all, 'customers', period] as const,
+    queryFn: async () => {
+      const { data } = await api.get<CustomersReport>('/financial-reports/customers', { params: { period } });
+      return data;
+    },
+    enabled: /^\d{4}-\d{2}$/.test(period),
   });
 }

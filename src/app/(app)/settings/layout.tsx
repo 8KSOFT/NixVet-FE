@@ -27,6 +27,7 @@ import {
   ShieldCheck,
   Package,
   Users,
+  Stethoscope,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMinhasPermissoesQuery } from '@/hooks/apiHooks/useMinhasPermissoes';
@@ -141,7 +142,10 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
   if (menuAllow.has('team')) {
     contextualSections.push({
       label: 'settingsLayout.sectionTeam',
-      items: [{ key: '/settings/team', icon: Users, label: 'settingsLayout.team' }],
+      items: [
+        { key: '/settings/team', icon: Users, label: 'settingsLayout.team' },
+        { key: '/settings/specialties', icon: Stethoscope, label: 'settingsLayout.specialties' },
+      ],
     });
   }
   const catalogIdx = sections.findIndex((s) => s.label === 'settingsLayout.sectionCatalog');
@@ -175,7 +179,10 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
       router.replace('/dashboard');
     } else if (currentPathname.startsWith('/settings/produtos') && !menuAllow.has('products')) {
       router.replace('/dashboard');
-    } else if (currentPathname.startsWith('/settings/team') && !menuAllow.has('team')) {
+    } else if (
+      (currentPathname.startsWith('/settings/team') || currentPathname.startsWith('/settings/specialties')) &&
+      !menuAllow.has('team')
+    ) {
       router.replace('/dashboard');
     }
   }, [currentPathname, menuAllow, menuLoaded, router]);

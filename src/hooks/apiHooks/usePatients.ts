@@ -28,6 +28,8 @@ export interface PatientPayload {
   weight: number;
   sex: string;
   chip_number?: string;
+  /** ISO; null limpa o óbito na edição. */
+  deceased_at?: string | null;
   tutor_id: string | null;
   no_tutor_reason: string | null;
 }

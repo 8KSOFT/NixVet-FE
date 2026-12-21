@@ -6,7 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { toast } from 'sonner';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
+import { SpecialtyField } from '@/components/shared/specialty-field';
 import { Loader2, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
@@ -25,6 +26,7 @@ export default function ProfilePage() {
   const { t } = useTranslation('common');
   const {
     register,
+    control,
     handleSubmit,
     reset,
   } = useForm<ProfileFormValues>();
@@ -106,7 +108,11 @@ export default function ProfilePage() {
               </div>
               <div>
                 <Label>{t('profile.specialty')}</Label>
-                <Input {...register('specialty')} />
+                <Controller
+                  name="specialty"
+                  control={control}
+                  render={({ field }) => <SpecialtyField value={field.value} onChange={field.onChange} />}
+                />
               </div>
               <Button type="submit" disabled={saving} className="bg-primary">
                 {saving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}

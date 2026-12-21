@@ -18,6 +18,7 @@ import type {
   HospitalizationSbarReport,
   HospitalizationVisit,
   HospitalizationVisitPayload,
+  OccupancyReport,
 } from '@/app/types/hospitalization';
 
 export const hospitalizationKeys = {
@@ -356,5 +357,19 @@ export function useCreateHospitalizationVisitMutation() {
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: hospitalizationKeys.visits(variables.hospitalizationId) });
     },
+  });
+}
+
+/** Ocupação das internações entre duas datas (AAAA-MM-DD, no máximo 366 dias). */
+export function useOccupancyReportQuery(from: string, to: string) {
+  return useQuery({
+    queryKey: [...hospitalizationKeys.all, 'occupancy', from, to] as const,
+    queryFn: async () => {
+      const { data } = await api.get<OccupancyReport>('/hospitalizations/reports/occupancy', {
+        params: { from, to },
+      });
+      return data;
+    },
+    enabled: !!from && !!to && from <= to,
   });
 }

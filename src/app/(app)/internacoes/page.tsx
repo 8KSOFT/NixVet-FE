@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ProfilePhoto } from '@/components/shared/profile-photo';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { OccupancyReport } from './OccupancyReport';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
@@ -169,6 +170,7 @@ function InternacoesPageContent() {
         <TabsList className="w-full sm:w-fit">
           <TabsTrigger value="active">{t('internacoes.tabActive', { count: activeQuery.data?.total ?? 0 })}</TabsTrigger>
           <TabsTrigger value="history">{t('internacoes.tabHistory', { count: historyQuery.data?.total ?? 0 })}</TabsTrigger>
+          <TabsTrigger value="occupancy">{t('internacoes.tabOccupancy')}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="active" className="mt-8">
@@ -368,6 +370,9 @@ function InternacoesPageContent() {
             onPageChange={setHistoryPage}
             disabled={historyQuery.isFetching}
           />
+        </TabsContent>
+        <TabsContent value="occupancy" className="mt-8">
+          <OccupancyReport />
         </TabsContent>
       </Tabs>
 

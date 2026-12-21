@@ -196,3 +196,19 @@ export interface PaginatedListEnvelope<TItem> {
   items?: TItem[];
   total?: number;
 }
+
+/** Relatório de ocupação das internações num período. */
+export interface OccupancyReport {
+  period: { from: string; to: string; days: number };
+  admissions: number;
+  discharges: number;
+  average_stay_days: number;
+  average_hospitalized: number;
+  peak: { date: string; hospitalized: number };
+  /** Soma dos internados de cada dia (paciente-dia). */
+  patient_days: number;
+  currently_active_by_severity: Partial<Record<'stable' | 'attention' | 'critical', number>>;
+  /** Desfechos de saída no período: discharged, transferred, deceased. */
+  outcomes: Record<string, number>;
+  daily: Array<{ date: string; hospitalized: number }>;
+}

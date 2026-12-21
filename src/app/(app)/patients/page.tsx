@@ -1,5 +1,6 @@
 'use client';
 
+import { formatarMicrochip, microchipValido } from '@/lib/documentos';
 import { logarErroDeApi } from '@/lib/problem';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import type { PatientFormValues, PatientRow } from '@/app/types/patient';
@@ -245,6 +246,7 @@ function PatientsContent() {
       weight: record.weight,
       sex: record.sex,
       chip_number: record.chip_number,
+      deceased_at: record.deceased_at ? record.deceased_at.slice(0, 10) : undefined,
       tutor_id: record.tutor_id ?? undefined,
       tutor_choice: hasTutor ? 'yes' : 'no',
       no_tutor_reason: record.no_tutor_reason ?? undefined,
@@ -263,7 +265,10 @@ function PatientsContent() {
   };
 
   const onSubmit = async (values: PatientFormValues) => {
-    const { tutor_choice, ...rest } = values;
+    const { tutor_choice, deceased_at, ...rest } = values;
+    // Meia-noite local do dia escolhido: nunca cai no futuro quando o dia é hoje.
+    const [ano, mes, dia] = (deceased_at ?? '').split('-').map(Number);
+    const obito = deceased_at ? new Date(ano, mes - 1, dia).toISOString() : editingId ? null : undefined;
     const payload: PatientPayload =
       tutor_choice === 'yes'
         ? { ...rest, tutor_id: rest.tutor_id || null, no_tutor_reason: null }
@@ -272,6 +277,7 @@ function PatientsContent() {
             tutor_id: null,
             no_tutor_reason: rest.no_tutor_reason || null,
           };
+    if (obito !== undefined) payload.deceased_at = obito;
     try {
       if (editingId) {
         await updatePatient.mutateAsync({ id: editingId, payload });
@@ -881,10 +887,47 @@ function PatientsContent() {
               <Controller
                 name="chip_number"
                 control={control}
-                render={({ field }) => <Input id="chip_number" {...field} value={field.value ?? ''} />}
+                rules={{
+                  validate: (v) => !v || microchipValido(v) || t('patients.form.chipInvalid'),
+                }}
+                render={({ field }) => (
+                  <Input
+                    id="chip_number"
+                    inputMode="numeric"
+                    placeholder={t('patients.form.chipPlaceholder')}
+                    {...field}
+                    value={field.value ?? ''}
+                    onChange={(e) => field.onChange(formatarMicrochip(e.target.value))}
+                  />
+                )}
               />
+              {errors.chip_number && <p className="text-sm text-destructive">{errors.chip_number.message}</p>}
             </div>
           </div>
+          {editingId && (
+            <div className="space-y-1 md:max-w-xs">
+              <Label htmlFor="deceased_at">{t('patients.form.deceasedLabel')}</Label>
+              <Controller
+                name="deceased_at"
+                control={control}
+                rules={{
+                  validate: (v) =>
+                    !v || v <= new Date().toLocaleDateString('en-CA') || t('patients.form.deceasedFuture'),
+                }}
+                render={({ field }) => (
+                  <Input
+                    id="deceased_at"
+                    type="date"
+                    max={new Date().toLocaleDateString('en-CA')}
+                    {...field}
+                    value={field.value ?? ''}
+                  />
+                )}
+              />
+              <p className="text-xs text-muted-foreground">{t('patients.form.deceasedHint')}</p>
+              {errors.deceased_at && <p className="text-sm text-destructive">{errors.deceased_at.message}</p>}
+            </div>
+          )}
         </form>
       </DashboardCreateFormDialog>
     </div>

@@ -31,6 +31,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 import { formatCepMask } from '@/lib/format-cep';
+import { cepValido, cnhValida, formatarCnh, rgValido } from '@/lib/documentos';
 import { API_PAGE_SIZE } from '@/lib/pagination';
 import { ListPagination } from '@/components/list-pagination';
 import type { Tutor, TutorPayload } from '@/app/types/tutor';
@@ -43,6 +44,7 @@ import {
 } from '@/hooks/apiHooks/useTutors';
 import { usePatientsListQuery } from '@/hooks/apiHooks/usePatients';
 import { useHasPermission } from '@/hooks/useHasPermission';
+import { OwnerFinancePanel } from './OwnerFinancePanel';
 import { ProfilePhoto, ProfilePhotoUploader } from '@/components/shared/profile-photo';
 import { cn } from '@/lib/utils';
 
@@ -54,7 +56,15 @@ const buildTutorSchema = (t: TFunction) => {
     cpf: z.string().min(1, obrigatorio),
     phone: z.string().min(1, obrigatorio).refine(telefoneValido, t('owners.validation.phoneInvalid')),
     email: z.string().email(t('owners.validation.emailInvalid')),
-    cep: z.string().min(1, obrigatorio),
+    cep: z.string().min(1, obrigatorio).refine(cepValido, t('owners.validation.cepInvalid')),
+    rg: z
+      .string()
+      .optional()
+      .refine((v) => !v || rgValido(v), t('owners.validation.rgInvalid')),
+    cnh: z
+      .string()
+      .optional()
+      .refine((v) => !v || cnhValida(v), t('owners.validation.cnhInvalid')),
     street: z.string().min(1, obrigatorio),
     number: z.string().min(1, obrigatorio),
     complement: z.string().optional(),
@@ -141,6 +151,8 @@ export default function OwnersPage() {
   const [editingRecord, setEditingRecord] = useState<Tutor | null>(null);
   const [loadingCep, setLoadingCep] = useState(false);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+  // A recepção não tem `financial_reports.read`: o painel financeiro nem monta.
+  const podeVerFinanceiro = useHasPermission('financial_reports.read');
 
   const togglePets = (id: string) => {
     setExpandedIds((prev) => {
@@ -187,6 +199,8 @@ export default function OwnersPage() {
         email: '',
         phone: '',
         cpf: '',
+        rg: '',
+        cnh: '',
         cep: '',
         street: '',
         number: '',
@@ -232,6 +246,8 @@ export default function OwnersPage() {
       email: record.email,
       phone: exibirTelefone(record.phone),
       cpf: record.cpf,
+      rg: record.rg ?? '',
+      cnh: record.cnh ? formatarCnh(record.cnh) : '',
       cep: formatCepMask(record.cep),
       street,
       number,
@@ -298,6 +314,9 @@ export default function OwnersPage() {
       const payload: TutorPayload = {
         name: values.name,
         cpf: values.cpf,
+        // Vazio na edição limpa o campo; na criação simplesmente não vai.
+        ...(editingId || values.rg ? { rg: values.rg?.trim() ?? '' } : {}),
+        ...(editingId || values.cnh ? { cnh: values.cnh ?? '' } : {}),
         email: values.email,
         cep: values.cep,
         phone: values.phone,
@@ -470,6 +489,7 @@ export default function OwnersPage() {
                           {t('owners.pets.sectionTitle', { name: tutor.name })}
                         </div>
                         <OwnerPetsList tutorId={tutor.id} />
+                        {podeVerFinanceiro && <OwnerFinancePanel tutorId={tutor.id} />}
                       </TableCell>
                     </TableRow>
                   )}
@@ -535,6 +555,7 @@ export default function OwnersPage() {
                       {t('owners.pets.sectionTitle', { name: tutor.name })}
                     </div>
                     <OwnerPetsList tutorId={tutor.id} />
+                    {podeVerFinanceiro && <OwnerFinancePanel tutorId={tutor.id} />}
                   </div>
                 )}
 
@@ -664,6 +685,24 @@ export default function OwnersPage() {
             </div>
           </div>
 
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-1">
+              <Label htmlFor="rg">{t('owners.form.rgLabel')}</Label>
+              <Input id="rg" {...register('rg')} placeholder={t('owners.form.rgPlaceholder')} />
+              {errors.rg && <p className="text-sm text-destructive">{t('owners.validation.rgInvalid')}</p>}
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor="cnh">{t('owners.form.cnhLabel')}</Label>
+              <Input
+                id="cnh"
+                {...register('cnh')}
+                placeholder={t('owners.form.cnhPlaceholder')}
+                onChange={(e) => setValue('cnh', formatarCnh(e.target.value), { shouldValidate: true })}
+              />
+              {errors.cnh && <p className="text-sm text-destructive">{t('owners.validation.cnhInvalid')}</p>}
+            </div>
+          </div>
+
           <div className="space-y-2">
             <Label htmlFor="email">{t('owners.form.emailLabel')}</Label>
             <Input id="email" type="email" {...register('email')} placeholder={t('owners.form.emailPlaceholder')} />
@@ -695,7 +734,11 @@ export default function OwnersPage() {
                   {loadingCep ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                 </Button>
               </div>
-              {errors.cep && <p className="text-sm text-destructive">{t('owners.form.requiredField')}</p>}
+              {errors.cep && (
+                <p className="text-sm text-destructive">
+                  {errors.cep.type === 'custom' ? t('owners.validation.cepInvalid') : t('owners.form.requiredField')}
+                </p>
+              )}
             </div>
             <div className="space-y-1">
               <Label htmlFor="city">{t('owners.form.cityLabel')}</Label>

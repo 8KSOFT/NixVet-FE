@@ -126,7 +126,8 @@
       "humanAttention": "Human assistance",
       "conversationAlert": "Conversation awaiting reply",
       "lowStock": "Low stock",
-      "default": "Notification"
+      "default": "Notification",
+      "paymentReminder": "Bill due"
     }
   },
   "auth": {
@@ -618,7 +619,37 @@
     "validationSelectPatient": "Select the patient",
     "validationSelectVeterinarian": "Select the veterinarian",
     "validationEnterReason": "Enter the reason",
-    "createError": "Error opening hospitalization"
+    "createError": "Error opening hospitalization",
+    "tabOccupancy": "Occupancy",
+    "occupancy": {
+      "from": "From",
+      "to": "To",
+      "hint": "Hospitalized patients per day. No percentage rate, because the clinic does not register bed capacity. Up to 366 days.",
+      "invalidPeriod": "The end date must be the same as or after the start date.",
+      "kpi": {
+        "admissions": "Admissions in period",
+        "discharges": "Discharges in period",
+        "averageStay": "Average stay",
+        "averageHospitalized": "Average hospitalized per day"
+      },
+      "days": "{{value}} days",
+      "chartTitle": "Hospitalized per day",
+      "peak_one": "Peak: {{count}} patient on {{date}}",
+      "peak_other": "Peak: {{count}} patients on {{date}}",
+      "chartAria": "Bar chart of hospitalized patients on each of the {{days}} days of the period",
+      "outcomesTitle": "Discharge outcomes",
+      "outcome": {
+        "discharged": "Discharged",
+        "transferred": "Transferred",
+        "deceased": "Deceased"
+      },
+      "nowTitle": "Hospitalized now, by severity",
+      "severity": {
+        "stable": "Stable",
+        "attention": "Attention",
+        "critical": "Critical"
+      }
+    }
   },
   "vaccines": {
     "title": "Vaccines",
@@ -1606,7 +1637,12 @@
       "ageLabel": "Age (years) *",
       "weightLabel": "Weight (kg) *",
       "sexLabel": "Sex *",
-      "chipLabel": "Chip No."
+      "chipLabel": "Chip No.",
+      "chipInvalid": "Invalid microchip: enter 15 digits",
+      "chipPlaceholder": "000 000 000 000 000",
+      "deceasedLabel": "Date of death",
+      "deceasedHint": "Leave blank if the patient is alive. Clear the date to reopen the record.",
+      "deceasedFuture": "The date of death cannot be in the future"
     },
     "address": {
       "types": {
@@ -1717,12 +1753,32 @@
       "complementPlaceholder": "Apt 101",
       "neighborhoodLabel": "Neighborhood *",
       "requiredField": "Required field",
-      "emailInvalid": "Invalid email"
+      "emailInvalid": "Invalid email",
+      "rgLabel": "ID card (RG)",
+      "rgPlaceholder": "12.345.678-9",
+      "cnhLabel": "Driver's license (CNH)",
+      "cnhPlaceholder": "000.000.000-00"
     },
     "validation": {
       "required": "Required",
       "phoneInvalid": "Invalid phone",
-      "emailInvalid": "Invalid email"
+      "emailInvalid": "Invalid email",
+      "rgInvalid": "Invalid ID card number",
+      "cnhInvalid": "Invalid driver's license number",
+      "cepInvalid": "Invalid postal code"
+    },
+    "finance": {
+      "sectionTitle": "Owner finances",
+      "empty": "No confirmed payments yet.",
+      "totalSpent": "Total spent",
+      "biggestSpend": "Biggest spend",
+      "averageTicket": "Average ticket",
+      "lastPayment": "Last payment",
+      "paymentsCount_one": "{{count}} confirmed payment",
+      "paymentsCount_other": "{{count}} confirmed payments",
+      "showHistory": "View payment history",
+      "hideHistory": "Hide history",
+      "noDescription": "Payment"
     }
   },
   "billing": {
@@ -1789,7 +1845,8 @@
     "tableHeaderCost": "Cost",
     "tableHeaderNet": "Net",
     "tableHeaderSource": "Source",
-    "emptyState": "No revenue in this period"
+    "emptyState": "No revenue in this period",
+    "customersLink": "Customers report"
   },
   "financeiroFluxo": {
     "title": "Projected Cash Flow",
@@ -2526,7 +2583,8 @@
     "clinicsGlobal": "Clinics (global)",
     "financeGlobal": "Finance (global)",
     "permissionsCatalog": "Permissions (catalog)",
-    "platform": "Platform"
+    "platform": "Platform",
+    "specialties": "Specialties"
   },
   "settingsAppointmentTypes": {
     "title": "Appointment Types",
@@ -4565,5 +4623,58 @@
     "search": "Search",
     "remove": "Remove",
     "skipToContent": "Skip to content"
+  },
+  "specialties": {
+    "title": "Specialties",
+    "description": "Register your clinic's specialties. Once at least one exists, the specialty field for team members and profiles becomes a list.",
+    "new": "New specialty",
+    "empty": "No specialties registered. Until there is one, the team specialty field accepts free text.",
+    "suggestions": "Suggestions (tap to add)",
+    "edit": "Edit",
+    "remove": "Remove",
+    "cancel": "Cancel",
+    "deleteTitle": "Remove specialty?",
+    "deleteDescription": "People already using this specialty keep it on their record, but it no longer appears in the list.",
+    "newTitle": "New specialty",
+    "editTitle": "Edit specialty",
+    "nameLabel": "Name",
+    "namePlaceholder": "E.g.: Dermatology",
+    "save": "Save",
+    "create": "Create",
+    "saveError": "Could not save the specialty.",
+    "removeError": "Could not remove the specialty.",
+    "field": {
+      "placeholder": "Select",
+      "none": "None",
+      "notInList": "\"{{value}}\" is not in the clinic's list. Pick one from the list to save."
+    }
+  },
+  "financeiroClientes": {
+    "title": "Customers report",
+    "periodLabel": "Month",
+    "description": "Who bought, who came back and who went quiet. Counts only confirmed payments linked to the owner through a quote, appointment or hospitalization. Counter sales are not included.",
+    "kpi": {
+      "active": "Active customers",
+      "new": "New this month",
+      "paying": "Paying this month",
+      "returning": "Returning / first time",
+      "revenue": "Revenue from customers",
+      "average": "Average per customer"
+    },
+    "returningHint": "Returning means the owner already had a payment before the chosen month.",
+    "topTitle": "Top spenders this month",
+    "topEmpty": "No confirmed payments this month.",
+    "col": {
+      "customer": "Customer",
+      "payments": "Payments",
+      "total": "Total"
+    },
+    "returningBadge": "Returning",
+    "paymentsCount_one": "{{count}} payment",
+    "paymentsCount_other": "{{count}} payments",
+    "inactiveTitle": "No payment in over {{days}} days",
+    "inactiveEmpty": "No inactive customers.",
+    "lastPayment": "Last payment on {{date}}",
+    "backToRevenue": "Back to Revenue Analysis"
   }
 }

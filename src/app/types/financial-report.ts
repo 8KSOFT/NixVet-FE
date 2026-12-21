@@ -200,3 +200,58 @@ export interface PaymentSettingPayload {
   fee_percentage: number;
   settlement_days: number;
 }
+
+/** Gasto de um tutor na clínica (receita confirmada ligada a ele). */
+export interface TutorSpending {
+  tutor_id: string;
+  total_gasto: number;
+  maior_gasto: number;
+  ticket_medio: number;
+  quantidade_de_pagamentos: number;
+  /** AAAA-MM-DD, ou null se nunca pagou. */
+  ultimo_pagamento: string | null;
+}
+
+export interface TutorPayment {
+  id: string;
+  date: string;
+  category: string | null;
+  payment_method: string | null;
+  description: string | null;
+  reference_type: string | null;
+  reference_id: string | null;
+  gross_amount: number;
+  discount_amount: number;
+  fee_amount: number;
+  net_amount: number;
+}
+
+export interface CustomerRankingRow {
+  tutor_id: string;
+  name: string;
+  total: number;
+  payments: number;
+  returning: boolean;
+}
+
+export interface InactiveCustomerRow {
+  tutor_id: string;
+  name: string;
+  last_payment: string;
+  total_spent: number;
+}
+
+/** Relatório de clientes (tutores) de um mês. */
+export interface CustomersReport {
+  period: string;
+  active_customers: number;
+  new_customers: number;
+  paying_customers: number;
+  returning_customers: number;
+  first_time_customers: number;
+  revenue_from_customers: number;
+  average_per_customer: number;
+  top_customers: CustomerRankingRow[];
+  inactive_days_threshold: number;
+  inactive_customers: InactiveCustomerRow[];
+}
