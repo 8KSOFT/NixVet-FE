@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OG_BASE, TWITTER_BASE } from "@/lib/seo";
+import { OG_BASE, TWITTER_BASE, organizationJsonLd } from "@/lib/seo";
 import HomeClient from "./HomeClient";
 import { FAQ_ITEMS } from "@/components/shared/landing/faq-items";
 
@@ -93,6 +93,10 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
       <HomeClient />
     </>

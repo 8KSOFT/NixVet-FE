@@ -40,6 +40,14 @@ export const metadata: Metadata = {
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   manifest: "/manifest.json",
+  // Verificação de propriedade no Search Console e no Bing. O token vem do
+  // vault (NEXT_PUBLIC_*, inlinado no build); sem ele a tag simplesmente não sai.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   // Sem bloco `icons` de propósito: os arquivos `app/favicon.ico`, `app/icon.png`
   // e `app/apple-icon.png` são detectados pelo Next e viram as tags <link>
   // automaticamente. O bloco anterior apontava para `/logo.svg`, que não existe

@@ -87,6 +87,11 @@ async function camadaHttp() {
   checar('/robots.txt responde 200', robots.status === 200);
   checar('robots bloqueia a área logada', robots.corpo.includes('Disallow: /dashboard/'));
   checar('robots aponta o sitemap', robots.corpo.includes('Sitemap:'));
+  checar('robots nomeia os crawlers de IA', robots.corpo.includes('User-Agent: GPTBot') || robots.corpo.includes('User-agent: GPTBot'));
+  const llms = await pegar('/llms.txt');
+  checar('/llms.txt responde 200', llms.status === 200);
+  checar('llms.txt traz os 3 planos públicos', ['179', '299', '499'].every((v) => llms.corpo.includes(v)));
+  checar('llms.txt não cita plano não público', !/aut[ôo]nomo/i.test(llms.corpo));
   const sitemap = await pegar('/sitemap.xml');
   checar('/sitemap.xml responde 200', sitemap.status === 200);
   const urls = (sitemap.corpo.match(/<loc>/g) || []).length;

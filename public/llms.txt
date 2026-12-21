@@ -1,0 +1,25 @@
+# NixVet
+
+> NixVet é um sistema online de gestão para clínicas e hospitais veterinários: prontuário eletrônico, agenda, financeiro e atendimento no WhatsApp com chatbot. Teste grátis por 14 dias, sem cartão de crédito. Site: https://nixvetapp.com.br
+
+## O que o sistema faz
+
+- Prontuário eletrônico e cadastro ilimitado de pacientes e responsáveis.
+- Agenda com agendamento online e lembretes automáticos.
+- Emissão de receitas e pedidos de exames.
+- Financeiro com relatórios, contas a pagar e DRE.
+- Internações e registros anestésicos.
+- WhatsApp da clínica com chatbot.
+
+## Planos (valores mensais em reais)
+
+- Essencial: R$ 179
+- Clínica: R$ 299
+- Hospital: R$ 499
+
+## Links
+
+- [Página inicial, funcionalidades, planos e perguntas frequentes](https://nixvetapp.com.br/)
+- [Criar conta e testar grátis](https://nixvetapp.com.br/register)
+- [Política de privacidade](https://nixvetapp.com.br/privacidade)
+- [Termos de serviço](https://nixvetapp.com.br/termos-servicos-aplicativo)
