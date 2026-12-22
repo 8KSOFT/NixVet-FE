@@ -29,6 +29,7 @@ import {
   Users,
   Stethoscope,
 } from 'lucide-react';
+import { podeAcessarSettings } from '@/lib/settings-access';
 import { cn } from '@/lib/utils';
 import { useMinhasPermissoesQuery } from '@/hooks/apiHooks/useMinhasPermissoes';
 
@@ -113,9 +114,14 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
   const isSuperAdmin = role === 'superadmin';
   const canManageTerms = ['admin', 'manager', 'superadmin'].includes(role);
 
+  // Quem não tem a chave 'settings' (recepção, estagiário, veterinário) só
+  // entra aqui por Produtos: não vê as seções gerais, que o mandariam de volta
+  // ao dashboard a cada clique (PV-190).
+  const geral = menuLoaded && menuAllow.has('settings') ? navSections : [];
+
   // GRUPO 7 — "Termos da Clínica" visível só para admin/manager
   let sections = canManageTerms
-    ? navSections.map((s) =>
+    ? geral.map((s) =>
         s.label === 'settingsLayout.sectionGeral'
           ? {
               ...s,
@@ -126,7 +132,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
             }
           : s,
       )
-    : navSections;
+    : geral;
 
   // Fase 2 (reestruturação de navegação): Produtos e Equipe saíram da sidebar
   // fixa e moraram pra dentro de Configurações — cada um com sua seção, visível
@@ -166,25 +172,16 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
     ];
   }
 
-  // Guarda de RBAC: esconder "Configurações" do menu (sidebar/perfil) não
-  // impede que alguém sem a chave 'settings' (ex: veterinário) chegue aqui
-  // digitando a URL direto ou por um link antigo — então qualquer rota dentro
-  // de /settings exige a chave 'settings', com produtos/team exigindo a sua
-  // própria chave por cima. Só roda depois que `menuAllow` foi populado
-  // (menuLoaded) — antes disso o Set está vazio e redirecionaria por engano
-  // até usuários com permissão.
+  // Guarda de RBAC: esconder um item do menu não impede que alguém chegue
+  // aqui pela URL. Cada rota exige a sua chave (`lib/settings-access.ts`):
+  // Produtos pede 'products', Equipe pede 'team', o resto pede 'settings'.
+  // Produtos não pede 'settings' junto: recepção, estagiário e veterinário têm
+  // 'products' sem 'settings' (PV-190). Só roda depois que `menuAllow` foi
+  // populado (menuLoaded) — antes disso o Set está vazio e redirecionaria
+  // por engano até usuários com permissão.
   useEffect(() => {
     if (!menuLoaded) return;
-    if (!menuAllow.has('settings')) {
-      router.replace('/dashboard');
-    } else if (currentPathname.startsWith('/settings/produtos') && !menuAllow.has('products')) {
-      router.replace('/dashboard');
-    } else if (
-      (currentPathname.startsWith('/settings/team') || currentPathname.startsWith('/settings/specialties')) &&
-      !menuAllow.has('team')
-    ) {
-      router.replace('/dashboard');
-    }
+    if (!podeAcessarSettings(currentPathname, menuAllow)) router.replace('/dashboard');
   }, [currentPathname, menuAllow, menuLoaded, router]);
 
   const platformItems = isSuperAdmin
