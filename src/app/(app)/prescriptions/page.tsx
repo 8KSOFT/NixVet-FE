@@ -40,7 +40,12 @@ import { ListPagination } from '@/components/list-pagination';
 import dayjs from 'dayjs';
 import Link from 'next/link';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import type { CreatePrescriptionPayload, PrescriptionLegalModel, Prescription } from '@/app/types/prescription';
+import type {
+  CreatePrescriptionPayload,
+  PrescriptionLegalModel,
+  Prescription,
+  SignPrescriptionPayload,
+} from '@/app/types/prescription';
 import type { BularioItem } from '@/app/types/bulario';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import {
@@ -52,9 +57,15 @@ import {
   usePrescriptionsQuery,
   useRevokeSignatureMutation,
   useSendPrescriptionEmailMutation,
+  useAutorizarIcpMutation,
+  useEncerrarSessaoIcpMutation,
+  useIcpStatusQuery,
   useSignPrescriptionMutation,
   useSignatureStatusQuery,
 } from '@/hooks/apiHooks/usePrescriptions';
+import { ErroIcpBox } from '@/components/prescriptions/erro-icp';
+import { MetodoAssinaturaSelector, type MetodoAssinatura } from '@/components/prescriptions/metodo-assinatura';
+import { erroIcpDe, guardarPendente, type ErroIcp } from '@/lib/assinatura-icp';
 import { useProfileQuery } from '@/hooks/apiHooks/useUsers';
 import { useBularioItemQuery, useBularioSearchMutation } from '@/hooks/apiHooks/useBulario';
 import { useSurgicalProceduresListQuery } from '@/hooks/apiHooks/useSurgicalProcedures';
@@ -754,12 +765,26 @@ function PrescriptionsContent() {
   const signMutation = useSignPrescriptionMutation();
   const revokeMutation = useRevokeSignatureMutation();
 
+  // ICP-Brasil pela Certillion (PV-272): só aparece se a API liberar para a clínica.
+  const [metodo, setMetodo] = useState<MetodoAssinatura>('ADVANCED');
+  const [pscEscolhido, setPscEscolhido] = useState<string | null>(null);
+  const [erroIcp, setErroIcp] = useState<ErroIcp | null>(null);
+  const { data: icpStatus } = useIcpStatusQuery(signatureModalVisible);
+  const autorizarIcp = useAutorizarIcpMutation();
+  const encerrarSessaoIcp = useEncerrarSessaoIcpMutation();
+  const icp = metodo === 'QUALIFIED_ICP' && icpStatus?.disponivel ? icpStatus : null;
+  const psc = pscEscolhido ?? icpStatus?.sessao?.psc ?? icpStatus?.pscs[0] ?? '';
+  const precisaAutorizar = !!icp && (!icp.sessao || icp.sessao.psc !== psc);
+
   const openSignatureModal = (id: string) => {
     setSignaturePrescriptionId(id);
     setLegalModel('SIMPLE');
     setIsHumanAntibacterial(false);
     setRevokeFormOpen(false);
     setRevokeReason('');
+    setMetodo('ADVANCED');
+    setPscEscolhido(null);
+    setErroIcp(null);
     setSignatureModalVisible(true);
   };
 
@@ -770,19 +795,52 @@ function PrescriptionsContent() {
 
   const sipeagroMissing = legalModel === 'VET_NOTIFICATION' && !myProfile?.sipeagro_number;
 
-  const handleSign = async () => {
-    if (!signaturePrescriptionId || sipeagroMissing) return;
+  /** Leva o vet ao PSC; a assinatura continua sozinha em /assinatura/retorno. */
+  const irParaPsc = async (id: string, payload: SignPrescriptionPayload) => {
+    if (!psc) return;
     try {
-      await signMutation.mutateAsync({
-        id: signaturePrescriptionId,
-        payload: {
-          prescription_type: legalModel,
-          ...(legalModel === 'SIMPLE' ? { is_human_antibacterial: isHumanAntibacterial } : {}),
-        },
-      });
+      guardarPendente(id, payload);
+      const { url } = await autorizarIcp.mutateAsync(psc);
+      window.location.assign(url);
+    } catch (error) {
+      setErroIcp(erroIcpDe(error, t('prescriptions.dialog.signature.icp.authorizeError')));
+    }
+  };
+
+  const handleSign = async (extra: Partial<SignPrescriptionPayload> = {}) => {
+    if (!signaturePrescriptionId || sipeagroMissing) return;
+    const id = signaturePrescriptionId;
+    const payload: SignPrescriptionPayload = {
+      prescription_type: legalModel,
+      ...(legalModel === 'SIMPLE' ? { is_human_antibacterial: isHumanAntibacterial } : {}),
+      ...(icp ? { signing_method: 'QUALIFIED_ICP' as const } : {}),
+      ...extra,
+    };
+    setErroIcp(null);
+    if (precisaAutorizar) {
+      await irParaPsc(id, payload);
+      return;
+    }
+    try {
+      await signMutation.mutateAsync({ id, payload });
       toast.success(t('prescriptions.toast.signSuccess'));
     } catch (error) {
-      toast.error(getApiErrorMessage(error, t('prescriptions.toast.signError')));
+      if (!icp) {
+        toast.error(getApiErrorMessage(error, t('prescriptions.toast.signError')));
+        return;
+      }
+      const e = erroIcpDe(error, t('prescriptions.toast.signError'));
+      if (e.code === 'ICP_AUTORIZACAO_NECESSARIA') {
+        await irParaPsc(id, payload);
+        return;
+      }
+      setErroIcp(e);
+    }
+  };
+
+  const descartarEAssinar = () => {
+    if (window.confirm(t('prescriptions.dialog.signature.icp.discardConfirm'))) {
+      void handleSign({ descartar_pendente: true });
     }
   };
 
@@ -1974,6 +2032,29 @@ function PrescriptionsContent() {
                 </label>
               )}
 
+              <MetodoAssinaturaSelector
+                icp={icpStatus}
+                metodo={metodo}
+                onMetodo={(m) => {
+                  setMetodo(m);
+                  setErroIcp(null);
+                }}
+                psc={psc}
+                onPsc={setPscEscolhido}
+                onEncerrarSessao={() => encerrarSessaoIcp.mutate()}
+                encerrando={encerrarSessaoIcp.isPending}
+              />
+
+              {erroIcp && (
+                <ErroIcpBox erro={erroIcp}>
+                  {erroIcp.code === 'ICP_RESULTADO_INDETERMINADO' && (
+                    <Button type="button" variant="destructive" size="sm" onClick={descartarEAssinar}>
+                      {t('prescriptions.dialog.signature.icp.discardAndSign')}
+                    </Button>
+                  )}
+                </ErroIcpBox>
+              )}
+
               {sipeagroMissing && (
                 <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
                   {t('prescriptions.dialog.signature.sipeagroMissingText')}{' '}
@@ -1989,11 +2070,15 @@ function PrescriptionsContent() {
                 </Button>
                 <Button
                   type="button"
-                  disabled={sipeagroMissing || signMutation.isPending}
-                  onClick={handleSign}
+                  disabled={sipeagroMissing || signMutation.isPending || autorizarIcp.isPending || (!!icp && !psc)}
+                  onClick={() => void handleSign()}
                 >
-                  {signMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}{' '}
-                  {t('prescriptions.dialog.signature.signButton')}
+                  {(signMutation.isPending || autorizarIcp.isPending) && (
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  )}{' '}
+                  {precisaAutorizar
+                    ? t('prescriptions.dialog.signature.icp.authorizeAndSign')
+                    : t('prescriptions.dialog.signature.signButton')}
                 </Button>
               </div>
             </div>

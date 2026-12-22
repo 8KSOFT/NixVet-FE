@@ -1147,6 +1147,35 @@
             "legalBasis": "IN MAPA 35/2017 · controlled veterinary-use product",
             "vias": "3 copies — Guardian, Establishment, Veterinarian · SIPEAGRO No. required"
           }
+        },
+        "icp": {
+          "methodLabel": "Signature type",
+          "methods": {
+            "ADVANCED": {
+              "label": "NixVet electronic signature",
+              "description": "Signed by the platform, checked through the prescription QR code."
+            },
+            "QUALIFIED_ICP": {
+              "label": "ICP-Brasil digital certificate",
+              "description": "Qualified signature (PAdES) with your cloud e-CPF or A1/A3 certificate, through Certillion."
+            }
+          },
+          "pscLabel": "Where your certificate is",
+          "pscPlaceholder": "Choose the provider",
+          "localCertificate": "A1/A3 certificate (Certillion app)",
+          "sessionActive": "Certificate authorized at {{psc}} until {{time}}",
+          "endSession": "End authorization",
+          "authorizeHint": "You will authorize the certificate on the provider's site and come back here. The authorization covers several prescriptions for a few hours.",
+          "testKeyNotice": "Certillion test environment: the signature has no legal validity.",
+          "authorizeAndSign": "Authorize certificate and sign",
+          "authorizeError": "Could not open the certificate authorization.",
+          "discardAndSign": "Already checked: discard and sign again",
+          "discardConfirm": "Check on the Certillion portal that the prescription was not signed. If it was, signing again uses another signature. Discard the previous attempt and sign again?",
+          "showDetails": "Show details",
+          "hideDetails": "Hide details",
+          "copyDetails": "Copy details",
+          "detailsCopied": "Details copied.",
+          "detailsCopyError": "Could not copy."
         }
       }
     },
@@ -4676,5 +4705,15 @@
     "inactiveEmpty": "No inactive customers.",
     "lastPayment": "Last payment on {{date}}",
     "backToRevenue": "Back to Revenue Analysis"
+  },
+  "assinaturaRetorno": {
+    "title": "Digital certificate signature",
+    "authorizing": "Confirming the certificate authorization...",
+    "signing": "Signing the prescription...",
+    "signed": "Prescription signed with your ICP-Brasil certificate.",
+    "authorized": "Certificate authorized. Go back to prescriptions to sign.",
+    "cancelled": "The authorization at the provider was cancelled or not completed.",
+    "authorizeError": "Could not complete the certificate authorization.",
+    "backToPrescriptions": "Back to prescriptions"
   }
 }

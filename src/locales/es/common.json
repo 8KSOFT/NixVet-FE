@@ -1147,6 +1147,35 @@
             "legalBasis": "IN MAPA 35/2017 · producto de uso veterinario controlado",
             "vias": "3 copias — Tutor(a), Establecimiento, Veterinario · requiere N.º SIPEAGRO"
           }
+        },
+        "icp": {
+          "methodLabel": "Tipo de firma",
+          "methods": {
+            "ADVANCED": {
+              "label": "Firma electrónica de NixVet",
+              "description": "Firmada por la plataforma, verificada por el código QR de la receta."
+            },
+            "QUALIFIED_ICP": {
+              "label": "Certificado digital ICP-Brasil",
+              "description": "Firma calificada (PAdES) con su e-CPF en la nube o A1/A3, a través de Certillion."
+            }
+          },
+          "pscLabel": "Dónde está su certificado",
+          "pscPlaceholder": "Elija el proveedor",
+          "localCertificate": "Certificado A1/A3 (app Certillion)",
+          "sessionActive": "Certificado autorizado en {{psc}} hasta las {{time}}",
+          "endSession": "Terminar autorización",
+          "authorizeHint": "Autorizará el certificado en el sitio del proveedor y volverá aquí. La autorización vale para varias recetas durante algunas horas.",
+          "testKeyNotice": "Entorno de prueba de Certillion: la firma no tiene validez jurídica.",
+          "authorizeAndSign": "Autorizar certificado y firmar",
+          "authorizeError": "No fue posible abrir la autorización del certificado.",
+          "discardAndSign": "Ya lo verifiqué: descartar y firmar de nuevo",
+          "discardConfirm": "Verifique en el portal de Certillion que la receta no fue firmada. Si lo fue, firmar de nuevo gasta otra firma. ¿Descartar el intento anterior y firmar de nuevo?",
+          "showDetails": "Ver detalles",
+          "hideDetails": "Ocultar detalles",
+          "copyDetails": "Copiar detalles",
+          "detailsCopied": "Detalles copiados.",
+          "detailsCopyError": "No fue posible copiar."
         }
       }
     },
@@ -4676,5 +4705,15 @@
     "inactiveEmpty": "No hay clientes inactivos.",
     "lastPayment": "Último pago el {{date}}",
     "backToRevenue": "Volver al Análisis de Ingresos"
+  },
+  "assinaturaRetorno": {
+    "title": "Firma con certificado digital",
+    "authorizing": "Confirmando la autorización del certificado...",
+    "signing": "Firmando la receta...",
+    "signed": "Receta firmada con su certificado ICP-Brasil.",
+    "authorized": "Certificado autorizado. Vuelva a las prescripciones para firmar.",
+    "cancelled": "La autorización en el proveedor fue cancelada o no se completó.",
+    "authorizeError": "No fue posible completar la autorización del certificado.",
+    "backToPrescriptions": "Volver a las prescripciones"
   }
 }

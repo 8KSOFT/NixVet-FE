@@ -38,6 +38,7 @@ export const SESSION_HINT_COOKIE = 'nixvet_csrf';
  */
 export const ROTAS_PROTEGIDAS = [
   'ajuda',
+  'assinatura',
   'balcao',
   'billing',
   'bulario',
