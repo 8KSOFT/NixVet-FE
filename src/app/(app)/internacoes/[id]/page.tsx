@@ -14,6 +14,7 @@ import { DashboardCreateFormDialog } from '@/components/dashboard-create-form-di
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
+import { CurrencyInput } from '@/components/ui/currency-input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
@@ -343,11 +344,9 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
           </div>
           <div className="space-y-2">
             <Label>{t('internacaoDetail.costs.dialog.unitPrice')}</Label>
-            <Input
-              type="number"
-              step="0.01"
+            <CurrencyInput
               value={form.unit_price}
-              onChange={(e) => setForm((f) => ({ ...f, unit_price: Number(e.target.value) }))}
+              onValueChange={(v) => setForm((f) => ({ ...f, unit_price: Number(v) }))}
             />
           </div>
         </div>

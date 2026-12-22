@@ -25,6 +25,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { Input } from '@/components/ui/input';
+import { CurrencyInput } from '@/components/ui/currency-input';
 import { TelefoneInput } from '@/components/telefone-input';
 import { telefoneValido } from '@/lib/telefone';
 import { Label } from '@/components/ui/label';
@@ -1602,11 +1603,9 @@ function CalendarContent() {
           </div>
           <div className="space-y-2">
             <Label>{t('calendar.appointmentDialog.priceLabel', { symbol: currencySymbol })}</Label>
-            <Input
-              type="number"
-              step="0.01"
+            <CurrencyInput
               value={formData.price}
-              onChange={(e) => setFormData((p) => ({ ...p, price: e.target.value }))}
+              onValueChange={(v) => setFormData((p) => ({ ...p, price: v }))}
             />
           </div>
           {resources.length > 0 && (
