@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ROTAS_PROTEGIDAS } from "./portao-sessao";
 
 export const SITE_URL = "https://nixvetapp.com.br";
 
@@ -48,6 +49,35 @@ export const PAGINAS_PUBLICAS = [
   { path: "/politicas-uso", changeFrequency: "yearly", priority: 0.3 },
   { path: "/termos-servicos-aplicativo", changeFrequency: "yearly", priority: 0.3 },
 ] as const;
+
+/**
+ * O que o robots.txt bloqueia. A área logada sai da mesma lista do portão de
+ * sessão, que o `prebuild` confere contra as pastas de src/app/(app). Antes
+ * havia uma cópia à mão no robots.ts, e o /balcao ficou de fora.
+ *
+ * Sem barra no final: `Disallow: /dashboard/` bloqueava /dashboard/x mas
+ * deixava o próprio /dashboard indexável. Sem a barra, o prefixo cobre os
+ * dois. /convite e /verificar só têm subrotas (/convite/[token],
+ * /verificar/[id]), então ali a barra não deixa nada de fora.
+ */
+export const ROBOTS_DISALLOW: string[] = [
+  ...ROTAS_PROTEGIDAS.map((rota) => `/${rota}`),
+  "/convite/",
+  "/verificar/",
+  "/esqueci-senha",
+];
+
+/**
+ * Prefixo sem barra pega também página pública de nome parecido: `/termos`
+ * bloquearia /termos-servicos-aplicativo. Essas ganham um `Allow` explícito;
+ * Google e Bing aplicam a regra mais longa (RFC 9309), então o Allow vence.
+ */
+export const ROBOTS_ALLOW: string[] = [
+  "/",
+  ...PAGINAS_PUBLICAS.map((p) => p.path as string).filter(
+    (path) => path !== "/" && ROBOTS_DISALLOW.some((b) => path.startsWith(b)),
+  ),
+];
 
 /**
  * Perfis oficiais da marca (Google Business, redes, diretórios). Vazio de
