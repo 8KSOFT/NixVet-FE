@@ -29,6 +29,7 @@ import { destroySession } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useProfileQuery } from "@/hooks/apiHooks/useUsers";
+import { saudacaoDoUsuario } from "@/lib/saudacao";
 import {
   Sheet,
   SheetContent,
@@ -846,6 +847,7 @@ export default function DashboardLayout({
 
   // Foto do usuário logado no avatar do header; sem foto, segue nas iniciais.
   const { data: headerProfile } = useProfileQuery();
+  const saudacao = saudacaoDoUsuario(headerProfile?.name, roleLabel);
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -961,11 +963,17 @@ export default function DashboardLayout({
                 reaparece no rodapé do drawer de navegação mobile. */}
             <LanguageSwitcher variant="wa" className="hidden sm:flex" />
             <NotificationsBell />
-            <span className="hidden text-[13.5px] text-wa-ink-2 sm:inline">
+            <span
+              className="hidden text-[13.5px] text-wa-ink-2 sm:inline"
+              title={headerProfile?.name ?? undefined}
+            >
               {t("header.greeting")}{" "}
               <strong className="font-semibold text-wa-ink">
-                {roleLabel}
+                {saudacao.primeiroNome}
               </strong>
+              {saudacao.primeiroNome !== roleLabel && roleLabel && (
+                <span className="ml-1.5 text-[12px] text-wa-ink-2">· {roleLabel}</span>
+              )}
             </span>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -982,7 +990,7 @@ export default function DashboardLayout({
                       />
                     ) : null}
                     <AvatarFallback className="bg-wa-brand-600 text-[12.5px] font-bold text-white">
-                      {roleLabel.substring(0, 2).toUpperCase()}
+                      {saudacao.iniciais}
                     </AvatarFallback>
                   </Avatar>
                 </button>
