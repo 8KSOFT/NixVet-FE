@@ -15,6 +15,7 @@ import { OccupancyReport } from './OccupancyReport';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
+import { CurrencyInput } from '@/components/ui/currency-input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
@@ -476,10 +477,9 @@ function InternacoesPageContent() {
             )}
             <div className="space-y-1 col-span-2">
               <Label>{t('internacoes.fieldDailyRate', { symbol: currencySymbol })}</Label>
-              <Input
-                type="number"
+              <CurrencyInput
                 value={form.daily_rate}
-                onChange={(e) => setForm((f) => ({ ...f, daily_rate: Number(e.target.value) }))}
+                onValueChange={(v) => setForm((f) => ({ ...f, daily_rate: Number(v) }))}
               />
             </div>
           </div>
