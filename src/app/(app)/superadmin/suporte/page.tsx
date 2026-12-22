@@ -433,7 +433,7 @@ export default function SuperadminSuportePage() {
 
       {/* Editor de artigo */}
       <Dialog open={!!editing} onOpenChange={(open) => !open && setEditing(null)}>
-        <DialogContent className="max-h-[90vh] max-w-[calc(100%-2rem)] overflow-y-auto sm:max-w-3xl">
+        <DialogContent className="md:max-h-[90dvh]! md:overflow-y-auto! md:max-w-3xl">
           <DialogHeader>
             <DialogTitle>{editing?.id ? t('superadminSuporte.editor.editTitle') : t('superadminSuporte.editor.newTitle')}</DialogTitle>
           </DialogHeader>

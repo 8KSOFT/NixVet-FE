@@ -596,7 +596,7 @@ export default function AjudaPage() {
 
       {/* Artigo aberto */}
       <Dialog open={!!openSlug} onOpenChange={(open) => !open && setOpenSlug(null)}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto md:max-w-2xl">
+        <DialogContent className="md:max-h-[85dvh]! md:overflow-y-auto! md:max-w-2xl">
           <DialogHeader>
             <DialogTitle>{openArticle?.title ?? t('help.loading')}</DialogTitle>
           </DialogHeader>
@@ -633,7 +633,7 @@ export default function AjudaPage() {
 
       {/* Abrir chamado */}
       <Dialog open={ticketOpen} onOpenChange={setTicketOpen}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto md:max-w-lg">
+        <DialogContent className="md:max-h-[85dvh]! md:overflow-y-auto! md:max-w-lg">
           <DialogHeader>
             <DialogTitle>{t('help.ticketDialogTitle')}</DialogTitle>
           </DialogHeader>
