@@ -1,5 +1,44 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_BASE, SITE_URL, TWITTER_BASE } from './seo';
+import { ROTAS_PROTEGIDAS } from './portao-sessao';
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  OG_BASE,
+  PAGINAS_PUBLICAS,
+  ROBOTS_ALLOW,
+  ROBOTS_DISALLOW,
+  SITE_URL,
+  TWITTER_BASE,
+} from './seo';
+
+/** Como Google e Bing decidem (RFC 9309): vence a regra mais longa; empate, Allow. */
+function rastreavel(path: string): boolean {
+  const maisLonga = (regras: string[]) =>
+    Math.max(-1, ...regras.filter((r) => path.startsWith(r)).map((r) => r.length));
+  return maisLonga(ROBOTS_ALLOW) >= maisLonga(ROBOTS_DISALLOW);
+}
+
+describe('robots', () => {
+  it('toda página pública do sitemap pode ser rastreada', () => {
+    for (const { path } of PAGINAS_PUBLICAS) expect(rastreavel(path), path).toBe(true);
+  });
+  it('bloqueia a raiz de cada rota logada, não só o que vem depois da barra', () => {
+    for (const rota of ROTAS_PROTEGIDAS) {
+      expect(rastreavel(`/${rota}`), `/${rota}`).toBe(false);
+      expect(rastreavel(`/${rota}/qualquer`), `/${rota}/qualquer`).toBe(false);
+      expect(rastreavel(`/${rota}?aba=1`), `/${rota}?aba=1`).toBe(false);
+    }
+  });
+  it('/termos fica bloqueado sem levar junto /termos-servicos-aplicativo', () => {
+    expect(rastreavel('/termos')).toBe(false);
+    expect(rastreavel('/termos-servicos-aplicativo')).toBe(true);
+  });
+  it('fluxos de token e recuperação de senha ficam fora', () => {
+    expect(rastreavel('/convite/abc')).toBe(false);
+    expect(rastreavel('/verificar/abc')).toBe(false);
+    expect(rastreavel('/esqueci-senha')).toBe(false);
+  });
+});
 
 describe('seo', () => {
   it('a imagem de compartilhamento é 1200x630 em PNG (WebP é irregular nos rastreadores)', () => {

@@ -375,8 +375,34 @@ ambiente no ar: `BASE_URL=https://nixvetapp.com.br npm run smoke`.
    `next.config.mjs`, host que **não resolve**. Não quebra nada porque a
    variável não é usada em lugar nenhum do `src/` — é armadilha para quem for
    usá-la achando que vale.
-3. **GA4 e Search Console**: não há nenhum sinal de configuração no projeto.
+3. ~~**GA4 e Search Console**: não há nenhum sinal de configuração no projeto.~~
+   GA4 no ar desde a fase 1 de SEO; Search Console e Bing ainda pendentes. Ver
+   "SEO e GEO" abaixo.
 4. **`MenuIconsColored` descartando props** — ver acima.
+
+## SEO e GEO (22/12/2026): fase 1 no ar, menos a verificação das contas
+
+O plano completo, com fases, cuidados e decisões pendentes do chefe, está em
+`seo-geo-plano.md`, na raiz do repositório. O estado de cada item fica lá, não aqui.
+
+- **Tudo de SEO sai de `src/lib/seo.ts`**: `PAGINAS_PUBLICAS` gera o sitemap,
+  `CRAWLERS_DE_IA` e as regras do robots (`ROBOTS_DISALLOW`/`ROBOTS_ALLOW`), e o
+  JSON-LD `Organization`. Página pública nova entra em `PAGINAS_PUBLICAS`.
+- **O robots bloqueia a área logada a partir de `ROTAS_PROTEGIDAS`**
+  (`lib/portao-sessao.ts`), a mesma lista que o `prebuild` confere contra as
+  pastas de `(app)/`. Não volte a manter uma cópia à mão: a cópia antiga deixou o
+  `/balcao` de fora.
+- **Sem barra no final do `Disallow`.** `Disallow: /dashboard/` não bloqueia o
+  próprio `/dashboard`. O preço de tirar a barra é que o prefixo pega página
+  pública de nome parecido (`/termos` pegaria `/termos-servicos-aplicativo`); o
+  `ROBOTS_ALLOW` calcula essas colisões e dá um `Allow` mais longo, que vence. O
+  `seo.test.ts` simula a regra do Google nos dois sentidos.
+- **Verificação do Search Console e do Bing** sai como meta tag só quando
+  `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`/`NEXT_PUBLIC_BING_SITE_VERIFICATION`
+  existem no vault. Em 22/12/2026 não existiam. Por serem `NEXT_PUBLIC_`, exigem
+  deploy, não restart.
+- **`sameAs` vazio de propósito** (`PERFIS_OFICIAIS`): só entra perfil que existe
+  e é da empresa.
 
 ## Iniciativa: responsividade mobile-first (modais + páginas) — EM ANDAMENTO
 

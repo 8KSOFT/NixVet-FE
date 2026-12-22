@@ -85,7 +85,9 @@ async function camadaHttp() {
   // robots e sitemap.
   const robots = await pegar('/robots.txt');
   checar('/robots.txt responde 200', robots.status === 200);
-  checar('robots bloqueia a área logada', robots.corpo.includes('Disallow: /dashboard/'));
+  // Sem barra no final: com ela, o próprio /dashboard ficava indexável.
+  checar('robots bloqueia a área logada', /^Disallow: \/dashboard$/m.test(robots.corpo));
+  checar('robots libera /termos-servicos-aplicativo', robots.corpo.includes('Allow: /termos-servicos-aplicativo'));
   checar('robots aponta o sitemap', robots.corpo.includes('Sitemap:'));
   checar('robots nomeia os crawlers de IA', robots.corpo.includes('User-Agent: GPTBot') || robots.corpo.includes('User-agent: GPTBot'));
   const llms = await pegar('/llms.txt');
