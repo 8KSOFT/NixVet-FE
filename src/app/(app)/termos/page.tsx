@@ -138,7 +138,7 @@ export default function TermosPage() {
             <p className="py-8 text-center text-sm text-muted-foreground">{t('termos.empty')}</p>
           ) : (
             <div className="overflow-x-auto">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('termos.columnDate')}</TableHead>

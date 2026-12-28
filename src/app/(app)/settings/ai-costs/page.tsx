@@ -79,8 +79,8 @@ export default function AiCostsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card>
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="flex size-10 items-center justify-center rounded-lg bg-green-100">
-              <DollarSign className="size-5 text-green-600" />
+            <div className="flex size-10 items-center justify-center rounded-lg bg-green-100 dark:bg-state-success-bg">
+              <DollarSign className="size-5 text-green-600 dark:text-state-success-fg" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">{formatCost(totalCost)}</p>
@@ -101,8 +101,8 @@ export default function AiCostsPage() {
         </Card>
         <Card>
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="flex size-10 items-center justify-center rounded-lg bg-purple-100">
-              <MessageSquare className="size-5 text-purple-600" />
+            <div className="flex size-10 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-950">
+              <MessageSquare className="size-5 text-purple-600 dark:text-purple-200" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">{totalCalls}</p>
@@ -121,7 +121,7 @@ export default function AiCostsPage() {
             </h2>
             {/* Desktop / tablet: tabela */}
             <div className="hidden overflow-x-auto md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsAiCosts.table.operation')}</TableHead>
@@ -168,7 +168,7 @@ export default function AiCostsPage() {
             <h2 className="text-sm font-semibold text-foreground mb-3">{t('settingsAiCosts.dailyConsumption')}</h2>
             {/* Desktop / tablet: tabela */}
             <div className="hidden overflow-x-auto md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsAiCosts.table.date')}</TableHead>
@@ -213,7 +213,7 @@ export default function AiCostsPage() {
             <h2 className="text-sm font-semibold text-foreground mb-3">{t('settingsAiCosts.recentCalls')}</h2>
             {/* Desktop / tablet: tabela */}
             <div className="hidden overflow-x-auto md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsAiCosts.table.dateTime')}</TableHead>
@@ -268,7 +268,7 @@ export default function AiCostsPage() {
       )}
 
       {!loading && !data && (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('settingsAiCosts.noData')}
         </div>
       )}

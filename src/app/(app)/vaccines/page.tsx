@@ -42,7 +42,7 @@ function ReminderTable({ data, loading }: { data: VaccineReminder[]; loading: bo
   }
   if (data.length === 0) {
     return (
-      <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+      <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
         {t('vaccines.emptyReminders')}
       </div>
     );
@@ -51,7 +51,7 @@ function ReminderTable({ data, loading }: { data: VaccineReminder[]; loading: bo
     <>
       {/* Desktop / tablet: tabela */}
       <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-        <Table className="min-w-full border-collapse bg-white text-sm">
+        <Table className="min-w-full border-collapse bg-card text-sm">
           <TableHeader>
             <TableRow className="border-b border-border-strong h-15">
               <TableHead>{t('vaccines.tableHeaderPatient')}</TableHead>
@@ -76,7 +76,7 @@ function ReminderTable({ data, loading }: { data: VaccineReminder[]; loading: bo
       {/* Mobile: cards */}
       <div className="space-y-3 md:hidden">
         {data.map((r) => (
-          <div key={r.id} className="rounded-lg border border-border-strong bg-white p-4">
+          <div key={r.id} className="rounded-lg border border-border-strong bg-card p-4">
             <div className="flex items-start justify-between gap-2">
               <p className="truncate font-medium">{r.patient?.name}</p>
               <Badge variant="secondary" className="shrink-0">

@@ -110,14 +110,14 @@ function PlanPricesDialog({
         ) : (
           <div className="space-y-4">
             {prices.length === 0 && !addMode ? (
-              <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+              <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
                 {t('settingsExams.emptyPlans')}
               </div>
             ) : (
               <>
                 {/* Desktop / tablet: tabela */}
                 <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-                <Table className="min-w-full border-collapse bg-white text-sm">
+                <Table className="min-w-full border-collapse bg-card text-sm">
                   <TableHeader>
                     <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsExams.columnPlan')}</TableHead>
@@ -141,7 +141,7 @@ function PlanPricesDialog({
                             aria-label={t('settingsExams.removeTooltip')}
                             onClick={() => handleDelete(p.health_plan_id)}
                           >
-                            <X className="w-4 h-4 text-red-500" />
+                            <X className="w-4 h-4 text-red-500 dark:text-state-danger-fg" />
                           </Button>
                         </TableCell>
                       </TableRow>
@@ -199,7 +199,7 @@ function PlanPricesDialog({
                           aria-label={t('settingsExams.removeTooltip')}
                           onClick={() => handleDelete(p.health_plan_id)}
                         >
-                          <X className="w-4 h-4 text-red-500" />
+                          <X className="w-4 h-4 text-red-500 dark:text-state-danger-fg" />
                         </Button>
                       </div>
                       <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
@@ -349,7 +349,7 @@ export default function SettingsExamsPage() {
             <div>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsExams.columnName')}</TableHead>
@@ -383,9 +383,9 @@ export default function SettingsExamsPage() {
                               <Pencil className="w-4 h-4" />
                             </Button>
                             <Button variant="ghost" size="sm" onClick={() => setPlanPricesFor(r)} title={t('settingsExams.planPricesTooltip')}>
-                              <DollarSign className="w-4 h-4 text-blue-500" />
+                              <DollarSign className="w-4 h-4 text-blue-500 dark:text-state-info-fg" />
                             </Button>
-                            <Button variant="ghost" size="sm" className="text-red-600 hover:text-red-700" onClick={() => handleDelete(r.id)}>
+                            <Button variant="ghost" size="sm" className="text-red-600 dark:text-state-danger-fg hover:text-red-700 dark:hover:text-state-danger-fg" onClick={() => handleDelete(r.id)}>
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           </div>
@@ -428,9 +428,9 @@ export default function SettingsExamsPage() {
                           <Pencil className="w-4 h-4" />
                         </Button>
                         <Button variant="ghost" size="sm" onClick={() => setPlanPricesFor(r)} title={t('settingsExams.planPricesTooltip')}>
-                          <DollarSign className="w-4 h-4 text-blue-500" />
+                          <DollarSign className="w-4 h-4 text-blue-500 dark:text-state-info-fg" />
                         </Button>
-                        <Button variant="ghost" size="sm" className="text-red-600 hover:text-red-700" onClick={() => handleDelete(r.id)}>
+                        <Button variant="ghost" size="sm" className="text-red-600 dark:text-state-danger-fg hover:text-red-700 dark:hover:text-state-danger-fg" onClick={() => handleDelete(r.id)}>
                           <Trash2 className="w-4 h-4" />
                         </Button>
                       </div>

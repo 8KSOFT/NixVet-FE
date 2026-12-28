@@ -132,11 +132,11 @@ export function CategoriesTab() {
       </div>
 
       {roots.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('settingsProdutos.categories.empty')}
         </div>
       ) : (
-        <div className="space-y-1 rounded-lg border border-border-strong bg-white p-2">
+        <div className="space-y-1 rounded-lg border border-border-strong bg-card p-2">
           {roots.map((root) => (
             <div key={root.id}>
               <div className="flex items-center justify-between gap-2 rounded-md px-3 py-2 hover:bg-muted/50">

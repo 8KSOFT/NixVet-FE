@@ -83,8 +83,8 @@ function ReceitasPageContent() {
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               { label: t('financeiroReceitas.total'), value: total, color: 'text-foreground' },
-              { label: t('financeiroReceitas.particular'), value: data?.particular ?? 0, color: 'text-blue-600' },
-              { label: t('financeiroReceitas.healthPlan'), value: data?.health_plan ?? 0, color: 'text-green-600' },
+              { label: t('financeiroReceitas.particular'), value: data?.particular ?? 0, color: 'text-blue-600 dark:text-state-info-fg' },
+              { label: t('financeiroReceitas.healthPlan'), value: data?.health_plan ?? 0, color: 'text-green-600 dark:text-state-success-fg' },
             ].map(({ label, value, color }) => (
               <Card key={label}>
                 <CardHeader className="pb-2">

@@ -20,20 +20,20 @@ export default function ConfiguracoesFiscaisPage() {
       </div>
 
       {/* Status do módulo */}
-      <Card className="border-amber-200 bg-amber-50">
+      <Card className="border-amber-200 dark:border-state-warning-fg/30 bg-amber-50 dark:bg-state-warning-bg">
         <CardContent className="flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:gap-4">
           <div className="flex items-start gap-3 sm:items-center">
-            <div className="p-3 bg-amber-100 rounded-full shrink-0">
-              <Clock className="w-6 h-6 text-amber-600" />
+            <div className="p-3 bg-amber-100 dark:bg-state-warning-bg rounded-full shrink-0">
+              <Clock className="w-6 h-6 text-amber-600 dark:text-state-warning-fg" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-semibold text-amber-800">{t('settingsFiscal.statusTitle')}</p>
-              <p className="text-sm text-amber-700 mt-0.5">
+              <p className="font-semibold text-amber-800 dark:text-state-warning-fg">{t('settingsFiscal.statusTitle')}</p>
+              <p className="text-sm text-amber-700 dark:text-state-warning-fg mt-0.5">
                 {t('settingsFiscal.statusDescription')}
               </p>
             </div>
           </div>
-          <Badge variant="outline" className="self-start border-amber-400 text-amber-700 sm:ml-auto sm:shrink-0 sm:self-auto">
+          <Badge variant="outline" className="self-start border-amber-400 dark:border-state-warning-fg/50 text-amber-700 dark:text-state-warning-fg sm:ml-auto sm:shrink-0 sm:self-auto">
             {t('settingsFiscal.comingSoon')}
           </Badge>
         </CardContent>

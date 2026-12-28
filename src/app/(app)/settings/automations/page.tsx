@@ -95,14 +95,14 @@ export default function SettingsAutomationsPage() {
               <Loader2 className="w-6 h-6 animate-spin text-primary" />
             </div>
           ) : list.length === 0 ? (
-            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+            <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
               {t('settingsAutomations.emptyState')}
             </div>
           ) : (
             <div>
             {/* Desktop / tablet: tabela */}
             <div className="hidden overflow-x-auto md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('settingsAutomations.tableHeaderEvent')}</TableHead>
@@ -122,7 +122,7 @@ export default function SettingsAutomationsPage() {
                     <TableCell>{r.channel}</TableCell>
                     <TableCell>{r.is_active ? t('settingsAutomations.yes') : t('settingsAutomations.no')}</TableCell>
                     <TableCell>
-                      <Button variant="ghost" size="sm" className="text-red-600 hover:text-red-700" onClick={() => handleDelete(r.id)}>
+                      <Button variant="ghost" size="sm" className="text-red-600 dark:text-state-danger-fg hover:text-red-700 dark:hover:text-state-danger-fg" onClick={() => handleDelete(r.id)}>
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </TableCell>
@@ -141,7 +141,7 @@ export default function SettingsAutomationsPage() {
                       <p className="truncate font-medium">{r.event_name}</p>
                       <p className="text-xs text-muted-foreground">{r.action_type} · {r.channel}</p>
                     </div>
-                    <Button variant="ghost" size="sm" className="shrink-0 text-red-600 hover:text-red-700" onClick={() => handleDelete(r.id)}>
+                    <Button variant="ghost" size="sm" className="shrink-0 text-red-600 dark:text-state-danger-fg hover:text-red-700 dark:hover:text-state-danger-fg" onClick={() => handleDelete(r.id)}>
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>

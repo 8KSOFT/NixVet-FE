@@ -298,14 +298,14 @@ function ProdutosContent() {
           </div>
         ) : tab === 'products' ? (
           productRows.length === 0 ? (
-            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+            <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
               {t('settingsProdutos.emptyProducts')}
             </div>
           ) : (
             <>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-                <Table className="min-w-full border-collapse bg-white text-sm">
+                <Table className="min-w-full border-collapse bg-card text-sm">
                   <TableHeader>
                     <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsProdutos.colProduct')}</TableHead>
@@ -377,7 +377,7 @@ function ProdutosContent() {
                 {productRows.map((p) => (
                   <div
                     key={p.id}
-                    className={`rounded-lg border border-border-strong bg-white p-4${!p.active ? ' opacity-50' : ''}`}
+                    className={`rounded-lg border border-border-strong bg-card p-4${!p.active ? ' opacity-50' : ''}`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
@@ -457,14 +457,14 @@ function ProdutosContent() {
             </>
           )
         ) : sales.length === 0 ? (
-          <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+          <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
             {t('settingsProdutos.emptySales')}
           </div>
         ) : (
           <>
             {/* Desktop / tablet: tabela */}
             <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsProdutos.colDate')}</TableHead>
@@ -493,7 +493,7 @@ function ProdutosContent() {
             {/* Mobile: cards */}
             <div className="space-y-3 md:hidden">
               {sales.map((s) => (
-                <div key={s.id} className="rounded-lg border border-border-strong bg-white p-4 text-sm">
+                <div key={s.id} className="rounded-lg border border-border-strong bg-card p-4 text-sm">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-medium">{new Date(s.sold_at).toLocaleString('pt-BR')}</span>
                     <span className="font-semibold tabular-nums">{fmt(s.total_amount)}</span>

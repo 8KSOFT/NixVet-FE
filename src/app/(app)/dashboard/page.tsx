@@ -239,9 +239,6 @@ export default function DashboardPage() {
         label: t("dashboardHome.statsToday"),
         value: stats.appointmentsToday,
         icon: MenuIconsColored.atendimentos,
-        color: "text-blue-600",
-        bg: "bg-blue-50",
-        valueColor: "text-blue-700",
         href: undefined,
       },
       {
@@ -249,9 +246,6 @@ export default function DashboardPage() {
         label: t("dashboardHome.statsNewPatients"),
         value: stats.newPatientsMonth,
         icon: MenuIconsColored.pacientes,
-        color: "text-sky-600",
-        bg: "bg-sky-50",
-        valueColor: "text-sky-700",
         href: undefined,
       },
       {
@@ -259,9 +253,6 @@ export default function DashboardPage() {
         label: t("dashboardHome.statsRevenue"),
         value: `${t("dashboardHome.currencyPrefix")}${stats.revenueMonth.toFixed(2)}`,
         icon: MenuIconsColored.receitaMes,
-        color: "text-emerald-600",
-        bg: "bg-emerald-50",
-        valueColor: "text-emerald-700",
         href: undefined,
       },
       {
@@ -269,9 +260,6 @@ export default function DashboardPage() {
         label: t("dashboardHome.statsCancelled"),
         value: stats.cancelledThisMonth,
         icon: MenuIconsColored.canceladas,
-        color: "text-muted-foreground",
-        bg: "bg-muted",
-        valueColor: "text-muted-foreground",
         href: undefined,
       },
       {
@@ -279,9 +267,6 @@ export default function DashboardPage() {
         label: t("dashboardHome.statsVaccines"),
         value: stats.vaccinesDue,
         icon: MenuIconsColored.vacinas,
-        color: "text-amber-600",
-        bg: "bg-amber-50",
-        valueColor: "text-amber-700",
         href: "/vaccines",
       },
       {
@@ -289,9 +274,6 @@ export default function DashboardPage() {
         label: t("dashboardHome.statsExams"),
         value: stats.examsAwaitingFollowup,
         icon: MenuIconsColored.exames,
-        color: "text-violet-600",
-        bg: "bg-violet-50",
-        valueColor: "text-violet-700",
         href: "/followups",
       },
       {
@@ -299,9 +281,6 @@ export default function DashboardPage() {
         label: t("dashboardHome.statsWhatsApp"),
         value: stats.unansweredConversations,
         icon: MenuIconsColored.naoRespondidas,
-        color: "text-green-600",
-        bg: "bg-green-50",
-        valueColor: "text-green-700",
         href: "/whatsapp",
       },
       {
@@ -309,9 +288,6 @@ export default function DashboardPage() {
         label: t("dashboardHome.statsAwaitingTutor"),
         value: stats.awaitingTutorConversations,
         icon: MenuIconsColored.aguardandoTutor,
-        color: "text-sky-600",
-        bg: "bg-sky-50",
-        valueColor: "text-sky-700",
         href: "/whatsapp",
       },
     ].filter((card) => card.key !== "revenue" || isManager),
@@ -319,8 +295,8 @@ export default function DashboardPage() {
   );
 
   const statusTextClass = (statusKey: string) => {
-    if (statusKey === "completed") return "text-emerald-700";
-    if (statusKey === "cancelled") return "text-red-700";
+    if (statusKey === "completed") return "text-emerald-700 dark:text-state-success-fg";
+    if (statusKey === "cancelled") return "text-red-700 dark:text-state-danger-fg";
     return "text-foreground";
   };
 
@@ -364,17 +340,17 @@ export default function DashboardPage() {
           </>
         ) : (
           <>
-            <div className="relative flex flex-col gap-1 overflow-hidden rounded-wa-lg bg-wa-brand-600 p-5">
+            <div className="relative flex flex-col gap-1 overflow-hidden rounded-wa-lg bg-shell p-5">
               <div className="flex items-start justify-between">
                 <div>
-                  <div className="text-[13px] font-semibold text-white/80">{t("dashboardHome.statsToday")}</div>
-                  <div className="text-[38px] leading-none font-bold tracking-tight text-white">
+                  <div className="text-[13px] font-semibold text-sidebar-foreground/80">{t("dashboardHome.statsToday")}</div>
+                  <div className="text-[38px] leading-none font-bold tracking-tight text-sidebar-foreground">
                     {stats.appointmentsToday}
                   </div>
                 </div>
-                <Sparkline data={last7DaysConsultationCounts} color="#ffffff" />
+                <Sparkline data={last7DaysConsultationCounts} color="var(--sidebar-foreground)" />
               </div>
-              <div className="mt-1 flex items-center gap-1 text-[12.5px] font-semibold text-wa-brand-100">
+              <div className="mt-1 flex items-center gap-1 text-[12.5px] font-semibold text-wa-brand-100 dark:text-sidebar-foreground/80">
                 <ArrowUp className={cn("size-3", heroDelta < 0 && "rotate-180")} />
                 {heroDelta > 0 ? "+" : ""}
                 {heroDelta} {t("dashboardHome.vsYesterday")}
@@ -472,7 +448,7 @@ export default function DashboardPage() {
                 ) : (
                   <div className="flex w-full h-full items-start justify-between rounded-xl">
                     <div className="space-y-1 w-full h-full flex flex-col items-start justify-between">
-                      <p className="text-[18px] text-black font-medium">
+                      <p className="text-[18px] text-black dark:text-foreground font-medium">
                         {card.label}
                       </p>
                       <p className="font-bold text-[40px] leading-none">
@@ -514,14 +490,14 @@ export default function DashboardPage() {
               ))}
             </div>
           ) : recentAppointments.length === 0 ? (
-            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+            <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
               {t("dashboardHome.noAppointments")}
             </div>
           ) : (
             <>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-                <Table className="min-w-full border-collapse bg-white text-sm">
+                <Table className="min-w-full border-collapse bg-card text-sm">
                   <TableHeader>
                     <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t("dashboardHome.colDate")}</TableHead>
@@ -550,7 +526,7 @@ export default function DashboardPage() {
               {/* Mobile: cards */}
               <div className="space-y-3 md:hidden">
                 {recentAppointments.map((row) => (
-                  <div key={row.key} className="rounded-lg border border-border-strong bg-white p-4">
+                  <div key={row.key} className="rounded-lg border border-border-strong bg-card p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{row.patient}</p>
@@ -586,7 +562,7 @@ export default function DashboardPage() {
             ))}
           </div>
         ) : pendingTasks.length === 0 ? (
-          <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+          <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
             {t("dashboardHome.noPendingTasks")}
           </div>
         ) : (
@@ -594,7 +570,7 @@ export default function DashboardPage() {
             {pendingTasks.map((task) => (
               <div
                 key={task.id}
-                className="flex items-center gap-3 rounded-lg border border-border-strong bg-white px-4 py-3"
+                className="flex items-center gap-3 rounded-lg border border-border-strong bg-card px-4 py-3"
               >
                 <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <ListChecks className="size-4" />

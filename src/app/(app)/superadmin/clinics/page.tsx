@@ -103,9 +103,9 @@ function statusBadgeVariant(
 
 function statusBadgeClass(status: string | null): string {
   if (status === "exempt")
-    return "bg-emerald-100 text-emerald-800 border-emerald-200";
+    return "bg-emerald-100 dark:bg-state-success-bg text-emerald-800 dark:text-state-success-fg border-emerald-200 dark:border-state-success-fg/30";
   if (status === "active")
-    return "bg-green-100 text-green-800 border-green-200";
+    return "bg-green-100 dark:bg-state-success-bg text-green-800 dark:text-state-success-fg border-green-200 dark:border-state-success-fg/30";
   return "";
 }
 
@@ -285,7 +285,7 @@ export default function SuperadminClinicsPage() {
               })
             }
           >
-            <ShieldCheck className="size-4 text-emerald-700" />
+            <ShieldCheck className="size-4 text-emerald-700 dark:text-state-success-fg" />
           </Button>
         )}
       {(row.subscription_status === "active" ||
@@ -303,7 +303,7 @@ export default function SuperadminClinicsPage() {
             })
           }
         >
-          <ShieldOff className="size-4 text-red-600" />
+          <ShieldOff className="size-4 text-red-600 dark:text-state-danger-fg" />
         </Button>
       )}
       <Button
@@ -425,7 +425,7 @@ export default function SuperadminClinicsPage() {
           <>
             {/* Desktop / tablet: tabela */}
             <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t("superadminClinics.cols.clinic")}</TableHead>
@@ -509,7 +509,7 @@ export default function SuperadminClinicsPage() {
                                 </span>
                               )}
                             {row.cancel_at && (
-                              <span className="text-xs text-orange-600">
+                              <span className="text-xs text-orange-600 dark:text-state-warning-fg">
                                 ⚠️ {t("superadminClinics.cancelShort", { date: new Date(row.cancel_at).toLocaleDateString("pt-BR") })}
                               </span>
                             )}
@@ -528,12 +528,12 @@ export default function SuperadminClinicsPage() {
             {/* Mobile: cards */}
             <div className="space-y-3 md:hidden">
               {rows.length === 0 ? (
-                <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+                <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
                   {t("superadminClinics.emptyList")}
                 </div>
               ) : (
                 rows.map((row) => (
-                  <div key={row.id} className="rounded-lg border border-border-strong bg-white p-4">
+                  <div key={row.id} className="rounded-lg border border-border-strong bg-card p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{row.name}</p>
@@ -566,7 +566,7 @@ export default function SuperadminClinicsPage() {
                             </span>
                           )}
                         {row.cancel_at && (
-                          <span className="ml-2 text-orange-600">
+                          <span className="ml-2 text-orange-600 dark:text-state-warning-fg">
                             ⚠️ {t("superadminClinics.cancelShort", { date: new Date(row.cancel_at).toLocaleDateString("pt-BR") })}
                           </span>
                         )}
@@ -897,7 +897,7 @@ export default function SuperadminClinicsPage() {
               </div>
             )}
             {editRow?.cancel_at && (
-              <div className="col-span-2 text-sm text-orange-600 bg-orange-50 border border-orange-200 rounded-md px-3 py-2">
+              <div className="col-span-2 text-sm text-orange-600 dark:text-state-warning-fg bg-orange-50 dark:bg-state-warning-bg border border-orange-200 dark:border-state-warning-fg/30 rounded-md px-3 py-2">
                 ⚠️ {t("superadminClinics.editDialog.cancelScheduled", { date: new Date(editRow.cancel_at).toLocaleDateString("pt-BR") })}
               </div>
             )}

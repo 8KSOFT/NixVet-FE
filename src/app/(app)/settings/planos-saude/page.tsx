@@ -127,7 +127,7 @@ export default function PlanosSaudePage() {
             <>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsPlanosSaude.columns.name')}</TableHead>
@@ -157,7 +157,7 @@ export default function PlanosSaudePage() {
                           </Button>
                           {p.active && (
                             <Button variant="ghost" size="icon" aria-label={t('a11y.deactivate')} onClick={() => handleDeactivate(p.id)}>
-                              <PowerOff className="size-4 text-orange-500" />
+                              <PowerOff className="size-4 text-orange-500 dark:text-state-warning-fg" />
                             </Button>
                           )}
                         </div>
@@ -197,7 +197,7 @@ export default function PlanosSaudePage() {
                       </Button>
                       {p.active && (
                         <Button variant="ghost" size="icon" aria-label={t('a11y.deactivate')} onClick={() => handleDeactivate(p.id)}>
-                          <PowerOff className="size-4 text-orange-500" />
+                          <PowerOff className="size-4 text-orange-500 dark:text-state-warning-fg" />
                         </Button>
                       )}
                     </div>

@@ -299,7 +299,7 @@ export default function SettingsHoursPage() {
                 </Button>
                 {/* Desktop / tablet: tabela */}
                 <div className="hidden overflow-x-auto md:block">
-                <Table className="min-w-full border-collapse bg-white text-sm">
+                <Table className="min-w-full border-collapse bg-card text-sm">
                   <TableHeader>
                     <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsHours.table.day')}</TableHead>
@@ -319,7 +319,7 @@ export default function SettingsHoursPage() {
                           {r.is_closed ? (
                             <Badge variant="destructive">{t('settingsHours.business.status.closed')}</Badge>
                           ) : r.is_24h ? (
-                            <Badge className="bg-purple-500">{t('settingsHours.business.status.open24h')}</Badge>
+                            <Badge className="bg-purple-500 dark:bg-purple-400">{t('settingsHours.business.status.open24h')}</Badge>
                           ) : (
                             <Badge className="bg-green-500">{t('settingsHours.business.status.open')}</Badge>
                           )}
@@ -361,7 +361,7 @@ export default function SettingsHoursPage() {
                           {r.is_closed ? (
                             <Badge variant="destructive">{t('settingsHours.business.status.closed')}</Badge>
                           ) : r.is_24h ? (
-                            <Badge className="bg-purple-500">{t('settingsHours.business.status.open24h')}</Badge>
+                            <Badge className="bg-purple-500 dark:bg-purple-400">{t('settingsHours.business.status.open24h')}</Badge>
                           ) : (
                             <Badge className="bg-green-500">{t('settingsHours.business.status.open')}</Badge>
                           )}
@@ -392,7 +392,7 @@ export default function SettingsHoursPage() {
                 </Button>
                 {/* Desktop / tablet: tabela */}
                 <div className="hidden overflow-x-auto md:block">
-                <Table className="min-w-full border-collapse bg-white text-sm">
+                <Table className="min-w-full border-collapse bg-card text-sm">
                   <TableHeader>
                     <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsHours.table.day')}</TableHead>
@@ -486,7 +486,7 @@ export default function SettingsHoursPage() {
                 </Button>
                 {/* Desktop / tablet: tabela */}
                 <div className="hidden overflow-x-auto md:block">
-                <Table className="min-w-full border-collapse bg-white text-sm">
+                <Table className="min-w-full border-collapse bg-card text-sm">
                   <TableHeader>
                     <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsHours.vet.table.vet')}</TableHead>

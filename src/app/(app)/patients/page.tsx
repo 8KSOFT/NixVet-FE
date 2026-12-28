@@ -366,14 +366,14 @@ function PatientsContent() {
       ) : (
         <div>
           {patients.length === 0 ? (
-            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+            <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
               {search ? t('patients.emptySearchResult', { search }) : t('patients.emptyState')}
             </div>
           ) : (
             <>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-                <Table className="min-w-full border-collapse bg-white text-sm">
+                <Table className="min-w-full border-collapse bg-card text-sm">
                   <TableHeader>
                     {/* Borda ou fundo customizado para o cabeçalho se desejar */}
                     <TableRow className="border-b border-border-strong h-15">
@@ -452,7 +452,7 @@ function PatientsContent() {
                   <div
                     key={record.id}
                     className={cn(
-                      'rounded-lg border border-border-strong bg-white p-4',
+                      'rounded-lg border border-border-strong bg-card p-4',
                       startAtendimentoIntent && 'cursor-pointer active:bg-primary/5',
                     )}
                     onClick={() => handleRowClick(record)}
@@ -607,13 +607,13 @@ function PatientsContent() {
                     <RadioGroupItem
                       value="yes"
                       id="tutor-yes"
-                      className="size-4 shrink-0 bg-slate-300 data-[state=checked]:bg-transparent flex items-center justify-center [&_span]:flex [&_span]:items-center [&_span]:justify-center [&_span]:size-full [&_svg]:!size-[85%] [&_svg]:fill-current"
+                      className="size-4 shrink-0 bg-slate-300 dark:bg-input/30 data-[state=checked]:bg-transparent flex items-center justify-center [&_span]:flex [&_span]:items-center [&_span]:justify-center [&_span]:size-full [&_svg]:!size-[85%] [&_svg]:fill-current"
                     />
                     <span className="text-sm font-normal text-foreground">{t('patients.form.tutorChoiceYes')}</span>
                   </label>
 
                   {/* Linha Divisória Central */}
-                  <div className="w-px self-stretch bg-slate-300 shrink-0"></div>
+                  <div className="w-px self-stretch bg-slate-300 dark:bg-border-strong shrink-0"></div>
 
                   {/* LADO DIREITO: Transforma a div em Label clicável */}
                   <label
@@ -623,7 +623,7 @@ function PatientsContent() {
                     <RadioGroupItem
                       value="no"
                       id="tutor-no"
-                      className="size-4 shrink-0 bg-slate-300 data-[state=checked]:bg-transparent flex items-center justify-center [&_span]:flex [&_span]:items-center [&_span]:justify-center [&_span]:size-full [&_svg]:!size-[85%] [&_svg]:fill-current"
+                      className="size-4 shrink-0 bg-slate-300 dark:bg-input/30 data-[state=checked]:bg-transparent flex items-center justify-center [&_span]:flex [&_span]:items-center [&_span]:justify-center [&_span]:size-full [&_svg]:!size-[85%] [&_svg]:fill-current"
                     />
                     <span className="text-sm font-normal text-foreground">{t('patients.form.tutorChoiceNo')}</span>
                   </label>

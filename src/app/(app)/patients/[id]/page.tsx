@@ -31,26 +31,26 @@ const RECORD_TYPE_LABEL_KEYS: Record<string, string> = {
 const typeConfig: Record<string, { labelKey: string; colorClass: string; dotClass: string; icon: React.ReactNode }> = {
   medical_record: {
     labelKey: 'patientDetail.eventTypes.medicalRecord',
-    colorClass: 'border-blue-400',
-    dotClass: 'bg-blue-100 text-primary',
+    colorClass: 'border-blue-400 dark:border-state-info-fg/50',
+    dotClass: 'bg-blue-100 dark:bg-state-info-bg text-primary',
     icon: <FileText className="w-4 h-4" />,
   },
   vaccine: {
     labelKey: 'patientDetail.eventTypes.vaccine',
-    colorClass: 'border-green-400',
-    dotClass: 'bg-green-100 text-green-600',
+    colorClass: 'border-green-400 dark:border-state-success-fg/50',
+    dotClass: 'bg-green-100 dark:bg-state-success-bg text-green-600 dark:text-state-success-fg',
     icon: <FlaskConical className="w-4 h-4" />,
   },
   exam_request: {
     labelKey: 'patientDetail.eventTypes.examRequest',
     colorClass: 'border-purple-400',
-    dotClass: 'bg-purple-100 text-purple-600',
+    dotClass: 'bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-200',
     icon: <ClipboardList className="w-4 h-4" />,
   },
   prescription: {
     labelKey: 'patientDetail.eventTypes.prescription',
-    colorClass: 'border-orange-400',
-    dotClass: 'bg-orange-100 text-orange-600',
+    colorClass: 'border-orange-400 dark:border-state-warning-fg/50',
+    dotClass: 'bg-orange-100 dark:bg-state-warning-bg text-orange-600 dark:text-state-warning-fg',
     icon: <BookOpen className="w-4 h-4" />,
   },
 };
@@ -137,7 +137,7 @@ export default function PatientDetailPage() {
             <CardTitle className="text-foreground">{patient.name}</CardTitle>
           </div>
           {podeVerProntuario && (
-            <Button asChild size="sm" className="w-full bg-primary hover:bg-blue-700 sm:w-auto">
+            <Button asChild size="sm" className="w-full bg-primary hover:bg-blue-700 dark:hover:bg-primary/85 sm:w-auto">
               <Link href={`/medical-records?patient=${id}`}>
                 <FileText className="w-4 h-4 mr-1" /> {t('patientDetail.recordsButton')}
               </Link>
@@ -194,7 +194,7 @@ export default function PatientDetailPage() {
                       >
                         {meta.icon}
                       </div>
-                      {idx < sortedEvents.length - 1 && <div className="w-px flex-1 bg-slate-200 my-1" />}
+                      {idx < sortedEvents.length - 1 && <div className="w-px flex-1 bg-slate-200 dark:bg-secondary my-1" />}
                     </div>
                     <div className="pb-4 flex-1 pt-1">
                       <div className="flex items-start justify-between gap-2">

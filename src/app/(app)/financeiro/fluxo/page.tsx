@@ -96,7 +96,7 @@ export default function FluxoCaixaPage() {
       {header}
 
       {data && data.summary.negative_days > 0 && data.summary.first_negative_day && (
-        <div className="flex items-center gap-2 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div className="flex items-center gap-2 rounded-md border border-red-300 dark:border-state-danger-fg/30 bg-red-50 dark:bg-state-danger-bg p-3 text-sm text-red-800 dark:text-state-danger-fg">
           <AlertTriangle className="size-4 shrink-0" />
           <span>
             {t('financeiroFluxo.negativeBalancePrefix')} <strong>{fmtDate(data.summary.first_negative_day)}</strong>
@@ -111,10 +111,10 @@ export default function FluxoCaixaPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t('financeiroFluxo.expectedInflows', { days })}
             </CardTitle>
-            <TrendingUp className="size-4 text-green-600" />
+            <TrendingUp className="size-4 text-green-600 dark:text-state-success-fg" />
           </CardHeader>
           <CardContent>
-            {loading ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-green-600">{fmt(data?.summary.total_inflows)}</p>}
+            {loading ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-green-600 dark:text-state-success-fg">{fmt(data?.summary.total_inflows)}</p>}
           </CardContent>
         </Card>
         <Card>
@@ -122,22 +122,22 @@ export default function FluxoCaixaPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t('financeiroFluxo.expectedOutflows', { days })}
             </CardTitle>
-            <TrendingDown className="size-4 text-red-600" />
+            <TrendingDown className="size-4 text-red-600 dark:text-state-danger-fg" />
           </CardHeader>
           <CardContent>
-            {loading ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-red-600">{fmt(data?.summary.total_outflows)}</p>}
+            {loading ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-red-600 dark:text-state-danger-fg">{fmt(data?.summary.total_outflows)}</p>}
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">{t('financeiroFluxo.projectedBalance')}</CardTitle>
-            <Wallet className={cn('size-4', (data?.summary.final_balance ?? 0) >= 0 ? 'text-green-600' : 'text-red-600')} />
+            <Wallet className={cn('size-4', (data?.summary.final_balance ?? 0) >= 0 ? 'text-green-600 dark:text-state-success-fg' : 'text-red-600 dark:text-state-danger-fg')} />
           </CardHeader>
           <CardContent>
             {loading ? (
               <Skeleton className="h-7 w-28" />
             ) : (
-              <p className={cn('text-2xl font-bold', (data?.summary.final_balance ?? 0) >= 0 ? 'text-green-600' : 'text-red-600')}>
+              <p className={cn('text-2xl font-bold', (data?.summary.final_balance ?? 0) >= 0 ? 'text-green-600 dark:text-state-success-fg' : 'text-red-600 dark:text-state-danger-fg')}>
                 {fmt(data?.summary.final_balance)}
               </p>
             )}
@@ -189,19 +189,19 @@ export default function FluxoCaixaPage() {
                   </TableHeader>
                   <TableBody>
                     {movementDays.map((d) => (
-                      <TableRow key={d.date} className={cn(d.cumulative_balance < 0 && 'bg-red-50')}>
+                      <TableRow key={d.date} className={cn(d.cumulative_balance < 0 && 'bg-red-50 dark:bg-state-danger-bg')}>
                         <TableCell className="border border-border px-3 py-2.5 text-muted-foreground">{fmtDate(d.date)}</TableCell>
-                        <TableCell className="border border-border px-3 py-2.5 text-right tabular-nums text-green-700">
+                        <TableCell className="border border-border px-3 py-2.5 text-right tabular-nums text-green-700 dark:text-state-success-fg">
                           {d.inflow > 0 ? fmt(d.inflow) : '—'}
                         </TableCell>
-                        <TableCell className="border border-border px-3 py-2.5 text-right tabular-nums text-red-700">
+                        <TableCell className="border border-border px-3 py-2.5 text-right tabular-nums text-red-700 dark:text-state-danger-fg">
                           {d.outflow > 0 ? fmt(d.outflow) : '—'}
                         </TableCell>
                         <TableCell className="border border-border px-3 py-2.5 text-right tabular-nums text-muted-foreground">{fmt(d.net)}</TableCell>
                         <TableCell
                           className={cn(
                             'border border-border px-3 py-2.5 text-right font-medium tabular-nums',
-                            d.cumulative_balance < 0 ? 'text-red-700' : 'text-foreground',
+                            d.cumulative_balance < 0 ? 'text-red-700 dark:text-state-danger-fg' : 'text-foreground',
                           )}
                         >
                           {fmt(d.cumulative_balance)}
@@ -219,17 +219,17 @@ export default function FluxoCaixaPage() {
                 {movementDays.map((d) => (
                   <div
                     key={d.date}
-                    className={cn('rounded-lg border border-border p-3', d.cumulative_balance < 0 && 'bg-red-50')}
+                    className={cn('rounded-lg border border-border p-3', d.cumulative_balance < 0 && 'bg-red-50 dark:bg-state-danger-bg')}
                   >
                     <p className="text-sm font-medium text-foreground">{fmtDate(d.date)}</p>
                     <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-sm">
                       <div>
                         <p className="text-xs text-muted-foreground">{t('financeiroFluxo.columnInflows')}</p>
-                        <p className="tabular-nums text-green-700">{d.inflow > 0 ? fmt(d.inflow) : '—'}</p>
+                        <p className="tabular-nums text-green-700 dark:text-state-success-fg">{d.inflow > 0 ? fmt(d.inflow) : '—'}</p>
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground">{t('financeiroFluxo.columnOutflows')}</p>
-                        <p className="tabular-nums text-red-700">{d.outflow > 0 ? fmt(d.outflow) : '—'}</p>
+                        <p className="tabular-nums text-red-700 dark:text-state-danger-fg">{d.outflow > 0 ? fmt(d.outflow) : '—'}</p>
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground">{t('financeiroFluxo.columnNet')}</p>
@@ -237,7 +237,7 @@ export default function FluxoCaixaPage() {
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground">{t('financeiroFluxo.columnCumulativeBalance')}</p>
-                        <p className={cn('font-medium tabular-nums', d.cumulative_balance < 0 ? 'text-red-700' : 'text-foreground')}>
+                        <p className={cn('font-medium tabular-nums', d.cumulative_balance < 0 ? 'text-red-700 dark:text-state-danger-fg' : 'text-foreground')}>
                           {fmt(d.cumulative_balance)}
                         </p>
                       </div>

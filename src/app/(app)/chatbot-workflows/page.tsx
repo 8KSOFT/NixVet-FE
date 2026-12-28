@@ -251,7 +251,7 @@ function ChatbotWorkflowsPageContent() {
             <div>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-                <Table className="min-w-full border-collapse bg-white text-sm">
+                <Table className="min-w-full border-collapse bg-card text-sm">
                   <TableHeader>
                     <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('chatbotWorkflows.list.table.name')}</TableHead>

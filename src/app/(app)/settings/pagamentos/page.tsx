@@ -89,7 +89,7 @@ export default function PagamentosSettingsPage() {
             <>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsPagamentos.methodColumn')}</TableHead>

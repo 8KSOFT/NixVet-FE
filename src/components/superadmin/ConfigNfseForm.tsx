@@ -110,7 +110,7 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
   return (
     <div className="space-y-6">
       {config.origem === 'ambiente' ? (
-        <div className="flex gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+        <div className="flex gap-2 rounded-md border border-amber-200 dark:border-state-warning-fg/30 bg-amber-50 dark:bg-state-warning-bg p-3 text-sm text-amber-800 dark:text-state-warning-fg">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <p>{t('superadminNfse.originEnv')}</p>
         </div>
@@ -118,7 +118,7 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
         atualizadoEm && <p className="text-xs text-muted-foreground">{t('superadminNfse.updatedAt', { date: atualizadoEm })}</p>
       )}
       {!config.aliquotas && (
-        <div className="flex gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        <div className="flex gap-2 rounded-md border border-red-200 dark:border-state-danger-fg/30 bg-red-50 dark:bg-state-danger-bg p-3 text-sm text-red-700 dark:text-state-danger-fg">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <p>{t('superadminNfse.noIss')}</p>
         </div>
@@ -176,7 +176,7 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
                       %
                     </span>
                   </div>
-                  {erro && <p className="text-xs text-red-600">{t('superadminNfse.invalidRate')}</p>}
+                  {erro && <p className="text-xs text-red-600 dark:text-state-danger-fg">{t('superadminNfse.invalidRate')}</p>}
                 </div>
               );
             })}
@@ -219,13 +219,13 @@ export function ConfigNfseForm({ config }: { config: ConfigNfse }) {
           {resultado && (
             <div className="space-y-2 border-t pt-3">
               <p className="flex items-center gap-1.5 text-sm text-foreground">
-                <CheckCircle2 className="size-4 text-green-600" />
+                <CheckCircle2 className="size-4 text-green-600 dark:text-state-success-fg" />
                 {t('superadminNfse.result', { updated: resultado.atualizadas, total: resultado.total })}
               </p>
               {resultado.falhas.length > 0 && (
                 <ul className="space-y-1.5">
                   {resultado.falhas.map((f) => (
-                    <li key={f.tenantId} className="rounded-md bg-red-50 px-3 py-2 text-xs text-red-700">
+                    <li key={f.tenantId} className="rounded-md bg-red-50 dark:bg-state-danger-bg px-3 py-2 text-xs text-red-700 dark:text-state-danger-fg">
                       <span className="font-medium">{f.clinica}</span>: {f.motivo}
                     </li>
                   ))}

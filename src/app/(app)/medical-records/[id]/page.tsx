@@ -350,7 +350,7 @@ export default function MedicalRecordDetailPage() {
     <div className="space-y-4 pb-24 sm:pb-4">
       {/* Banner de internação ativa (2.2) */}
       {activeHosp && (
-        <div className="flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-800 sm:px-4 sm:py-3 sm:text-sm">
+        <div className="flex items-center gap-2 rounded-lg border border-amber-300 dark:border-state-warning-fg/30 bg-amber-50 dark:bg-state-warning-bg px-3 py-2 text-xs text-amber-800 dark:text-state-warning-fg sm:px-4 sm:py-3 sm:text-sm">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span className="min-w-0 flex-1 truncate">{t('medicalRecordDetail.banner.message')}</span>
           <Link href={`/internacoes/${activeHosp.id}`} className="shrink-0 whitespace-nowrap font-medium underline">
@@ -370,7 +370,7 @@ export default function MedicalRecordDetailPage() {
       {/* Header — card de identidade da ficha: ícone de documento (não a foto
           do pet, que já é o protagonista do cabeçalho do Prontuário), nome +
           badge de status, pills de metadados com ícone, ações à direita. */}
-      <div className="rounded-2xl border border-wa-line bg-white p-4.5 sm:p-6.5">
+      <div className="rounded-2xl border border-wa-line bg-card p-4.5 sm:p-6.5">
         <div className="flex flex-wrap items-start justify-between gap-3.5">
           <div className="flex min-w-0 items-center gap-2.75 sm:items-start sm:gap-3">
             <div className="flex size-9.5 shrink-0 items-center justify-center rounded-[11px] bg-wa-brand-50 sm:size-10.5">
@@ -454,7 +454,7 @@ export default function MedicalRecordDetailPage() {
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="flex w-full items-center justify-between gap-2 rounded-xl border border-wa-line bg-white px-4 py-3"
+                className="flex w-full items-center justify-between gap-2 rounded-xl border border-wa-line bg-card px-4 py-3"
               >
                 <span className="flex items-center gap-2 text-[13.5px] font-bold text-wa-ink">
                   <activeTabMeta.icon className="size-4 shrink-0 text-wa-brand-600" />
@@ -478,7 +478,7 @@ export default function MedicalRecordDetailPage() {
           {/* Motivo da consulta */}
           <div>
             <SectionEyebrow>{t('medicalRecordDetail.sections.chiefComplaint.title')}</SectionEyebrow>
-            <div className="rounded-2xl border border-wa-line bg-white p-4.5 sm:p-6">
+            <div className="rounded-2xl border border-wa-line bg-card p-4.5 sm:p-6">
               <div className="space-y-4">
                 <div className="space-y-1.5">
                   <Label>{t('medicalRecordDetail.sections.chiefComplaint.label')}</Label>
@@ -516,7 +516,7 @@ export default function MedicalRecordDetailPage() {
               estruturados, colapsável (2.4) */}
           <div>
             <SectionEyebrow>{t('medicalRecordDetail.sections.physicalExam.title')}</SectionEyebrow>
-            <div className="overflow-hidden rounded-2xl border border-wa-line bg-white">
+            <div className="overflow-hidden rounded-2xl border border-wa-line bg-card">
               <button
                 type="button"
                 onClick={() => setExamOpen(o => !o)}
@@ -565,11 +565,11 @@ export default function MedicalRecordDetailPage() {
           {/* Avaliação — diagnóstico presuntivo em destaque: é a conclusão clínica da ficha */}
           <div>
             <SectionEyebrow>{t('medicalRecordDetail.sections.assessment.title')}</SectionEyebrow>
-            <div className="rounded-2xl border-[1.5px] border-wa-brand-100 bg-linear-to-b from-wa-brand-50 to-white p-4.5 sm:p-6">
+            <div className="rounded-2xl border-[1.5px] border-wa-brand-100 bg-linear-to-b from-wa-brand-50 to-card p-4.5 sm:p-6">
               <Label className="mb-2 flex items-center gap-1.75 text-wa-brand-700">
                 <AlertCircle className="size-3.75 shrink-0" /> {t('medicalRecordDetail.sections.assessment.diagnosisLabel')}
               </Label>
-              <Textarea rows={2} className="bg-white" value={form.diagnosis} onChange={e => setForm(p => ({ ...p, diagnosis: e.target.value }))} disabled={isClosed} />
+              <Textarea rows={2} className="bg-card" value={form.diagnosis} onChange={e => setForm(p => ({ ...p, diagnosis: e.target.value }))} disabled={isClosed} />
             </div>
           </div>
 
@@ -578,7 +578,7 @@ export default function MedicalRecordDetailPage() {
           <div>
             <SectionEyebrow>{t('medicalRecordDetail.sections.additional.title')}</SectionEyebrow>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-              <div className="rounded-2xl border border-dashed border-wa-line bg-[#fbfcfb] p-4.5 sm:p-5">
+              <div className="rounded-2xl border border-dashed border-wa-line bg-[#fbfcfb] dark:bg-muted p-4.5 sm:p-5">
                 <div className="mb-2 flex items-center gap-1.25">
                   <Label className="mb-0 flex items-center gap-1.25 font-semibold text-wa-ink-2">
                     <Info className="size-3.25 shrink-0 text-wa-ink-3" /> {t('medicalRecordDetail.sections.additional.teamNotesLabel')}
@@ -594,14 +594,14 @@ export default function MedicalRecordDetailPage() {
                     </Tooltip>
                   </TooltipProvider>
                 </div>
-                <Textarea rows={3} className="bg-white" value={form.team_notes} onChange={e => setForm(p => ({ ...p, team_notes: e.target.value }))} disabled={isClosed} placeholder={t('medicalRecordDetail.sections.additional.teamNotesPlaceholder')} />
+                <Textarea rows={3} className="bg-card" value={form.team_notes} onChange={e => setForm(p => ({ ...p, team_notes: e.target.value }))} disabled={isClosed} placeholder={t('medicalRecordDetail.sections.additional.teamNotesPlaceholder')} />
               </div>
 
-              <div className="rounded-2xl border border-dashed border-wa-line bg-[#fbfcfb] p-4.5 sm:p-5">
+              <div className="rounded-2xl border border-dashed border-wa-line bg-[#fbfcfb] dark:bg-muted p-4.5 sm:p-5">
                 <Label className="mb-2 flex items-center gap-1.25 font-semibold text-wa-ink-2">
                   <MessageCircle className="size-3.25 shrink-0 text-wa-ink-3" /> {t('medicalRecordDetail.sections.additional.ownerObservationsLabel')}
                 </Label>
-                <Textarea rows={3} className="bg-white" value={form.observations} onChange={e => setForm(p => ({ ...p, observations: e.target.value }))} disabled={isClosed} />
+                <Textarea rows={3} className="bg-card" value={form.observations} onChange={e => setForm(p => ({ ...p, observations: e.target.value }))} disabled={isClosed} />
               </div>
             </div>
           </div>
@@ -850,7 +850,7 @@ export default function MedicalRecordDetailPage() {
           colada acima da faixa reservada pro SetupChecklistWidget (68px),
           pra não sobrepor nem ficar sobreposta por ele. */}
       {!isClosed && (
-        <div className="fixed inset-x-0 bottom-17 max-md:[.has-action-bar_&]:bottom-[calc(4rem+env(safe-area-inset-bottom))] max-sm:[.has-action-bar.has-config-bar_&]:bottom-[calc(8.25rem+env(safe-area-inset-bottom))] z-30 flex gap-2.5 border-t border-wa-line bg-white p-3 sm:hidden">
+        <div className="fixed inset-x-0 bottom-17 max-md:[.has-action-bar_&]:bottom-[calc(4rem+env(safe-area-inset-bottom))] max-sm:[.has-action-bar.has-config-bar_&]:bottom-[calc(8.25rem+env(safe-area-inset-bottom))] z-30 flex gap-2.5 border-t border-wa-line bg-card p-3 sm:hidden">
           <Button
             onClick={handleClose}
             disabled={saving}
@@ -962,7 +962,7 @@ export default function MedicalRecordDetailPage() {
                   <Input className="flex-1" placeholder={t('medicalRecordDetail.prescriptionModal.medicationNamePlaceholder')} value={m.name} onChange={e => updateMed(i, { name: e.target.value })} />
                   {presForm.medications.length > 1 && (
                     <Button type="button" variant="ghost" size="sm" onClick={() => removeMed(i)}>
-                      <Trash2 className="h-4 w-4 text-red-500" />
+                      <Trash2 className="h-4 w-4 text-red-500 dark:text-state-danger-fg" />
                     </Button>
                   )}
                 </div>

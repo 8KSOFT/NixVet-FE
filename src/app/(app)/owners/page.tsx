@@ -354,7 +354,7 @@ export default function OwnersPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mb-8">
         <h1 className="text-2xl font-bold flex items-center gap-2">{t('owners.title')}</h1>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-md border border-border-strong bg-white p-0.5">
+          <div className="flex rounded-md border border-border-strong bg-card p-0.5">
             <Button
               variant="ghost"
               size="sm"
@@ -372,7 +372,7 @@ export default function OwnersPage() {
               size="sm"
               aria-pressed={somentePendentes}
               title={t('owners.pendingHint')}
-              className={somentePendentes ? 'bg-amber-100 font-semibold text-amber-900' : 'text-muted-foreground'}
+              className={somentePendentes ? 'bg-amber-100 dark:bg-state-warning-bg font-semibold text-amber-900 dark:text-state-warning-fg' : 'text-muted-foreground'}
               onClick={() => {
                 // Volta para a primeira página: a página 3 da lista completa
                 // quase nunca existe na lista filtrada, e cairia em "vazio".
@@ -390,18 +390,18 @@ export default function OwnersPage() {
       </div>
 
       {loading ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center">
           <Loader2 className="mx-auto h-6 w-6 animate-spin text-muted-foreground" />
         </div>
       ) : tutors.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {somentePendentes ? t('owners.pendingEmpty') : t('owners.empty')}
         </div>
       ) : (
         <>
           {/* Desktop / tablet: tabela */}
           <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('owners.table.name')}</TableHead>
@@ -438,7 +438,7 @@ export default function OwnersPage() {
                         <ProfilePhoto url={tutor.photo_url} name={tutor.name} className="size-8" />
                         <span>{tutor.name}</span>
                         {tutor.incomplete_profile && (
-                          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
+                          <span className="rounded-full bg-amber-100 dark:bg-state-warning-bg px-2 py-0.5 text-xs font-medium text-amber-900 dark:text-state-warning-fg">
                             {t('owners.pendingBadge')}
                           </span>
                         )}
@@ -507,7 +507,7 @@ export default function OwnersPage() {
               return (
               <div
                 key={tutor.id}
-                className="cursor-pointer rounded-lg border border-border-strong bg-white p-4"
+                className="cursor-pointer rounded-lg border border-border-strong bg-card p-4"
                 onClick={() => togglePets(tutor.id)}
                 aria-expanded={expanded}
               >
@@ -515,7 +515,7 @@ export default function OwnersPage() {
                   <ProfilePhoto url={tutor.photo_url} name={tutor.name} className="size-9 shrink-0" />
                   <p className="truncate font-medium">{tutor.name}</p>
                   {tutor.incomplete_profile && (
-                    <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
+                    <span className="shrink-0 rounded-full bg-amber-100 dark:bg-state-warning-bg px-2 py-0.5 text-xs font-medium text-amber-900 dark:text-state-warning-fg">
                       {t('owners.pendingBadge')}
                     </span>
                   )}

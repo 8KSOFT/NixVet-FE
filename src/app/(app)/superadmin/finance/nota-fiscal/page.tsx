@@ -47,7 +47,7 @@ export default function SuperadminNotaFiscalPage() {
         </div>
       ) : isError || !config ? (
         <div className="space-y-2">
-          <p className="text-sm text-red-600">{t('superadminNfse.loadError')}</p>
+          <p className="text-sm text-red-600 dark:text-state-danger-fg">{t('superadminNfse.loadError')}</p>
           <Button size="sm" variant="outline" onClick={() => refetch()}>
             {t('superadminNfse.retry')}
           </Button>

@@ -49,19 +49,19 @@ const timelineTypeMeta: Record<
   { dotClass: string; icon: React.ReactNode }
 > = {
   medical_record: {
-    dotClass: "bg-blue-100 text-primary",
+    dotClass: "bg-blue-100 dark:bg-state-info-bg text-primary",
     icon: <FileText className="w-3.5 h-3.5" />,
   },
   vaccine: {
-    dotClass: "bg-green-100 text-green-600",
+    dotClass: "bg-green-100 dark:bg-state-success-bg text-green-600 dark:text-state-success-fg",
     icon: <FlaskConical className="w-3.5 h-3.5" />,
   },
   exam_request: {
-    dotClass: "bg-purple-100 text-purple-600",
+    dotClass: "bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-200",
     icon: <ClipboardList className="w-3.5 h-3.5" />,
   },
   prescription: {
-    dotClass: "bg-orange-100 text-orange-600",
+    dotClass: "bg-orange-100 dark:bg-state-warning-bg text-orange-600 dark:text-state-warning-fg",
     icon: <BookOpen className="w-3.5 h-3.5" />,
   },
 };
@@ -247,7 +247,7 @@ function PetPolaroid({ url, name }: { url?: string | null; name: string }) {
         onClick={openZoom}
         aria-label={t("prontuario.zoomPhotoAria", { name })}
         className={cn(
-          "relative block w-full rotate-5 cursor-zoom-in rounded-[6px] bg-white p-1.5 pb-2.5 shadow-[0_12px_24px_-6px_rgba(0,0,0,0.35)] transition-transform duration-300 sm:rotate-4 sm:p-2.25 sm:pb-3.5 sm:shadow-[0_16px_34px_-8px_rgba(0,0,0,0.35)]",
+          "tema-claro relative block w-full rotate-5 cursor-zoom-in rounded-[6px] bg-white p-1.5 pb-2.5 shadow-[0_12px_24px_-6px_rgba(0,0,0,0.35)] transition-transform duration-300 sm:rotate-4 sm:p-2.25 sm:pb-3.5 sm:shadow-[0_16px_34px_-8px_rgba(0,0,0,0.35)]",
           JUICY_EASE,
           "group-hover:-translate-y-1 group-hover:rotate-2 sm:group-hover:rotate-1",
           origin && "invisible",
@@ -285,7 +285,7 @@ function PetPolaroid({ url, name }: { url?: string | null; name: string }) {
               onClick={closeZoom}
             >
               <div
-                className="fixed rounded-[6px] bg-white p-1.5 pb-2.5 shadow-2xl transition-transform duration-300 ease-out sm:p-2.25 sm:pb-3.5"
+                className="tema-claro fixed rounded-[6px] bg-white p-1.5 pb-2.5 shadow-2xl transition-transform duration-300 ease-out sm:p-2.25 sm:pb-3.5"
                 style={{
                   top: origin.y,
                   left: origin.x,
@@ -447,7 +447,7 @@ function ProntuarioDetailContent() {
           não corta overflow de propósito, só o banner interno corta (pro
           clipe poder "vazar" pra cima sem cortar a textura/círculo decorativo). */}
       <div className="relative mb-6">
-        <div className="relative overflow-hidden rounded-[20px] bg-linear-to-br from-wa-brand-700 via-wa-brand-600 to-[#0d9d68] px-4.5 pt-5 pb-5.5 text-white sm:rounded-[22px] sm:px-8 sm:py-5.5">
+        <div className="relative overflow-hidden rounded-[20px] bg-linear-to-br from-wa-brand-700 via-wa-brand-600 to-[#0d9d68] dark:from-shell dark:via-shell dark:to-[#0f6b4c] px-4.5 pt-5 pb-5.5 text-white sm:rounded-[22px] sm:px-8 sm:py-5.5">
           <div
             className="pointer-events-none absolute inset-0 opacity-60"
             style={{
@@ -534,7 +534,7 @@ function ProntuarioDetailContent() {
               </div>
 
               {sortedRecords.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-border bg-white py-10 text-center text-sm text-muted-foreground">
+                <div className="rounded-xl border border-dashed border-border bg-card py-10 text-center text-sm text-muted-foreground">
                   {t("prontuario.overview.emptyRecordsPrefix")} <strong>{t("prontuario.newRecord")}</strong>{" "}
                   {t("prontuario.overview.emptyRecordsSuffix")}
                 </div>
@@ -545,7 +545,7 @@ function ProntuarioDetailContent() {
                       key={r.id}
                       type="button"
                       onClick={() => router.push(`/medical-records/${r.id}?patient=${patientId}`)}
-                      className="group flex w-full flex-col gap-1.5 rounded-lg border border-border bg-white px-4 py-3 text-left transition hover:border-primary/50 hover:shadow-sm sm:flex-row sm:items-center sm:gap-3"
+                      className="group flex w-full flex-col gap-1.5 rounded-lg border border-border bg-card px-4 py-3 text-left transition hover:border-primary/50 hover:shadow-sm sm:flex-row sm:items-center sm:gap-3"
                     >
                       {/* Mobile: data + status no topo do card (ficha empilhada). */}
                       <div className="flex items-center justify-between gap-2 sm:hidden">
@@ -553,9 +553,9 @@ function ProntuarioDetailContent() {
                           {dayjs(r.record_date).format("DD/MM/YYYY")}
                         </span>
                         {r.status === "closed" ? (
-                          <Badge className="bg-green-500 text-white">{t("prontuario.overview.statusClosed")}</Badge>
+                          <Badge className="bg-green-500 text-white dark:bg-state-success-bg dark:text-state-success-fg">{t("prontuario.overview.statusClosed")}</Badge>
                         ) : (
-                          <Badge className="bg-primary text-white">{t("prontuario.overview.statusOpen")}</Badge>
+                          <Badge className="bg-primary text-primary-foreground">{t("prontuario.overview.statusOpen")}</Badge>
                         )}
                       </div>
 
@@ -574,9 +574,9 @@ function ProntuarioDetailContent() {
                       {/* Desktop: status + seta, alinhados à direita. */}
                       <div className="hidden shrink-0 items-center gap-2 sm:ml-auto sm:flex sm:justify-end">
                         {r.status === "closed" ? (
-                          <Badge className="bg-green-500 text-white">{t("prontuario.overview.statusClosed")}</Badge>
+                          <Badge className="bg-green-500 text-white dark:bg-state-success-bg dark:text-state-success-fg">{t("prontuario.overview.statusClosed")}</Badge>
                         ) : (
-                          <Badge className="bg-primary text-white">{t("prontuario.overview.statusOpen")}</Badge>
+                          <Badge className="bg-primary text-primary-foreground">{t("prontuario.overview.statusOpen")}</Badge>
                         )}
                         <ChevronRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
                       </div>
@@ -592,7 +592,7 @@ function ProntuarioDetailContent() {
                 <Clock className="h-4 w-4 text-primary" />
                 <h2 className="text-sm font-bold text-foreground">{t("prontuario.overview.timelineTitle")}</h2>
               </div>
-              <div className="rounded-xl border border-border bg-white p-4">
+              <div className="rounded-xl border border-border bg-card p-4">
                 {sortedEvents.length === 0 ? (
                   <p className="text-sm text-muted-foreground">{t("prontuario.overview.noEvents")}</p>
                 ) : (
@@ -622,7 +622,7 @@ function ProntuarioDetailContent() {
                               {meta.icon}
                             </div>
                             {idx < sortedEvents.length - 1 && (
-                              <div className="my-1 w-px flex-1 bg-slate-200" />
+                              <div className="my-1 w-px flex-1 bg-slate-200 dark:bg-secondary" />
                             )}
                           </div>
                           <div className="flex flex-1 items-start justify-between gap-2 pb-4 pt-0.5">
@@ -674,7 +674,7 @@ function ProntuarioDetailContent() {
             </span>
           </div>
           {sortedVaccineHistory.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border bg-white py-10 text-center text-sm text-muted-foreground">
+            <div className="rounded-xl border border-dashed border-border bg-card py-10 text-center text-sm text-muted-foreground">
               {t("prontuario.vaccines.empty")}
             </div>
           ) : (
@@ -684,14 +684,14 @@ function ProntuarioDetailContent() {
                 return (
                   <div
                     key={v.id}
-                    className="flex flex-col gap-2 rounded-lg border border-border bg-white px-4 py-3 sm:flex-row sm:items-center sm:gap-3"
+                    className="flex flex-col gap-2 rounded-lg border border-border bg-card px-4 py-3 sm:flex-row sm:items-center sm:gap-3"
                   >
                     <span className="text-sm font-medium text-foreground sm:flex-1">{v.vaccine_name}</span>
                     <span className="text-xs text-muted-foreground">
                       {t("prontuario.vaccines.appliedOn", { date: dayjs(v.application_date).format("DD/MM/YYYY") })}
                     </span>
                     {v.next_due_date && (
-                      <Badge variant={isUpcoming ? "success" : "secondary"} className={isUpcoming ? "bg-primary text-white" : undefined}>
+                      <Badge variant={isUpcoming ? "success" : "secondary"} className={isUpcoming ? "bg-primary text-primary-foreground" : undefined}>
                         {t("prontuario.vaccines.nextDose", { date: dayjs(v.next_due_date).format("DD/MM/YYYY") })}
                       </Badge>
                     )}
@@ -711,7 +711,7 @@ function ProntuarioDetailContent() {
             </span>
           </div>
           {patientFollowups.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border bg-white py-10 text-center text-sm text-muted-foreground">
+            <div className="rounded-xl border border-dashed border-border bg-card py-10 text-center text-sm text-muted-foreground">
               {t("prontuario.followups.empty")}
             </div>
           ) : (
@@ -719,7 +719,7 @@ function ProntuarioDetailContent() {
               {patientFollowups.map((f) => (
                 <div
                   key={f.id}
-                  className="flex flex-col gap-2 rounded-lg border border-border bg-white px-4 py-3 sm:flex-row sm:items-center sm:gap-3"
+                  className="flex flex-col gap-2 rounded-lg border border-border bg-card px-4 py-3 sm:flex-row sm:items-center sm:gap-3"
                 >
                   <span className="text-sm text-foreground sm:flex-1">
                     {t("prontuario.followups.expectedReturn", {
@@ -746,7 +746,7 @@ function ProntuarioDetailContent() {
         type="button"
         onClick={handleNovaFicha}
         disabled={creating}
-        className="fixed right-5 bottom-20 max-md:[.has-action-bar_&]:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-sm:[.has-action-bar.has-config-bar_&]:bottom-[calc(9.25rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-1.75 rounded-full bg-wa-brand-600 px-5 py-3.25 text-[13.5px] font-bold text-white shadow-[0_8px_20px_rgba(18,179,127,0.35)] transition-colors hover:bg-wa-brand-700 disabled:opacity-60 sm:hidden"
+        className="fixed right-5 bottom-20 max-md:[.has-action-bar_&]:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-sm:[.has-action-bar.has-config-bar_&]:bottom-[calc(9.25rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-1.75 rounded-full bg-wa-brand-600 px-5 py-3.25 text-[13.5px] font-bold text-primary-foreground shadow-[0_8px_20px_rgba(18,179,127,0.35)] transition-colors hover:bg-wa-brand-700 disabled:opacity-60 sm:hidden"
       >
         {creating ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
         {t("prontuario.newRecord")}

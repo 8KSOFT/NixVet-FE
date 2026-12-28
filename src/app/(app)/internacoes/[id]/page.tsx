@@ -100,9 +100,9 @@ function ResumoTab({ h, canSee }: { h: Hospitalization; canSee: boolean }) {
 }
 
 const SEVERITY_STYLES: Record<string, string> = {
-  stable: 'bg-green-100 text-green-700 border border-green-200',
-  attention: 'bg-yellow-100 text-yellow-700 border border-yellow-200',
-  critical: 'bg-red-100 text-red-700 border border-red-200',
+  stable: 'bg-green-100 dark:bg-state-success-bg text-green-700 dark:text-state-success-fg border border-green-200 dark:border-state-success-fg/30',
+  attention: 'bg-yellow-100 dark:bg-state-warning-bg text-yellow-700 dark:text-state-warning-fg border border-yellow-200 dark:border-state-warning-fg/30',
+  critical: 'bg-red-100 dark:bg-state-danger-bg text-red-700 dark:text-state-danger-fg border border-red-200 dark:border-state-danger-fg/30',
 };
 
 function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; status: string }) {
@@ -174,8 +174,8 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
         <div className="grid gap-3 sm:grid-cols-3">
           {[
             { label: t('internacaoDetail.costs.totalGeneral'), value: summary.total_gross, color: 'text-foreground' },
-            { label: t('internacaoDetail.costs.coveredByPlan'), value: summary.plan_coverage, color: 'text-green-600' },
-            { label: t('internacaoDetail.costs.dueByGuardian'), value: summary.patient_responsibility, color: 'text-blue-600' },
+            { label: t('internacaoDetail.costs.coveredByPlan'), value: summary.plan_coverage, color: 'text-green-600 dark:text-state-success-fg' },
+            { label: t('internacaoDetail.costs.dueByGuardian'), value: summary.patient_responsibility, color: 'text-blue-600 dark:text-state-info-fg' },
           ].map(({ label, value, color }) => (
             <Card key={label}>
               <CardContent className="p-4">
@@ -232,7 +232,7 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
                     <TableCell className="text-right">{c.quantity}</TableCell>
                     <TableCell className="text-right tabular-nums">{fmt(Number(c.unit_price))}</TableCell>
                     <TableCell className="text-right tabular-nums font-medium">{fmt(Number(c.total_price))}</TableCell>
-                    <TableCell className="text-right tabular-nums text-green-600">
+                    <TableCell className="text-right tabular-nums text-green-600 dark:text-state-success-fg">
                       {c.covered_by_plan ? fmt(Number(c.plan_coverage_amount)) : '—'}
                     </TableCell>
                     <TableCell>
@@ -279,7 +279,7 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
                   {c.covered_by_plan && (
                     <div className="col-span-2">
                       <p className="text-xs text-muted-foreground">{t('internacaoDetail.costs.table.plan')}</p>
-                      <p className="tabular-nums text-green-600">{fmt(Number(c.plan_coverage_amount))}</p>
+                      <p className="tabular-nums text-green-600 dark:text-state-success-fg">{fmt(Number(c.plan_coverage_amount))}</p>
                     </div>
                   )}
                 </div>
@@ -661,9 +661,9 @@ function MedicacoesTab({ hospitalizationId }: { hospitalizationId: string }) {
                       {overdue.slice(0, 3).map((a) => (
                         <div
                           key={a.id}
-                          className="flex items-center justify-between rounded bg-red-50 px-3 py-1.5 text-sm"
+                          className="flex items-center justify-between rounded bg-red-50 dark:bg-state-danger-bg px-3 py-1.5 text-sm"
                         >
-                          <span className="text-red-700">{new Date(a.scheduled_datetime).toLocaleString('pt-BR')}</span>
+                          <span className="text-red-700 dark:text-state-danger-fg">{new Date(a.scheduled_datetime).toLocaleString('pt-BR')}</span>
                           <Button size="sm" variant="outline" className="h-6 text-xs" onClick={() => confirm(a.id)}>
                             <Check className="mr-1 size-3" />
                             {t('internacaoDetail.medications.confirm')}
@@ -833,7 +833,7 @@ function SbarTab({ hospitalizationId, status }: { hospitalizationId: string; sta
           reports.map((r) => {
             const open = expanded.has(r.id);
             return (
-              <div key={r.id} className="overflow-hidden rounded-lg border border-border bg-white">
+              <div key={r.id} className="overflow-hidden rounded-lg border border-border bg-card">
                 <button type="button" onClick={() => toggle(r.id)} className="flex w-full flex-wrap items-center gap-3 px-4 py-3 text-left hover:bg-muted">
                   <span className="text-sm font-medium">{new Date(r.report_date).toLocaleDateString('pt-BR')}</span>
                   {r.author?.name && <span className="text-sm text-muted-foreground">{r.author.name}</span>}
@@ -922,7 +922,7 @@ function VisitasTab({ hospitalizationId, status }: { hospitalizationId: string; 
         ) : (
           <div className="space-y-2">
             {visits.map((v) => (
-              <div key={v.id} className="rounded-lg border border-border bg-white px-4 py-3 text-sm">
+              <div key={v.id} className="rounded-lg border border-border bg-card px-4 py-3 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">{new Date(v.visited_at).toLocaleString('pt-BR')}</span>
                   {v.visitor_name && <span className="text-muted-foreground">· {v.visitor_name}</span>}

@@ -159,14 +159,14 @@ export default function ClinicTermsPage() {
           <Loader2 className="h-8 w-8 animate-spin text-muted-foreground/60" />
         </div>
       ) : terms.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('settingsClinicTerms.emptyState')}
         </div>
       ) : (
         <>
           {/* Desktop / tablet: tabela */}
           <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>
@@ -209,7 +209,7 @@ export default function ClinicTermsPage() {
                         <Button
                           size="sm"
                           variant="outline"
-                          className="text-red-500 border-red-300 hover:bg-red-50"
+                          className="text-red-500 dark:text-state-danger-fg border-red-300 dark:border-state-danger-fg/30 hover:bg-red-50 dark:hover:bg-state-danger-fg/20"
                           onClick={() => handleDelete(term.id)}
                         >
                           <Trash2 className="h-3 w-3" />
@@ -225,7 +225,7 @@ export default function ClinicTermsPage() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {terms.map((term) => (
-              <div key={term.id} className="rounded-lg border border-border-strong bg-white p-4">
+              <div key={term.id} className="rounded-lg border border-border-strong bg-card p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{term.name}</p>
@@ -250,7 +250,7 @@ export default function ClinicTermsPage() {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-red-500 border-red-300 hover:bg-red-50"
+                    className="text-red-500 dark:text-state-danger-fg border-red-300 dark:border-state-danger-fg/30 hover:bg-red-50 dark:hover:bg-state-danger-fg/20"
                     onClick={() => handleDelete(term.id)}
                   >
                     <Trash2 className="h-3 w-3" />

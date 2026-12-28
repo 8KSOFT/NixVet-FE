@@ -111,7 +111,7 @@ export default function AppointmentTypesPage() {
             <div>
             {/* Desktop / tablet: tabela */}
             <div className="hidden overflow-x-auto md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('settingsAppointmentTypes.colName')}</TableHead>
@@ -148,7 +148,7 @@ export default function AppointmentTypesPage() {
                         </Button>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+                            <Button variant="outline" size="sm" className="text-red-600 dark:text-state-danger-fg hover:text-red-700 dark:hover:text-state-danger-fg">
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           </AlertDialogTrigger>
@@ -194,7 +194,7 @@ export default function AppointmentTypesPage() {
                       </Button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+                          <Button variant="outline" size="sm" className="text-red-600 dark:text-state-danger-fg hover:text-red-700 dark:hover:text-state-danger-fg">
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         </AlertDialogTrigger>
@@ -237,7 +237,7 @@ export default function AppointmentTypesPage() {
             <div>
               <Label htmlFor="name">{t('settingsAppointmentTypes.nameLabel')}</Label>
               <Input id="name" placeholder={t('settingsAppointmentTypes.namePlaceholder')} {...register('name', { required: true })} />
-              {errors.name && <p className="text-red-500 text-xs mt-1">{t('settingsAppointmentTypes.requiredField')}</p>}
+              {errors.name && <p className="text-red-500 dark:text-state-danger-fg text-xs mt-1">{t('settingsAppointmentTypes.requiredField')}</p>}
             </div>
             <div>
               <Label htmlFor="duration_minutes">{t('settingsAppointmentTypes.durationLabel')}</Label>
@@ -252,7 +252,7 @@ export default function AppointmentTypesPage() {
                 />
                 <span className="text-sm text-muted-foreground">{t('settingsAppointmentTypes.minutesUnit')}</span>
               </div>
-              {errors.duration_minutes && <p className="text-red-500 text-xs mt-1">{t('settingsAppointmentTypes.requiredField')}</p>}
+              {errors.duration_minutes && <p className="text-red-500 dark:text-state-danger-fg text-xs mt-1">{t('settingsAppointmentTypes.requiredField')}</p>}
             </div>
             <div>
               <Label htmlFor="color">{t('settingsAppointmentTypes.color')}</Label>

@@ -251,7 +251,7 @@ function PrescriptionPreview({
           cinza embaixo — fica com cara de folha de verdade, não de card
           solto. flex-col também deixa o rodapé (vias/QR/assinatura) grudado
           na base via mt-auto, em vez de flutuar logo depois do conteúdo. */}
-      <div className="flex flex-1 flex-col rounded-lg border border-border bg-white p-8 text-sm shadow-sm">
+      <div className="tema-claro flex flex-1 flex-col rounded-lg border border-border bg-white p-8 text-sm shadow-sm">
         {/* Cabeçalho */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -840,7 +840,7 @@ function PrescriptionsContent() {
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-8">
         <h1 className="text-2xl font-bold flex items-center gap-2">{t('prescriptions.title')}</h1>
-        <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/70 text-white sm:w-auto">
+        <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/70 text-primary-foreground sm:w-auto">
           <Plus className="w-4 h-4 mr-1" /> {t('prescriptions.newButton')}
         </Button>
       </div>
@@ -854,14 +854,14 @@ function PrescriptionsContent() {
         // havia prescrições.
         <EstadoErro error={listErrorObj} onRetry={() => refetchList()} mensagem={t('prescriptions.loadError')} />
       ) : prescriptions.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('prescriptions.empty')}
         </div>
       ) : (
         <div>
           {/* Desktop / tablet: tabela */}
           <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('prescriptions.table.date')}</TableHead>
@@ -964,7 +964,7 @@ function PrescriptionsContent() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {prescriptions.map((record) => (
-              <div key={record.id} className="rounded-lg border border-border-strong bg-white p-4">
+              <div key={record.id} className="rounded-lg border border-border-strong bg-card p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{getPatient(record)?.name ?? '—'}</p>
@@ -1364,7 +1364,7 @@ function PrescriptionsContent() {
                           onFocus={() => setActiveMedIndex(index)}
                         />
                         {activeMedIndex === index && bularioOptions.length > 0 && (
-                          <div className="absolute z-20 top-full left-0 right-0 bg-white border rounded-lg shadow-lg max-h-44 overflow-y-auto mt-1">
+                          <div className="absolute z-20 top-full left-0 right-0 bg-card border rounded-lg shadow-lg max-h-44 overflow-y-auto mt-1">
                             {searchingBulario ? (
                               <div className="px-4 py-3 text-sm text-muted-foreground flex items-center gap-2">
                                 <Loader2 className="w-3 h-3 animate-spin" /> {t('prescriptions.form.searchingBulario')}
@@ -1497,7 +1497,7 @@ function PrescriptionsContent() {
                         claro como os campos se relacionam. */}
                     <div className="space-y-2">
                       <Label className="text-xs text-muted-foreground">{t('prescriptions.form.dosageScheduleLabel')}</Label>
-                      <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-white p-3">
+                      <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-card p-3">
                         <Controller
                           control={control}
                           name={`medications.${index}.dosage`}
@@ -1786,7 +1786,7 @@ function PrescriptionsContent() {
                 const model = inferLegalModel(signatureStatus);
                 const modelInfo = LEGAL_MODEL_OPTIONS.find((o) => o.value === model);
                 return (
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-emerald-800">
+                  <div className="rounded-lg border border-emerald-200 dark:border-state-success-fg/30 bg-emerald-50 dark:bg-state-success-bg p-4 text-emerald-800 dark:text-state-success-fg">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-5 h-5" />
                       <span className="font-semibold">{t('prescriptions.dialog.signature.valid')}</span>
@@ -1802,7 +1802,7 @@ function PrescriptionsContent() {
                       </p>
                     )}
                     {signatureStatus.signed_at && (
-                      <p className="text-xs mt-1 text-emerald-700">
+                      <p className="text-xs mt-1 text-emerald-700 dark:text-state-success-fg">
                         {t('prescriptions.dialog.signature.signedAt', {
                           date: new Date(signatureStatus.signed_at).toLocaleString('pt-BR'),
                         })}
@@ -1814,7 +1814,10 @@ function PrescriptionsContent() {
 
               {signatureStatus.verification_url && (
                 <div className="flex flex-col items-center gap-2 rounded-lg border p-4">
-                  <QRCode value={signatureStatus.verification_url} size={160} />
+                  {/* A câmera precisa da margem branca em volta do código. */}
+                  <div className="rounded-md dark:bg-white dark:p-3">
+                    <QRCode value={signatureStatus.verification_url} size={160} />
+                  </div>
                   <p className="text-xs text-muted-foreground text-center break-all">
                     {signatureStatus.verification_url}
                   </p>
@@ -1913,7 +1916,7 @@ function PrescriptionsContent() {
               )}
             </div>
           ) : signatureStatus?.status === 'REVOKED' ? (
-            <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
+            <div className="rounded-lg border border-red-200 dark:border-state-danger-fg/30 bg-red-50 dark:bg-state-danger-bg p-4 text-red-700 dark:text-state-danger-fg">
               <div className="flex items-center gap-2">
                 <ShieldX className="w-5 h-5" />
                 <span className="font-semibold">{t('prescriptions.dialog.signature.revokedTitle')}</span>
@@ -1975,7 +1978,7 @@ function PrescriptionsContent() {
               )}
 
               {sipeagroMissing && (
-                <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
+                <div className="rounded-lg border border-amber-300 dark:border-state-warning-fg/30 bg-amber-50 dark:bg-state-warning-bg p-3 text-sm text-amber-800 dark:text-state-warning-fg">
                   {t('prescriptions.dialog.signature.sipeagroMissingText')}{' '}
                   <Link href="/profile" className="font-medium underline">
                     {t('prescriptions.dialog.signature.goToProfileLink')}

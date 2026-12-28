@@ -22,7 +22,7 @@ export function PagamentoEmAndamento({ url, abriu, confirmado, aoFechar }: Props
   return (
     <div className="flex flex-col items-center gap-4 text-center">
       {confirmado ? (
-        <CheckCircle2 className="size-10 text-green-500" aria-hidden />
+        <CheckCircle2 className="size-10 text-green-500 dark:text-state-success-fg" aria-hidden />
       ) : (
         <Loader2 className="size-10 animate-spin text-primary" aria-hidden />
       )}

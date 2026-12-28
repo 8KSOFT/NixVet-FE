@@ -238,7 +238,7 @@ function StatCard({
 }) {
   if (tone === 'result') {
     return (
-      <div className="flex flex-col gap-2.5 rounded-xl bg-wa-brand-600 px-5 py-4.5">
+      <div className="flex flex-col gap-2.5 rounded-xl bg-shell px-5 py-4.5">
         <div className="flex items-center justify-between">
           <span className="text-[13px] font-medium text-white/85">{label}</span>
           <div className="flex size-7.5 shrink-0 items-center justify-center rounded-lg bg-white/16">
@@ -250,7 +250,7 @@ function StatCard({
         ) : (
           <span className="text-[26px] font-bold text-white">{value}</span>
         )}
-        {delta && <span className="text-xs font-semibold text-wa-brand-100">{delta}</span>}
+        {delta && <span className="text-xs font-semibold text-wa-brand-100 dark:text-white/80">{delta}</span>}
       </div>
     );
   }
@@ -261,7 +261,7 @@ function StatCard({
     deltaTone === 'in' ? 'text-wa-in' : deltaTone === 'out' ? 'text-wa-out' : 'text-wa-ink-3';
 
   return (
-    <div className="flex flex-col gap-2.5 rounded-xl border border-wa-line bg-white px-5 py-4.5">
+    <div className="flex flex-col gap-2.5 rounded-xl border border-wa-line bg-card px-5 py-4.5">
       <div className="flex items-center justify-between">
         <span className="text-[13px] font-medium text-wa-ink-2">{label}</span>
         <div className={cn('flex size-7.5 shrink-0 items-center justify-center rounded-lg', chip)}>
@@ -295,7 +295,7 @@ function MiniStat({
   const chip = tone === 'in' ? 'bg-wa-in-bg' : tone === 'out' ? 'bg-wa-out-bg' : 'bg-wa-warn-bg';
   const iconColor = tone === 'in' ? 'text-wa-in' : tone === 'out' ? 'text-wa-out' : 'text-wa-warn';
   return (
-    <div className="flex w-37.5 shrink-0 flex-col gap-2 rounded-xl border border-wa-line bg-white px-3.5 py-3.25">
+    <div className="flex w-37.5 shrink-0 flex-col gap-2 rounded-xl border border-wa-line bg-card px-3.5 py-3.25">
       <div className="flex items-center justify-between">
         <span className="text-[11.5px] font-medium text-wa-ink-2">{label}</span>
         <div className={cn('flex size-6.5 shrink-0 items-center justify-center rounded-[7px]', chip)}>
@@ -662,8 +662,8 @@ export default function LancamentosPage() {
               className={cn(
                 'inline-flex shrink-0 items-center gap-1.75 rounded-wa border px-4 py-2.25 text-[13.5px] font-semibold transition-colors',
                 active
-                  ? 'border-wa-brand-600 bg-wa-brand-600 text-white'
-                  : 'border-wa-line bg-white text-wa-ink-2 hover:bg-wa-line-2',
+                  ? 'border-wa-brand-600 bg-wa-brand-600 text-primary-foreground'
+                  : 'border-wa-line bg-card text-wa-ink-2 hover:bg-wa-line-2',
               )}
             >
               <tab.icon className="size-3.75" />
@@ -672,7 +672,7 @@ export default function LancamentosPage() {
                 <span
                   className={cn(
                     'rounded-full px-1.75 py-0.25 text-[11.5px] font-bold',
-                    active ? 'bg-white/25 text-white' : 'bg-wa-line-2 text-wa-ink-2',
+                    active ? 'bg-white/25 text-primary-foreground' : 'bg-wa-line-2 text-wa-ink-2',
                   )}
                 >
                   {summary.pending_count}
@@ -685,7 +685,7 @@ export default function LancamentosPage() {
 
       {/* ── Busca (mobile) ── */}
       <div className="md:hidden">
-        <div className="flex items-center gap-2 rounded-wa border border-wa-line bg-white px-3.5 py-2.5">
+        <div className="flex items-center gap-2 rounded-wa border border-wa-line bg-card px-3.5 py-2.5">
           <Search className="size-3.75 shrink-0 text-wa-ink-3" />
           <input
             type="text"
@@ -698,7 +698,7 @@ export default function LancamentosPage() {
       </div>
 
       {/* ── Filtros (desktop) ── */}
-      <div className="hidden flex-wrap items-end gap-3.5 rounded-xl border border-wa-line bg-white p-4.5 md:flex">
+      <div className="hidden flex-wrap items-end gap-3.5 rounded-xl border border-wa-line bg-card p-4.5 md:flex">
         <div className="flex flex-col gap-1.5">
           <Label className="text-xs font-semibold text-wa-ink-2">{t('financeiroLancamentos.fromLabel')}</Label>
           <Input
@@ -765,7 +765,7 @@ export default function LancamentosPage() {
         <button
           type="button"
           onClick={exportList}
-          className="inline-flex h-9.5 items-center gap-1.75 rounded-[9px] border border-wa-line bg-white px-3.5 text-[13px] font-semibold whitespace-nowrap text-wa-ink hover:bg-wa-line-2"
+          className="inline-flex h-9.5 items-center gap-1.75 rounded-[9px] border border-wa-line bg-card px-3.5 text-[13px] font-semibold whitespace-nowrap text-wa-ink hover:bg-wa-line-2"
         >
           <Download className="size-3.5" />
           {t('financeiroLancamentos.exportButton')}
@@ -773,7 +773,7 @@ export default function LancamentosPage() {
       </div>
 
       {/* ── Desktop: tabela ── */}
-      <div className="hidden overflow-hidden rounded-xl border border-wa-line bg-white md:block">
+      <div className="hidden overflow-hidden rounded-xl border border-wa-line bg-card md:block">
         <div className="flex items-center justify-between border-b border-wa-line-2 px-5 py-4">
           <h2 className="text-[15px] font-bold text-wa-ink">{STATUS_TABS.find((tab) => tab.key === status)?.label}</h2>
           <span className="rounded-full bg-wa-line-2 px-2.25 py-0.5 text-[12.5px] text-wa-ink-3">
@@ -882,7 +882,7 @@ export default function LancamentosPage() {
           entries.map((e) => {
             const origin = e.reference_type ? originLabel(e.reference_type, t) : null;
             return (
-              <div key={e.id} className="rounded-xl border border-wa-line bg-white p-3.5">
+              <div key={e.id} className="rounded-xl border border-wa-line bg-card p-3.5">
                 <div className="flex items-start justify-between gap-2.5">
                   <div className="min-w-0">
                     <div className="truncate text-[13.5px] font-bold text-wa-ink">{e.description ?? '—'}</div>
@@ -924,7 +924,7 @@ export default function LancamentosPage() {
       <button
         type="button"
         onClick={openCreate}
-        className="fixed right-5 bottom-20 max-md:[.has-action-bar_&]:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-sm:[.has-action-bar.has-config-bar_&]:bottom-[calc(9.25rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-1.75 rounded-full bg-wa-brand-600 px-5 py-3.25 text-[13.5px] font-bold text-white shadow-[0_8px_20px_rgba(18,179,127,0.35)] transition-colors hover:bg-wa-brand-700 md:hidden"
+        className="fixed right-5 bottom-20 max-md:[.has-action-bar_&]:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-sm:[.has-action-bar.has-config-bar_&]:bottom-[calc(9.25rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-1.75 rounded-full bg-wa-brand-600 px-5 py-3.25 text-[13.5px] font-bold text-primary-foreground shadow-[0_8px_20px_rgba(18,179,127,0.35)] transition-colors hover:bg-wa-brand-700 md:hidden"
       >
         <Plus className="size-4" />
         {t('financeiroLancamentos.newEntryButton')}

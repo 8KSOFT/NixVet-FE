@@ -458,6 +458,18 @@ function CalendarContent() {
         : s === 'no_show'
           ? 'bg-slate-500'
           : 'bg-primary/100';
+  // Fundo com texto dentro (bloco da consulta, etiqueta). No escuro, o branco sobre a cor cheia não se lê.
+  const statusBloco = (s?: string) =>
+    cn(
+      statusColor(s),
+      s === 'completed'
+        ? 'text-white dark:bg-state-success-bg dark:text-state-success-fg'
+        : s === 'cancelled'
+          ? 'text-white dark:bg-state-danger-bg dark:text-state-danger-fg'
+          : s === 'no_show'
+            ? 'text-white dark:bg-secondary dark:text-secondary-foreground'
+            : 'text-primary-foreground',
+    );
 
   const availabilityDate = useMemo(() => {
     const d = dayjs(formData.consultation_date);
@@ -769,7 +781,7 @@ function CalendarContent() {
         <span
           className={cn('inline-block w-2 h-2 rounded-full shrink-0', e.isFromNixVet ? 'bg-blue-300' : 'bg-purple-500')}
         />
-        <span className="text-xs truncate text-purple-700">
+        <span className="text-xs truncate text-purple-700 dark:text-purple-300">
           {e.start ? dayjs(e.start).format('HH:mm') : ''} {e.title}
         </span>
       </div>
@@ -782,7 +794,7 @@ function CalendarContent() {
     const items = getListData(day);
     const gEvents = getGoogleByDay(day);
     return (
-      <div className="h-full bg-white rounded-sm overflow-hidden">
+      <div className="h-full bg-card rounded-sm overflow-hidden">
         <div className="h-full divide-y overflow-y-auto border-border-strong">
           {HOURS.map((h) => {
             const hourItems = items.filter((c) => dayjs(c.consultation_date).hour() === h);
@@ -801,7 +813,7 @@ function CalendarContent() {
                   {hourItems.map((c) => (
                     <div
                       key={c.id}
-                      className={cn('text-xs px-2 py-1 rounded cursor-pointer', statusColor(c.status), 'text-white')}
+                      className={cn('text-xs px-2 py-1 rounded cursor-pointer', statusBloco(c.status))}
                       onClick={() => openDetails(c)}
                     >
                       {t('calendar.dayView.appointmentTimeRange', {
@@ -813,7 +825,7 @@ function CalendarContent() {
                     </div>
                   ))}
                   {hourGoogle.map((e) => (
-                    <div key={`g-${e.id}`} className="text-xs px-2 py-1 rounded bg-purple-100 text-purple-800">
+                    <div key={`g-${e.id}`} className="text-xs px-2 py-1 rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-200">
                       {dayjs(e.start).format('HH:mm')} - {e.title}
                     </div>
                   ))}
@@ -830,18 +842,18 @@ function CalendarContent() {
   const renderWeekView = () => {
     const weekDays = buildWeekDays(currentMonth);
     return (
-      <div className="h-full bg-white rounded-lg overflow-hidden">
+      <div className="h-full bg-card rounded-lg overflow-hidden">
         <div className="relative h-full">
           {/* Header e horas são itens de UM único grid (não grids separados por linha),
               assim as colunas ficam garantidamente alinhadas — inclusive no mobile. */}
           <div ref={scrollRef} className="h-full overflow-y-auto hide-scrollbar">
             <div className="grid grid-cols-[56px_repeat(7,1fr)]">
-              <div className="sticky top-0 z-20 border-b border-border-strong bg-white" />
+              <div className="sticky top-0 z-20 border-b border-border-strong bg-card" />
               {weekDays.map((d, i) => (
                 <div
                   key={`hd-${i}`}
                   className={cn(
-                    'sticky top-0 z-20 border-b border-l border-border-strong bg-white text-center px-1 py-2 text-sm font-medium cursor-pointer hover:bg-muted/50 transition',
+                    'sticky top-0 z-20 border-b border-l border-border-strong bg-card text-center px-1 py-2 text-sm font-medium cursor-pointer hover:bg-muted/50 transition',
                     d.isSame(dayjs(), 'day') && 'bg-primary/10',
                   )}
                   onClick={() => {
@@ -854,7 +866,7 @@ function CalendarContent() {
                   <div
                     className={cn(
                       'w-7 h-7 rounded-full mx-auto flex items-center justify-center',
-                      d.isSame(dayjs(), 'day') && 'bg-primary text-white',
+                      d.isSame(dayjs(), 'day') && 'bg-primary text-primary-foreground',
                     )}
                   >
                     {d.date()}
@@ -885,8 +897,7 @@ function CalendarContent() {
                             key={c.id}
                             className={cn(
                               'text-xs px-1 rounded cursor-pointer truncate',
-                              statusColor(c.status),
-                              'text-white',
+                              statusBloco(c.status),
                             )}
                             onClick={() => openDetails(c)}
                           >
@@ -896,7 +907,7 @@ function CalendarContent() {
                         {gEv.map((e) => (
                           <div
                             key={`g-${e.id}`}
-                            className="text-xs px-1 rounded bg-purple-100 text-purple-700 truncate"
+                            className="text-xs px-1 rounded bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-200 truncate"
                           >
                             {e.title}
                           </div>
@@ -934,7 +945,7 @@ function CalendarContent() {
   // ── View: Month ──
   const calendarDays = buildCalendarDays(currentMonth);
   const renderMonthView = () => (
-    <div className="h-full flex flex-col bg-white">
+    <div className="h-full flex flex-col bg-card">
       <div className="shrink-0 grid grid-cols-7 mb-1">
         {WEEKDAYS.map((d) => (
           <div key={d} className="text-center text-xs font-medium text-muted-foreground py-1">
@@ -966,7 +977,7 @@ function CalendarContent() {
                 title={t('calendar.monthView.viewDayTooltip')}
                 className={cn(
                   'text-sm font-medium w-6 h-6 flex items-center justify-center rounded-full mb-1 cursor-pointer hover:ring-2 ring-primary/50 transition',
-                  isToday && 'bg-primary text-white',
+                  isToday && 'bg-primary text-primary-foreground',
                   !isToday && !isCur && 'text-muted-foreground',
                   !isToday && isCur && 'text-foreground hover:bg-primary/10',
                 )}
@@ -1018,7 +1029,7 @@ function CalendarContent() {
           return (
             <div
               key={m}
-              className="bg-white rounded-lg shadow p-3 cursor-pointer hover:ring-2 ring-blue-300 transition"
+              className="bg-card rounded-lg shadow p-3 cursor-pointer hover:ring-2 ring-blue-300 transition"
               onClick={() => {
                 setCurrentMonth(month);
                 setViewMode('month');
@@ -1039,8 +1050,8 @@ function CalendarContent() {
                       key={i}
                       className={cn(
                         'text-xs text-center rounded',
-                        !isCur && 'text-slate-200',
-                        hasEvent && 'bg-primary text-white font-bold',
+                        !isCur && 'text-slate-200 dark:text-slate-700',
+                        hasEvent && 'bg-primary text-primary-foreground font-bold',
                         day.isSame(dayjs(), 'day') && !hasEvent && 'ring-1 ring-blue-400',
                       )}
                     >
@@ -1132,7 +1143,7 @@ function CalendarContent() {
       {awaitingFollowupsCount > 0 && (
         <Link
           href="/followups"
-          className="mb-3 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-800 transition-colors hover:bg-amber-100"
+          className="mb-3 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-800 transition-colors hover:bg-amber-100 dark:border-state-warning-fg/30 dark:bg-state-warning-bg dark:text-state-warning-fg dark:hover:bg-state-warning-fg/20"
         >
           <span className="flex items-center gap-2">
             <CalendarClock className="size-4 shrink-0" />
@@ -1153,7 +1164,7 @@ function CalendarContent() {
             </span>
           </div>
           {googleDiag?.tokenStatus === 'expired' && (
-            <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded px-3 py-2 flex items-center gap-2">
+            <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 dark:text-state-warning-fg dark:bg-state-warning-bg dark:border-state-warning-fg/30 rounded px-3 py-2 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4" /> {t('calendar.google.tokenExpired')}
             </div>
           )}
@@ -1614,8 +1625,8 @@ function CalendarContent() {
                     className={cn(
                       'text-xs px-2 py-1 rounded-full border',
                       formData.required_resources.includes(r.id)
-                        ? 'bg-primary text-white border-blue-600'
-                        : 'bg-white text-foreground border-border',
+                        ? 'bg-primary text-primary-foreground border-blue-600 dark:border-primary'
+                        : 'bg-card text-foreground border-border',
                     )}
                   >
                     {r.name}
@@ -1679,14 +1690,14 @@ function CalendarContent() {
                   )}
                 </div>
                 <div className="flex gap-1 shrink-0">
-                  <Badge className={cn(statusColor(selectedConsultation?.status), 'text-white text-xs')}>
+                  <Badge className={cn(statusBloco(selectedConsultation?.status), 'text-xs')}>
                     {formatStatus(selectedConsultation?.status)}
                   </Badge>
                   <Badge
                     className={
                       selectedConsultation?.paid
-                        ? 'bg-green-500 text-white text-xs'
-                        : 'bg-orange-400 text-white text-xs'
+                        ? 'bg-green-500 text-white text-xs dark:bg-state-success-bg dark:text-state-success-fg'
+                        : 'bg-orange-400 text-white text-xs dark:bg-state-warning-bg dark:text-state-warning-fg'
                     }
                   >
                     {selectedConsultation?.paid ? t('calendar.status.paid') : t('calendar.status.pending')}
@@ -1846,7 +1857,7 @@ function CalendarContent() {
                   </Button>
                   <Button
                     size="sm"
-                    className="gap-1.5 bg-green-600"
+                    className="gap-1.5 bg-green-600 dark:bg-primary"
                     disabled={!!selectedConsultation?.paid || updating}
                     onClick={handleConfirmPayment}
                   >
@@ -1863,7 +1874,7 @@ function CalendarContent() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="gap-1.5 text-amber-700 hover:text-amber-800"
+                        className="gap-1.5 text-amber-700 hover:text-amber-800 dark:text-state-warning-fg dark:hover:text-state-warning-fg"
                         disabled={
                           ['completed', 'cancelled', 'no_show'].includes(selectedConsultation?.status ?? '') ||
                           markingNoShow
