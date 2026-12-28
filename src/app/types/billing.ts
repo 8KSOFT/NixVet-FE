@@ -1,3 +1,4 @@
+import type { SessionUser } from '@/lib/session';
 export interface BillingStatus {
   status: string;
   trialEndsAt: string | null;
@@ -50,4 +51,26 @@ export interface ActivateBillingPayload {
 
 export interface ActivateBillingResponse {
   paymentUrl?: string | null;
+}
+
+/** Corpo de `POST /billing/register`. */
+export interface RegisterClinicPayload {
+  turnstileToken: string | null;
+  clinicName: string;
+  clinicCode: string;
+  adminName: string;
+  adminEmail: string;
+  adminPassword: string;
+  cpfCnpj: string;
+  phone: string;
+  /** `undefined` quando não houve aceite de cookies (opcional no backend). */
+  gaClientId?: string;
+}
+
+/** `data` do envelope de `POST /billing/register` (já desembrulhado). */
+export interface RegisterClinicResponse {
+  user?: SessionUser;
+  tenantCode?: string;
+  tenantId?: string;
+  adminEmail?: string;
 }

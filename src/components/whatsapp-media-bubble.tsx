@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { AlertCircle, Download, FileText, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import api from '@/lib/axios';
+import { baixarMidiaWhatsapp } from '@/hooks/apiHooks/useWhatsappConversations';
 import { Button } from '@/components/ui/button';
 import type { WhatsappMessage } from '@/app/types/whatsapp-conversation';
 
@@ -59,11 +59,10 @@ export function WhatsappMediaBubble({ message }: { message: WhatsappMessage }) {
     let cancelled = false;
     setLoading(true);
 
-    api
-      .get(`/whatsapp/messages/${message.id}/media`, { responseType: 'blob' })
-      .then(({ data }) => {
+    baixarMidiaWhatsapp(message.id)
+      .then((blob) => {
         if (cancelled) return;
-        objectUrl = URL.createObjectURL(data as Blob);
+        objectUrl = URL.createObjectURL(blob);
         setUrl(objectUrl);
       })
       .catch(() => !cancelled && setFailed(true))
@@ -77,10 +76,8 @@ export function WhatsappMediaBubble({ message }: { message: WhatsappMessage }) {
 
   const handleDownload = async () => {
     try {
-      const { data } = await api.get(`/whatsapp/messages/${message.id}/media`, {
-        responseType: 'blob',
-      });
-      const href = URL.createObjectURL(data as Blob);
+      const blob = await baixarMidiaWhatsapp(message.id);
+      const href = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = href;
       a.download = message.media_filename ?? `${kind}-${message.id.slice(0, 8)}`;

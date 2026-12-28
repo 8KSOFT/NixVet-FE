@@ -34,9 +34,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
-import api from '@/lib/axios';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
-import type { SessionUser } from '@/lib/session';
 import { establishSession, hasClientSession } from '@/lib/session';
 import { LogoColored } from '@/components/shared/componentizedImages/LogoColored';
 import {
@@ -45,6 +43,13 @@ import {
 } from '@/hooks/apiHooks/useOnboarding';
 import { useSaveBusinessHoursBatchMutation } from '@/hooks/apiHooks/useAvailabilityConfig';
 import { useCreateAppointmentTypeMutation } from '@/hooks/apiHooks/useAppointmentTypes';
+import {
+  usePhoneOtpRequiredQuery,
+  useRegisterClinicMutation,
+  useSendRegisterPhoneCodeMutation,
+  useVerifyRegisterPhoneMutation,
+} from '@/hooks/apiHooks/useRegisterClinic';
+import type { RegisterClinicResponse } from '@/app/types/billing';
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
@@ -290,14 +295,6 @@ function IconInput({
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-/** `data` do envelope de `POST /billing/register` (já desembrulhado). */
-interface RegisterResponse {
-  user?: SessionUser;
-  tenantCode?: string;
-  tenantId?: string;
-  adminEmail?: string;
-}
-
 export default function RegisterClient() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -324,7 +321,10 @@ export default function RegisterClient() {
   // passaram no OTP: se o usuário editar o número depois, a confirmação
   // deixa de valer sozinha, em vez de acompanhar um número que ninguém
   // confirmou.
-  const [phoneOtpRequired, setPhoneOtpRequired] = useState(false);
+  const phoneOtpRequired = usePhoneOtpRequiredQuery().data ?? false;
+  const sendPhoneCodeMutation = useSendRegisterPhoneCodeMutation();
+  const verifyPhoneMutation = useVerifyRegisterPhoneMutation();
+  const registerClinicMutation = useRegisterClinicMutation();
   const [phoneCodeSent, setPhoneCodeSent] = useState(false);
   const [phoneCode, setPhoneCode] = useState('');
   const [verifiedPhone, setVerifiedPhone] = useState('');
@@ -367,13 +367,6 @@ export default function RegisterClient() {
   // não aqui: enquanto o canal de entrega não estiver no ar, exigir código
   // impediria qualquer cadastro novo. Falha na consulta = não exigir, pelo
   // mesmo motivo — quem decide barrar é o backend, no `register`.
-  useEffect(() => {
-    api
-      .get<{ required?: boolean }>('/billing/register/phone')
-      .then(({ data }) => setPhoneOtpRequired(Boolean(data?.required)))
-      .catch(() => setPhoneOtpRequired(false));
-  }, []);
-
   useEffect(() => {
     if (resuming !== true || !resumeStatus) return;
     if (resumeStatus.complete) {
@@ -419,9 +412,7 @@ export default function RegisterClient() {
     }
     setPhoneBusy(true);
     try {
-      const { data } = await api.post<{ channel?: string }>('/billing/register/phone/code', {
-        phone: phone.replace(/\D/g, ''),
-      });
+      const data = await sendPhoneCodeMutation.mutateAsync(phone.replace(/\D/g, ''));
       setPhoneCodeSent(true);
       setPhoneCode('');
       toast.success(data?.channel === 'sms' ? t('register.phone.sentSms') : t('register.phone.sentWhatsapp'));
@@ -435,7 +426,7 @@ export default function RegisterClient() {
   const confirmPhoneCode = async () => {
     setPhoneBusy(true);
     try {
-      await api.post('/billing/register/phone/verify', {
+      await verifyPhoneMutation.mutateAsync({
         phone: phone.replace(/\D/g, ''),
         code: phoneCode.trim(),
       });
@@ -554,9 +545,9 @@ export default function RegisterClient() {
 
         // Pelo client único: `withCredentials` faz o navegador aceitar a
         // sessão que o cadastro entrega em cookie HttpOnly.
-        let data: RegisterResponse | undefined;
+        let data: RegisterClinicResponse | undefined;
         try {
-          ({ data } = await api.post<RegisterResponse>('/billing/register', {
+          data = await registerClinicMutation.mutateAsync({
             turnstileToken,
             clinicName: clinicName.trim(),
             clinicCode: clinicCode.trim(),
@@ -572,7 +563,7 @@ export default function RegisterClient() {
             // `undefined` quando não houve aceite de cookies — o campo é
             // opcional no backend justamente por isso.
             gaClientId: readGaClientId() ?? undefined,
-          }));
+          });
         } catch (error: unknown) {
           const msg = getApiErrorMessage(error, t('register.errors.createAccount'));
           toast.error(msg);
