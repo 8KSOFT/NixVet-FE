@@ -51,7 +51,7 @@ import {
   UserX,
   Ban,
 } from 'lucide-react';
-import { formatTimeBr, formatConsultationWeekdayDate, formatTimeRangeBr } from '@/lib/datetime-br';
+import { formatTimeBr, formatConsultationWeekdayDate, formatDiaPorExtenso, formatTimeRangeBr } from '@/lib/datetime-br';
 import { useTranslation } from 'react-i18next';
 import { useCurrencyFormatter, resolveAppLanguage, CURRENCY_BY_LANGUAGE } from '@/lib/i18n/currency';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
@@ -705,7 +705,7 @@ function CalendarContent() {
   };
 
   const headerLabel = useMemo(() => {
-    if (viewMode === 'day') return currentMonth.format('DD [de] MMMM [de] YYYY');
+    if (viewMode === 'day') return formatDiaPorExtenso(currentMonth.toDate());
     if (viewMode === 'week') {
       const s = currentMonth.startOf('week');
       const e = s.add(6, 'day');
