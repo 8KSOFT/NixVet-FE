@@ -61,6 +61,7 @@ import {
   useAvailableSlotsQuery,
   useCancelConsultationMutation,
   useConsultationQuery,
+  useConsultationsDayCountsQuery,
   useConsultationsRangeQuery,
   useCreateConsultationMutation,
   useMarkNoShowConsultationMutation,
@@ -248,13 +249,32 @@ function CalendarContent() {
     }
     return { from: inicio.format('YYYY-MM-DD'), to: fim.format('YYYY-MM-DD') };
   }, [viewMode, currentMonth]);
+  // A visão Ano só mostra quais dias têm consulta e o total do mês, então pede
+  // a contagem por dia em vez das consultas do ano inteiro (PV-226).
+  const visaoAno = viewMode === 'year';
+  const consultasDoPeriodo = useConsultationsRangeQuery(intervaloVisivel.from, intervaloVisivel.to, !visaoAno);
+  const totaisPorDia = useConsultationsDayCountsQuery(intervaloVisivel.from, intervaloVisivel.to, visaoAno);
   const {
-    data: consultations = [],
     isLoading: consultationsLoading,
     isError: consultationsError,
     error: consultationsErrorObj,
     refetch: refetchConsultations,
-  } = useConsultationsRangeQuery(intervaloVisivel.from, intervaloVisivel.to);
+  } = visaoAno ? totaisPorDia : consultasDoPeriodo;
+  const consultations = useMemo(() => consultasDoPeriodo.data ?? [], [consultasDoPeriodo.data]);
+  const consultasPorDia = useMemo(() => {
+    const porDia = new Map<string, Consultation[]>();
+    for (const c of consultations) {
+      const dia = dayjs(c.consultation_date).format('YYYY-MM-DD');
+      const doDia = porDia.get(dia);
+      if (doDia) doDia.push(c);
+      else porDia.set(dia, [c]);
+    }
+    return porDia;
+  }, [consultations]);
+  const totalPorDia = useMemo(
+    () => new Map((totaisPorDia.data ?? []).map((d) => [d.day, d.count])),
+    [totaisPorDia.data],
+  );
   const { data: veterinarians = [] } = useVeterinariansQuery();
   const { data: resources = [] } = useResourcesListQuery();
   const { data: appointmentTypes = [] } = useAppointmentTypesQuery();
@@ -420,7 +440,7 @@ function CalendarContent() {
     observations: '',
   });
 
-  const getListData = (day: Dayjs) => consultations.filter((c) => dayjs(c.consultation_date).isSame(day, 'day'));
+  const getListData = (day: Dayjs) => consultasPorDia.get(day.format('YYYY-MM-DD')) ?? [];
   const getGoogleByDay = (day: Dayjs) => googleEvents.filter((e) => e.start && dayjs(e.start).isSame(day, 'day'));
 
   const formatStatus = (s?: string) =>
@@ -992,7 +1012,10 @@ function CalendarContent() {
         {Array.from({ length: 12 }, (_, m) => {
           const month = currentMonth.startOf('year').add(m, 'month');
           const days = buildCalendarDays(month);
-          const monthConsultations = consultations.filter((c) => dayjs(c.consultation_date).isSame(month, 'month'));
+          const totalDoMes = days.reduce(
+            (soma, day) => (day.isSame(month, 'month') ? soma + (totalPorDia.get(day.format('YYYY-MM-DD')) ?? 0) : soma),
+            0,
+          );
           return (
             <div
               key={m}
@@ -1011,8 +1034,7 @@ function CalendarContent() {
                 ))}
                 {days.map((day, i) => {
                   const isCur = day.isSame(month, 'month');
-                  const hasEvent =
-                    isCur && monthConsultations.some((c) => dayjs(c.consultation_date).isSame(day, 'day'));
+                  const hasEvent = isCur && totalPorDia.has(day.format('YYYY-MM-DD'));
                   return (
                     <div
                       key={i}
@@ -1028,9 +1050,9 @@ function CalendarContent() {
                   );
                 })}
               </div>
-              {monthConsultations.length > 0 && (
+              {totalDoMes > 0 && (
                 <div className="text-xs text-primary mt-1">
-                  {t('calendar.yearView.consultationsCount', { count: monthConsultations.length })}
+                  {t('calendar.yearView.consultationsCount', { count: totalDoMes })}
                 </div>
               )}
             </div>

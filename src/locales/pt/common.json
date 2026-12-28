@@ -3953,6 +3953,7 @@
     "timeout": "O servidor demorou para responder. Tente de novo em instantes.",
     "noConnection": "Sem conexão com o servidor. Verifique sua internet e tente de novo.",
     "server": "Erro no servidor.",
+    "tooManyRequests": "Muitos pedidos em pouco tempo. Aguarde alguns segundos e tente de novo.",
     "withCode": "{{base}} Código: {{code}}",
     "subscriptionIrregular": "Assinatura irregular. Regularize para continuar.",
     "loadAgenda": "Não foi possível carregar a agenda.",

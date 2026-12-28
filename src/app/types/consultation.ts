@@ -17,6 +17,12 @@ export interface Consultation {
   } | null;
 }
 
+/** Quantas consultas há num dia (YYYY-MM-DD, fuso da clínica). */
+export interface ConsultationDayCount {
+  day: string;
+  count: number;
+}
+
 export interface AvailabilitySlot {
   vetId: string;
   vetName: string;
