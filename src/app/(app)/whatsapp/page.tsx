@@ -62,13 +62,12 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 dayjs.extend(relativeTime);
 
 /** Badge pílula (ícone + rótulo, 12px semibold) — usada nos cabeçalhos e na lista. */
-function Pill({ icon: Icon, label, fg, bg }: { icon: React.ElementType; label: string; fg: string; bg: string }) {
+function Pill({ icon: Icon, label, className }: { icon: React.ElementType; label: string; className: string }) {
   return (
     <span
-      className="inline-flex items-center gap-1.25 rounded-full px-2.25 py-0.75 text-xs font-semibold"
-      style={{ color: fg, background: bg }}
+      className={cn('inline-flex items-center gap-1.25 rounded-full px-2.25 py-0.75 text-xs font-semibold', className)}
     >
-      <Icon className="size-2.75" style={{ color: fg }} />
+      <Icon className="size-2.75" />
       {label}
     </span>
   );
@@ -90,7 +89,7 @@ function ClassificationBadge({ classification }: { classification: string | null
 function HumanBadge({ paused }: { paused: boolean | undefined }) {
   const { t } = useTranslation();
   if (!paused) return null;
-  return <Pill icon={User} label={t('whatsapp.badges.humanAttention')} fg="var(--wa-warn)" bg="var(--wa-warn-bg)" />;
+  return <Pill icon={User} label={t('whatsapp.badges.humanAttention')} className="bg-wa-warn-bg text-wa-warn" />;
 }
 
 /** Indicador "Atendimento humano" só-texto — usado na linha da lista de conversas. */
@@ -109,10 +108,16 @@ function ThreadStatusBadge({ status }: { status: ThreadStatus | undefined }) {
   const { t } = useTranslation();
   if (!status || status === 'resolved') return null;
   if (status === 'waiting_clinic') {
-    return <Pill icon={AlertTriangle} label={t('whatsapp.badges.notAnswered')} fg="#c0522f" bg="#fdece5" />;
+    return (
+      <Pill
+        icon={AlertTriangle}
+        label={t('whatsapp.badges.notAnswered')}
+        className="bg-[#fdece5] text-[#c0522f] dark:bg-state-danger-bg dark:text-state-danger-fg"
+      />
+    );
   }
   if (status === 'waiting_tutor') {
-    return <Pill icon={Clock} label={t('whatsapp.badges.waitingPatient')} fg="var(--wa-warn)" bg="var(--wa-warn-bg)" />;
+    return <Pill icon={Clock} label={t('whatsapp.badges.waitingPatient')} className="bg-wa-warn-bg text-wa-warn" />;
   }
   return null;
 }
@@ -243,7 +248,7 @@ const ActionButton = React.forwardRef<
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex w-full flex-col items-center justify-center gap-0.5 rounded-wa border border-wa-line bg-white px-1 py-1.5 text-center text-xs leading-none font-semibold text-wa-ink transition-colors duration-150 hover:bg-wa-line-2 disabled:pointer-events-none disabled:opacity-50 sm:w-auto sm:flex-row sm:gap-1.75 sm:whitespace-nowrap sm:px-3.5 sm:py-2.25 sm:text-[13.5px]"
+      className="flex w-full flex-col items-center justify-center gap-0.5 rounded-wa border border-wa-line bg-card px-1 py-1.5 text-center text-xs leading-none font-semibold text-wa-ink transition-colors duration-150 hover:bg-wa-line-2 disabled:pointer-events-none disabled:opacity-50 sm:w-auto sm:flex-row sm:gap-1.75 sm:whitespace-nowrap sm:px-3.5 sm:py-2.25 sm:text-[13.5px]"
       {...rest}
     >
       {loading ? <Loader2 className="size-3.5 animate-spin sm:size-3.75" /> : <Icon className="size-3.5 sm:size-3.75" />}
@@ -466,7 +471,7 @@ export default function WhatsAppPage() {
                   onClick={() => setArchivedFilter('false')}
                   className={cn(
                     'rounded-[7px] px-3 py-1.5 transition-colors',
-                    archivedFilter === 'false' ? 'bg-wa-brand-600 text-white' : 'text-wa-ink-2 hover:text-wa-ink',
+                    archivedFilter === 'false' ? 'bg-wa-brand-600 text-primary-foreground' : 'text-wa-ink-2 hover:text-wa-ink',
                   )}
                 >
                   {t('whatsapp.active')}
@@ -476,7 +481,7 @@ export default function WhatsAppPage() {
                   onClick={() => setArchivedFilter('true')}
                   className={cn(
                     'rounded-[7px] px-3 py-1.5 transition-colors',
-                    archivedFilter === 'true' ? 'bg-wa-brand-600 text-white' : 'text-wa-ink-2 hover:text-wa-ink',
+                    archivedFilter === 'true' ? 'bg-wa-brand-600 text-primary-foreground' : 'text-wa-ink-2 hover:text-wa-ink',
                   )}
                 >
                   {t('whatsapp.archived')}
@@ -526,7 +531,7 @@ export default function WhatsAppPage() {
                       {c.last_message_at && ` · ${dayjs(c.last_message_at).fromNow()}`}
                     </span>
                     {c.archived_at && (
-                      <Pill icon={Archive} label={c.archived_reason?.startsWith('inactive_') ? t('whatsapp.archivedInactive') : t('whatsapp.archivedLabel')} fg="var(--wa-ink-2)" bg="var(--wa-line-2)" />
+                      <Pill icon={Archive} label={c.archived_reason?.startsWith('inactive_') ? t('whatsapp.archivedInactive') : t('whatsapp.archivedLabel')} className="bg-wa-line-2 text-wa-ink-2" />
                     )}
                     <HumanFlag paused={c.ai_paused} />
                     {!c.ai_paused && <ThreadStatusBadge status={c.thread_status ?? undefined} />}
@@ -548,7 +553,7 @@ export default function WhatsAppPage() {
             mobileView==='chat'; em lg+ fica sempre visível ao lado da lista. */}
         <div
           className={cn(
-            'min-h-0 min-w-0 flex-1 flex-col bg-[#fbfcfb] lg:flex',
+            'min-h-0 min-w-0 flex-1 flex-col bg-[#fbfcfb] dark:bg-background lg:flex',
             mobileView === 'chat' ? 'flex' : 'hidden',
           )}
         >
@@ -700,7 +705,7 @@ export default function WhatsAppPage() {
                                 className={cn(
                                   'px-3.75 py-3 text-sm leading-snug',
                                   mine
-                                    ? 'rounded-[14px_14px_3px_14px] bg-wa-brand-600 text-white'
+                                    ? 'rounded-[14px_14px_3px_14px] bg-wa-brand-600 text-white dark:bg-shell dark:text-sidebar-foreground'
                                     : 'rounded-[14px_14px_14px_3px] bg-wa-line-2 text-wa-ink',
                                 )}
                               >
@@ -747,7 +752,7 @@ export default function WhatsAppPage() {
                           setSendText(s);
                           setSuggestions([]);
                         }}
-                        className="rounded-wa border border-wa-line bg-white px-3 py-1.5 text-xs font-medium text-wa-ink transition-colors hover:bg-wa-line-2"
+                        className="rounded-wa border border-wa-line bg-card px-3 py-1.5 text-xs font-medium text-wa-ink transition-colors hover:bg-wa-line-2"
                       >
                         {s.length > 50 ? s.slice(0, 50) + '…' : s}
                       </button>
@@ -776,7 +781,7 @@ export default function WhatsAppPage() {
                         type="button"
                         onClick={handleSuggestReply}
                         disabled={suggestLoading}
-                        className="flex size-8.5 shrink-0 items-center justify-center rounded-full border border-wa-line bg-white text-wa-ink-2 transition-colors hover:bg-wa-line-2 disabled:opacity-50 lg:size-10.5"
+                        className="flex size-8.5 shrink-0 items-center justify-center rounded-full border border-wa-line bg-card text-wa-ink-2 transition-colors hover:bg-wa-line-2 disabled:opacity-50 lg:size-10.5"
                       >
                         {suggestLoading ? (
                           <Loader2 className="size-3.5 animate-spin lg:size-4" />
@@ -791,7 +796,7 @@ export default function WhatsAppPage() {
                     type="button"
                     onClick={handleSend}
                     disabled={sending || !sendText.trim()}
-                    className="flex size-8.5 shrink-0 items-center justify-center rounded-full bg-wa-brand-600 text-white transition-colors hover:bg-wa-brand-700 disabled:opacity-50 lg:size-10.5"
+                    className="flex size-8.5 shrink-0 items-center justify-center rounded-full bg-wa-brand-600 text-primary-foreground transition-colors hover:bg-wa-brand-700 disabled:opacity-50 lg:size-10.5"
                   >
                     {sending ? (
                       <Loader2 className="size-3.5 animate-spin lg:size-4" />
@@ -813,7 +818,7 @@ export default function WhatsAppPage() {
       // "flex items-center" sozinho centralizava no conteúdo, não na tela).
       // O card usa "sticky" pra ficar preso ao centro do que está visível de
       // fato, acompanhando o scroll em vez de ficar fora de lugar.
-      <div className="absolute inset-0 z-20 rounded-wa-lg bg-white/40 backdrop-blur-[1px]">
+      <div className="absolute inset-0 z-20 rounded-wa-lg bg-white/40 dark:bg-background/40 backdrop-blur-[1px]">
         <div className="sticky top-1/2 flex -translate-y-1/2 justify-center p-6">
           <div className="flex max-w-sm flex-col items-center gap-3 rounded-wa-lg border border-wa-line bg-card p-6 text-center shadow-lg">
             <div className="flex size-12 items-center justify-center rounded-full bg-wa-brand-100 text-wa-brand-700">

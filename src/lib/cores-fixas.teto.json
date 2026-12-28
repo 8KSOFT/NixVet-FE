@@ -1,6 +1,6 @@
 {
   "app/(app)/calendar/page.tsx": 9,
-  "app/(app)/chatbot-workflows/[id]/WorkflowEditor.tsx": 19,
+  "app/(app)/chatbot-workflows/[id]/WorkflowEditor.tsx": 8,
   "app/(app)/financeiro/contas-pagar/page.tsx": 2,
   "app/(app)/financeiro/custos-pagamento/PaymentMethodsChart.tsx": 7,
   "app/(app)/financeiro/DreChart.tsx": 2,
@@ -19,7 +19,7 @@
   "app/(app)/settings/hours/page.tsx": 6,
   "app/(app)/settings/page.tsx": 1,
   "app/(app)/settings/produtos/_components/CostHistoryTab.tsx": 1,
-  "app/(app)/whatsapp/page.tsx": 12,
+  "app/(app)/whatsapp/page.tsx": 1,
   "components/billing/AtalhoDoPlano.tsx": 4,
   "components/billing/TrialBanner.tsx": 29,
   "components/LanguageSwitcher.tsx": 5,

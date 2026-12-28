@@ -14,6 +14,7 @@ import { getApiMessage } from '@/app/types/api-response';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import { instalarCapturaDeErros } from '@/lib/client-telemetry';
 import { limparDadoPessoalLegado } from '@/lib/session';
+import { useTemaEscuro } from '@/hooks/useTemaEscuro';
 
 declare module '@tanstack/react-query' {
   interface Register {
@@ -29,6 +30,11 @@ function dayjsLocaleFor(code: string) {
   if (base === 'en') return 'en';
   if (base === 'es') return 'es';
   return 'pt-br';
+}
+
+/** Componente à parte: a troca de tema redesenha só os avisos, não o app inteiro. */
+function Avisos() {
+  return <Toaster richColors position="top-right" theme={useTemaEscuro() ? 'dark' : 'light'} />;
 }
 
 export default function AppProviders({ children }: { children: React.ReactNode }) {
@@ -116,7 +122,7 @@ export default function AppProviders({ children }: { children: React.ReactNode }
       <I18nextProvider i18n={i18n}>
         <TooltipProvider>
           {children}
-          <Toaster richColors position="top-right" />
+          <Avisos />
         </TooltipProvider>
       </I18nextProvider>
     </QueryClientProvider>

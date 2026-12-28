@@ -425,7 +425,7 @@ O plano completo, com fases, cuidados e decisões pendentes do chefe, está em
 - **`sameAs` vazio de propósito** (`PERFIS_OFICIAIS`): só entra perfil que existe
   e é da empresa.
 
-## Tema escuro (PV-215): EM ANDAMENTO, etapa 2 de 5
+## Tema escuro (PV-215): EM ANDAMENTO, etapa 3 de 5
 
 Só na área logada, padrão claro, escolha no `localStorage` (`nixvet_tema`). Até a liberação, **só o superadmin**
 vê o seletor (menu do avatar) e o escuro: `TEMA_LIBERADO_PARA_TODOS` em `src/lib/tema.ts`.
@@ -443,7 +443,10 @@ vê o seletor (menu do avatar) e o escuro: `TEMA_LIBERADO_PARA_TODOS` em `src/li
   `ATUALIZAR_TETO_CORES=1 npx vitest run src/lib/cores-fixas.test.ts`. Linha com `tema-claro` não conta.
 - **O claro não pode mudar.** Troque só por token de mesmo valor (`bg-white` por `bg-card`) e, para cor de paleta,
   acrescente o par `dark:` em vez de trocar pelo `state-*`, que tem tom diferente no claro.
-- Faltam (etapa 3): gráficos, editor de fluxos do chatbot, WhatsApp, ícones coloridos e avisos (toasts).
+- **Biblioteca com cor própria**: Recharts e React Flow são ajustados no bloco `.dark` do `globals.css` (eixos, balão,
+  controles); gráfico novo já herda. Quem só aceita o tema por prop (avisos do sonner, `colorMode` do React Flow) usa
+  `useTemaEscuro()`. As cores dos nós do editor de fluxos ficam em `node-colors.ts`, com par do escuro.
+- Faltam: conferência de todas as telas (etapa 4) e liberação para todos (etapa 5).
 - Cor nova em `:root` precisa de par em `.dark`: o `tema-contraste.test.ts` cobra o par e o contraste (WCAG AA).
 
 ## Iniciativa: responsividade mobile-first (modais + páginas) — EM ANDAMENTO

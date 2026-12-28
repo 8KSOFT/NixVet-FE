@@ -199,6 +199,40 @@
   color: var(--foreground);
 }
 
+/* Bibliotecas que trazem cor própria por atributo ou estilo inline. Só no
+   escuro: no claro vale o padrão delas. A cor das séries não muda. */
+.dark {
+  & .recharts-cartesian-axis-tick-value {
+    fill: var(--muted-foreground);
+  }
+  & .recharts-cartesian-axis-line,
+  & .recharts-cartesian-axis-tick-line {
+    stroke: var(--border-strong);
+  }
+  & .recharts-sector {
+    stroke: var(--card);
+  }
+  /* Faixa que marca a coluna sob o cursor; nas linhas o elemento usa stroke. */
+  & .recharts-tooltip-cursor {
+    fill: var(--accent);
+  }
+  & .recharts-tooltip-cursor:not([stroke='none']) {
+    stroke: var(--border-strong);
+  }
+  & .recharts-default-tooltip {
+    background-color: var(--background) !important;
+    border-color: var(--border-strong) !important;
+  }
+  & .react-flow {
+    --xy-background-color: transparent;
+    --xy-controls-button-background-color: var(--popover);
+    --xy-controls-button-background-color-hover: var(--accent);
+    --xy-controls-button-color: var(--foreground);
+    --xy-controls-button-color-hover: var(--foreground);
+    --xy-controls-button-border-color: var(--border);
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
