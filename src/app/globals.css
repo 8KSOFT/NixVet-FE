@@ -538,6 +538,22 @@ body {
   }
 }
 
+/* Bottom bar de ações do backoffice mobile (MobileActionBar): reserva o espaço
+   dela no fim da página. Os breakpoints são os do tema (md = 1200px, sm =
+   958px): a barra aparece abaixo de md, junto com o menu em gaveta. A barra do
+   checklist de implantação só existe abaixo de sm; quando as duas estão na
+   tela ficam empilhadas (4rem + 4.25rem). */
+@media (max-width: 1199px) {
+  body.has-action-bar {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 957px) {
+  body.has-action-bar.has-config-bar {
+    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom));
+  }
+}
+
 @keyframes wa-modal-pop {
   from {
     opacity: 0;

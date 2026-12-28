@@ -284,7 +284,7 @@
       "noneOption": "Nenhum",
       "procedureTypeHint": "Envie o tipo para horários alinhados à duração.",
       "observationsLabel": "Observações",
-      "priceLabel": "Valor ({{symbol}}) *",
+      "priceLabel": "Valor *",
       "resourcesLabel": "Recursos",
       "summarizeButton": "Resumir",
       "structureButton": "Estruturar",
@@ -612,7 +612,7 @@
     "paymentParticular": "Particular",
     "paymentHealthPlan": "Plano de Saúde",
     "fieldHealthPlan": "Plano de Saúde",
-    "fieldDailyRate": "Diária ({{symbol}})",
+    "fieldDailyRate": "Diária",
     "fieldBelongings": "Pertences",
     "belongingsPlaceholder": "Ex.: coleira azul, ração Hills, cobertinha xadrez",
     "selectPlaceholder": "Selecione",
@@ -3546,7 +3546,21 @@
     "vaccine": "Nova Vacina",
     "followup": "Novo Acompanhamento",
     "task": "Nova Tarefa",
-    "owner": "Novo Responsável"
+    "owner": "Novo Responsável",
+    "more": "Mais",
+    "barTitle": "Ações rápidas",
+    "short": {
+      "patient": "Paciente",
+      "owner": "Responsável",
+      "appointment": "Agenda",
+      "medicalRecord": "Atendimento",
+      "prescription": "Receita",
+      "teamMember": "Equipe",
+      "product": "Produto",
+      "vaccine": "Vacina",
+      "followup": "Retorno",
+      "task": "Tarefa"
+    }
   },
   "cookieConsent": {
     "ariaLabel": "Aviso de cookies",

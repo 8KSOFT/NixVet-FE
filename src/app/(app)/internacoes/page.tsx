@@ -22,7 +22,6 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import { PlanUpgradeGate } from '@/components/billing/PlanUpgradeGate';
-import { CURRENCY_BY_LANGUAGE, resolveAppLanguage } from '@/lib/i18n/currency';
 import {
   useActiveHospitalizationsListQuery,
   useCreateHospitalizationMutation,
@@ -71,8 +70,7 @@ function severityBadge(
 }
 
 function InternacoesPageContent() {
-  const { t, i18n } = useTranslation();
-  const currencySymbol = CURRENCY_BY_LANGUAGE[resolveAppLanguage(i18n.language)].symbol;
+  const { t } = useTranslation();
   const [openNew, setOpenNew] = useState(false);
 
   /** Rótulos dos status vindos do enum do backend. */
@@ -476,7 +474,7 @@ function InternacoesPageContent() {
               </div>
             )}
             <div className="space-y-1 col-span-2">
-              <Label>{t('internacoes.fieldDailyRate', { symbol: currencySymbol })}</Label>
+              <Label>{t('internacoes.fieldDailyRate')}</Label>
               <CurrencyInput
                 value={form.daily_rate}
                 onValueChange={(v) => setForm((f) => ({ ...f, daily_rate: Number(v) }))}

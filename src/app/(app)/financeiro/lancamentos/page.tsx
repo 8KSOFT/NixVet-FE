@@ -924,7 +924,7 @@ export default function LancamentosPage() {
       <button
         type="button"
         onClick={openCreate}
-        className="fixed right-5 bottom-20 z-30 flex items-center gap-1.75 rounded-full bg-wa-brand-600 px-5 py-3.25 text-[13.5px] font-bold text-white shadow-[0_8px_20px_rgba(18,179,127,0.35)] transition-colors hover:bg-wa-brand-700 md:hidden"
+        className="fixed right-5 bottom-20 max-md:[.has-action-bar_&]:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-sm:[.has-action-bar.has-config-bar_&]:bottom-[calc(9.25rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-1.75 rounded-full bg-wa-brand-600 px-5 py-3.25 text-[13.5px] font-bold text-white shadow-[0_8px_20px_rgba(18,179,127,0.35)] transition-colors hover:bg-wa-brand-700 md:hidden"
       >
         <Plus className="size-4" />
         {t('financeiroLancamentos.newEntryButton')}

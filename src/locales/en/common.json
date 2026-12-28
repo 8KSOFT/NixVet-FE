@@ -284,7 +284,7 @@
       "noneOption": "None",
       "procedureTypeHint": "Set the type for slots aligned to its duration.",
       "observationsLabel": "Notes",
-      "priceLabel": "Price ({{symbol}}) *",
+      "priceLabel": "Price *",
       "resourcesLabel": "Resources",
       "summarizeButton": "Summarize",
       "structureButton": "Structure",
@@ -612,7 +612,7 @@
     "paymentParticular": "Private",
     "paymentHealthPlan": "Health Plan",
     "fieldHealthPlan": "Health Plan",
-    "fieldDailyRate": "Daily Rate ({{symbol}})",
+    "fieldDailyRate": "Daily Rate",
     "fieldBelongings": "Belongings",
     "belongingsPlaceholder": "E.g.: blue collar, Hills kibble, plaid blanket",
     "selectPlaceholder": "Select",
@@ -3546,7 +3546,21 @@
     "vaccine": "New Vaccine",
     "followup": "New Follow-up",
     "task": "New Task",
-    "owner": "New Owner"
+    "owner": "New Owner",
+    "more": "More",
+    "barTitle": "Quick actions",
+    "short": {
+      "patient": "Patient",
+      "owner": "Owner",
+      "appointment": "Schedule",
+      "medicalRecord": "Visit",
+      "prescription": "Rx",
+      "teamMember": "Team",
+      "product": "Product",
+      "vaccine": "Vaccine",
+      "followup": "Follow-up",
+      "task": "Task"
+    }
   },
   "cookieConsent": {
     "ariaLabel": "Cookie notice",

@@ -481,7 +481,7 @@ export function SetupChecklistWidget() {
   return (
     <>
       {open && (
-        <div className="fixed inset-x-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-xl border border-border bg-white p-4 shadow-lg sm:inset-x-auto sm:right-5 sm:bottom-20 sm:mx-0 sm:w-80">
+        <div className="fixed inset-x-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] max-md:[.has-action-bar_&]:bottom-[calc(8.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-xl border border-border bg-white p-4 shadow-lg sm:inset-x-auto sm:right-5 sm:bottom-20 sm:mx-0 sm:w-80">
           {panel}
           {itemList}
         </div>
@@ -492,7 +492,7 @@ export function SetupChecklistWidget() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-wa-line bg-white px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,.06)] sm:hidden"
+        className="fixed inset-x-0 bottom-0 max-md:[.has-action-bar_&]:bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 flex items-center gap-3 border-t border-wa-line bg-white px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,.06)] sm:hidden"
       >
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-wa-brand-600 text-white">
           <ClipboardCheck className="size-4.5" />
@@ -518,7 +518,7 @@ export function SetupChecklistWidget() {
         onPointerMove={handlePillPointerMove}
         onPointerUp={handlePillPointerEnd}
         onPointerCancel={handlePillPointerEnd}
-        className="fixed right-5 bottom-5 z-40 hidden touch-none items-center gap-2 rounded-full bg-wa-brand-600 px-4.5 py-3 text-[13.5px] font-bold text-white shadow-[0_6px_18px_rgba(14,158,110,.35)] hover:bg-wa-brand-700 sm:flex"
+        className="fixed right-5 bottom-5 max-md:[.has-action-bar_&]:bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 hidden touch-none items-center gap-2 rounded-full bg-wa-brand-600 px-4.5 py-3 text-[13.5px] font-bold text-white shadow-[0_6px_18px_rgba(14,158,110,.35)] hover:bg-wa-brand-700 sm:flex"
         style={{
           transform: `translate3d(${dragOffset.x}px, ${dragOffset.y}px, 0)`,
           transition: dragging ? 'none' : 'transform 450ms cubic-bezier(0.16,1,0.3,1)',

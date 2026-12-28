@@ -850,7 +850,7 @@ export default function MedicalRecordDetailPage() {
           colada acima da faixa reservada pro SetupChecklistWidget (68px),
           pra não sobrepor nem ficar sobreposta por ele. */}
       {!isClosed && (
-        <div className="fixed inset-x-0 bottom-17 z-30 flex gap-2.5 border-t border-wa-line bg-white p-3 sm:hidden">
+        <div className="fixed inset-x-0 bottom-17 max-md:[.has-action-bar_&]:bottom-[calc(4rem+env(safe-area-inset-bottom))] max-sm:[.has-action-bar.has-config-bar_&]:bottom-[calc(8.25rem+env(safe-area-inset-bottom))] z-30 flex gap-2.5 border-t border-wa-line bg-white p-3 sm:hidden">
           <Button
             onClick={handleClose}
             disabled={saving}

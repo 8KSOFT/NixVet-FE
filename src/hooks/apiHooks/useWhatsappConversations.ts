@@ -92,6 +92,18 @@ export function useWhatsappMessagesQuery(conversationId: string | null) {
   });
 }
 
+/**
+ * Baixa o arquivo de uma mensagem de mídia (imagem, áudio, documento...).
+ *
+ * Fica fora do React Query de propósito: o resultado é um Blob que vira
+ * `URL.createObjectURL` no componente, que precisa soltar a URL ao sair da
+ * tela. Guardar isso no cache seria deixar memória presa sem dono.
+ */
+export async function baixarMidiaWhatsapp(messageId: string): Promise<Blob> {
+  const { data } = await api.get(`/whatsapp/messages/${messageId}/media`, { responseType: 'blob' });
+  return data as Blob;
+}
+
 export function useSuggestRepliesMutation() {
   return useMutation({
     mutationFn: async ({ context, lastMessage }: { context: string; lastMessage: string }) => {

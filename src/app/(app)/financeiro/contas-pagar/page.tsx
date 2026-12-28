@@ -264,6 +264,40 @@ export default function ContasPagarPage() {
     }
   };
 
+  const renderActions = (p: Payable) => (
+    p.status === 'pending' || p.status === 'overdue' ? (
+      <div className="flex justify-end gap-2">
+        <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => openPay(p)}>
+          <Wallet className="mr-1 size-3.5" />
+          {t('financeiroContasPagar.payButton')}
+        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button size="sm" variant="ghost">
+              <MoreHorizontal className="size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onClick={() => openEdit(p)}>{t('financeiroContasPagar.editItem')}</DropdownMenuItem>
+            <DropdownMenuItem className="text-red-600" onClick={() => cancelPayable(p)}>
+              {t('financeiroContasPagar.cancel')}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    ) : p.status === 'paid' ? (
+      <Link
+        href="/financeiro/lancamentos"
+        target="_blank"
+        className="text-xs text-blue-600 hover:underline"
+      >
+        {t('financeiroContasPagar.viewEntry')}
+      </Link>
+    ) : (
+      <span className="text-xs text-muted-foreground">—</span>
+    )
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
@@ -388,7 +422,8 @@ export default function ContasPagarPage() {
           ) : payables.length === 0 ? (
             <p className="py-8 text-center text-sm text-muted-foreground">{t('financeiroContasPagar.emptyState')}</p>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-border">
+            <>
+            <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
               <Table className="min-w-full border-collapse bg-white text-sm">
                 <TableHeader>
                   <TableRow>
@@ -419,37 +454,7 @@ export default function ContasPagarPage() {
                           <Badge variant={meta.variant} className={meta.className}>{meta.label}</Badge>
                         </TableCell>
                         <TableCell className="border border-border px-3 py-3 text-right">
-                          {p.status === 'pending' || p.status === 'overdue' ? (
-                            <div className="flex justify-end gap-2">
-                              <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => openPay(p)}>
-                                <Wallet className="mr-1 size-3.5" />
-                                {t('financeiroContasPagar.payButton')}
-                              </Button>
-                              <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                  <Button size="sm" variant="ghost">
-                                    <MoreHorizontal className="size-4" />
-                                  </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
-                                  <DropdownMenuItem onClick={() => openEdit(p)}>{t('financeiroContasPagar.editItem')}</DropdownMenuItem>
-                                  <DropdownMenuItem className="text-red-600" onClick={() => cancelPayable(p)}>
-                                    {t('financeiroContasPagar.cancel')}
-                                  </DropdownMenuItem>
-                                </DropdownMenuContent>
-                              </DropdownMenu>
-                            </div>
-                          ) : p.status === 'paid' ? (
-                            <Link
-                              href="/financeiro/lancamentos"
-                              target="_blank"
-                              className="text-xs text-blue-600 hover:underline"
-                            >
-                              {t('financeiroContasPagar.viewEntry')}
-                            </Link>
-                          ) : (
-                            <span className="text-xs text-muted-foreground">—</span>
-                          )}
+                          {renderActions(p)}
                         </TableCell>
                       </TableRow>
                     );
@@ -457,6 +462,34 @@ export default function ContasPagarPage() {
                 </TableBody>
               </Table>
             </div>
+            <div className="space-y-2 md:hidden">
+              {payables.map((p) => {
+                const meta = STATUS_META[p.status];
+                return (
+                  <div
+                    key={p.id}
+                    className={cn('space-y-2 rounded-lg border border-border bg-white p-3 text-sm', p.status === 'overdue' && 'bg-red-50/50')}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="min-w-0 break-words font-medium">{p.description}</p>
+                      <Badge variant={meta.variant} className={cn('shrink-0', meta.className)}>{meta.label}</Badge>
+                    </div>
+                    <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                      <dt className="text-muted-foreground">{t('financeiroContasPagar.tableHeaderDueDate')}</dt>
+                      <dd className="text-right">{new Date(`${p.due_date}T12:00:00`).toLocaleDateString('pt-BR')}</dd>
+                      <dt className="text-muted-foreground">{t('financeiroContasPagar.supplierLabel')}</dt>
+                      <dd className="break-words text-right">{p.supplier ?? '—'}</dd>
+                      <dt className="text-muted-foreground">{t('financeiroContasPagar.categoryLabel')}</dt>
+                      <dd className="text-right">{catLabel(p.category)}</dd>
+                      <dt className="text-muted-foreground">{t('financeiroContasPagar.amountLabel')}</dt>
+                      <dd className="text-right font-medium tabular-nums">{fmt(p.amount)}</dd>
+                    </dl>
+                    <div className="flex justify-end border-t border-border pt-2">{renderActions(p)}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </>
           )}
           <ListPagination
             page={listPage}
