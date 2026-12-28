@@ -3539,7 +3539,21 @@
     "vaccine": "New Vaccine",
     "followup": "New Follow-up",
     "task": "New Task",
-    "owner": "New Owner"
+    "owner": "New Owner",
+    "more": "More",
+    "barTitle": "Quick actions",
+    "short": {
+      "patient": "Patient",
+      "owner": "Owner",
+      "appointment": "Schedule",
+      "medicalRecord": "Visit",
+      "prescription": "Rx",
+      "teamMember": "Team",
+      "product": "Product",
+      "vaccine": "Vaccine",
+      "followup": "Follow-up",
+      "task": "Task"
+    }
   },
   "cookieConsent": {
     "ariaLabel": "Cookie notice",

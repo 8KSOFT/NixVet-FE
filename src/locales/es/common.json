@@ -3539,7 +3539,21 @@
     "vaccine": "Nueva Vacuna",
     "followup": "Nuevo Seguimiento",
     "task": "Nueva Tarea",
-    "owner": "Nuevo Responsable"
+    "owner": "Nuevo Responsable",
+    "more": "Más",
+    "barTitle": "Acciones rápidas",
+    "short": {
+      "patient": "Paciente",
+      "owner": "Responsable",
+      "appointment": "Agenda",
+      "medicalRecord": "Atención",
+      "prescription": "Receta",
+      "teamMember": "Equipo",
+      "product": "Producto",
+      "vaccine": "Vacuna",
+      "followup": "Seguimiento",
+      "task": "Tarea"
+    }
   },
   "cookieConsent": {
     "ariaLabel": "Aviso de cookies",

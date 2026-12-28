@@ -73,6 +73,7 @@ import {
 } from "@/config/navigation";
 import { CommandPalette } from "@/components/command-palette";
 import { QuickCreateMenu } from "@/components/quick-create-menu";
+import { MobileActionBar } from "@/components/mobile-action-bar";
 
 const SIDEBAR_COLLAPSED_STORAGE_KEY = "nixvet:sidebar-collapsed";
 
@@ -1056,6 +1057,7 @@ export default function DashboardLayout({
           )}
         </main>
       </div>
+      <MobileActionBar menuAllow={menuAllow} />
       <SetupChecklistWidget />
     </div>
   );
