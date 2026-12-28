@@ -208,6 +208,26 @@ Para a próxima sessão, três saídas, em ordem de custo:
   latência (teste dos 5 apps), mas é assimetria da plataforma que merece prompt
   separado.
 
+### Medido em 28/12/2026 com volume (PV-226): a Agenda estourava o rate limit
+
+Backend da `main` e build de produção locais, clínica com 3.010 pacientes, 2.010
+responsáveis e ~8.000 consultas, Playwright logado (sem `TURNSTILE_SECRET_KEY`
+o login passa).
+
+- **Sadio**: clique até a rota trocar em 26 a 151 ms, fila no navegador de 0 a
+  2 ms, CPU em repouso ~0% no Dashboard e na Agenda. Nem laço nem trava de 5 s.
+- **Causa achada**: `fetchAllListPages` pede de 50 em 50 e a API aceita **30
+  requisições por 10 s, por rota e por usuário**. Acima de ~1.500 linhas vem 429
+  e a consulta inteira é descartada. A visão Ano da Agenda chegava nisso com ~6
+  consultas por dia, mostrando "ThrottlerException" e a grade vazia.
+- **Corrigido na Agenda e no dashboard**: `GET /consultations/calendar` (até 62
+  dias, uma resposta) e `/consultations/calendar/days` (contagem, visão Ano).
+- **Ainda com o risco**: `useTutorsListQuery`, `usePatientsListQuery` sem tutor e
+  `useExamRequestsListQuery`. **Não use `fetchAllListPages` em coleção que cresce
+  com a clínica**; ele serve para catálogo.
+
+Produção não foi medida; o relato de 24/09 não tem volume que explique 429.
+
 ### O que foi corrigido de verdade (e não é a causa)
 
 `menuAllow`/`headerRole` saíram de `useState` + `useEffect` para valor derivado

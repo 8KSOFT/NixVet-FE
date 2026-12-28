@@ -21,6 +21,12 @@ export function getApiErrorMessage(error: unknown, fallbackMessage: string): str
 
   if (!problema) return doErro ?? fallbackMessage;
 
+  // O limitador da API responde com o texto interno do NestJS ("ThrottlerException:
+  // Too Many Requests"), que não diz nada para quem usa a tela.
+  if (problema.status === 429 && /ThrottlerException/i.test(problema.detail ?? '')) {
+    return i18n.t('errors.tooManyRequests');
+  }
+
   const base = problema.detail || doErro || fallbackMessage;
   const codigo = problema.status >= 500 ? codigoDoProblema(problema) : undefined;
   return codigo && !base.includes(codigo) ? i18n.t('errors.withCode', { base, code: codigo }) : base;

@@ -28,6 +28,11 @@ describe('getApiErrorMessage', () => {
     expect(getApiErrorMessage({ isAxiosError: true, code: 'ERR_NETWORK', message: 'Network Error' }, 'x')).toMatch(/Sem conexão/);
   });
 
+  it('429 do limitador vira texto que o usuário entende; 429 com mensagem própria passa', () => {
+    expect(getApiErrorMessage(comResposta(429, { statusCode: 429, message: 'ThrottlerException: Too Many Requests' }), 'x')).toMatch(/Muitos pedidos/);
+    expect(getApiErrorMessage(comResposta(429, { status: 429, detail: 'Código já enviado. Aguarde 60 s.' }), 'x')).toBe('Código já enviado. Aguarde 60 s.');
+  });
+
   it('cancelamento não é erro de rede: cai na mensagem do próprio erro', () => {
     expect(getApiErrorMessage({ isAxiosError: true, code: 'ERR_CANCELED', message: 'canceled' }, 'x')).toBe('canceled');
   });

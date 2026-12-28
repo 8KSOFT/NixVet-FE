@@ -3953,6 +3953,7 @@
     "timeout": "The server took too long to respond. Please try again in a moment.",
     "noConnection": "No connection to the server. Check your internet and try again.",
     "server": "Server error.",
+    "tooManyRequests": "Too many requests in a short time. Wait a few seconds and try again.",
     "withCode": "{{base}} Code: {{code}}",
     "subscriptionIrregular": "Subscription overdue. Settle it to continue.",
     "loadAgenda": "Could not load the schedule.",
