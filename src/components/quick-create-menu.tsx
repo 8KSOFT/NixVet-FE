@@ -45,7 +45,7 @@ export function QuickCreateMenu({ menuAllow, variant = "sidebar", collapsed = fa
           <Button
             variant="outline"
             size="icon"
-            className="size-8.5 rounded-wa border-wa-line bg-white text-wa-ink-2 shadow-none hover:bg-wa-line-2 hover:text-wa-ink"
+            className="size-8.5 rounded-wa border-wa-line bg-card text-wa-ink-2 shadow-none hover:bg-wa-line-2 hover:text-wa-ink"
             aria-label={t("quickCreate.menuTitle")}
           >
             <Plus className="size-4" />

@@ -25,8 +25,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
   // "não foi possível salvar" que a pessoa vai encontrar na tela.
   if (status === 'read_only') {
     return (
-      <div className="flex items-center gap-3 border-b border-amber-300 bg-amber-50 px-5 py-3 text-sm text-amber-900">
-        <Lock className="size-4 shrink-0 text-amber-600" />
+      <div className="flex items-center gap-3 border-b border-amber-300 bg-amber-50 px-5 py-3 text-sm text-amber-900 dark:border-state-warning-fg/30 dark:bg-state-warning-bg dark:text-state-warning-fg">
+        <Lock className="size-4 shrink-0 text-amber-600 dark:text-current" />
         <span className="flex-1">
           <Trans i18nKey="trialBanner.readOnly" components={{ b: <strong /> }} />
         </span>
@@ -44,8 +44,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
   // nenhum: a conta simplesmente parava de responder, sem dizer por quê.
   if (status === 'cancelled') {
     return (
-      <div className="flex items-center gap-3 border-b border-red-300 bg-red-100 px-5 py-3 text-sm text-red-900">
-        <AlertTriangle className="size-4 shrink-0 text-red-600" />
+      <div className="flex items-center gap-3 border-b border-red-300 bg-red-100 px-5 py-3 text-sm text-red-900 dark:border-state-danger-fg/30 dark:bg-state-danger-bg dark:text-state-danger-fg">
+        <AlertTriangle className="size-4 shrink-0 text-red-600 dark:text-current" />
         <span className="flex-1">
           <Trans i18nKey="trialBanner.cancelled" components={{ b: <strong /> }} />
         </span>
@@ -72,8 +72,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
   // Pagamento em atraso
   if (status === 'overdue') {
     return (
-      <div className="flex items-center gap-3 border-b border-red-200 bg-red-50 px-5 py-3 text-sm text-red-800">
-        <AlertTriangle className="size-4 shrink-0 text-red-500" />
+      <div className="flex items-center gap-3 border-b border-red-200 bg-red-50 px-5 py-3 text-sm text-red-800 dark:border-state-danger-fg/30 dark:bg-state-danger-bg dark:text-state-danger-fg">
+        <AlertTriangle className="size-4 shrink-0 text-red-500 dark:text-current" />
         <span className="flex-1">
           <Trans i18nKey="trialBanner.overdue" components={{ b: <strong /> }} />
         </span>
@@ -87,8 +87,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
   // Prazo de 48h pra terminar o cadastro guiado expirou sem concluir
   if (status === 'onboarding_expired') {
     return (
-      <div className="flex items-center gap-3 border-b border-red-300 bg-red-100 px-5 py-3 text-sm text-red-900">
-        <AlertTriangle className="size-4 shrink-0 text-red-600" />
+      <div className="flex items-center gap-3 border-b border-red-300 bg-red-100 px-5 py-3 text-sm text-red-900 dark:border-state-danger-fg/30 dark:bg-state-danger-bg dark:text-state-danger-fg">
+        <AlertTriangle className="size-4 shrink-0 text-red-600 dark:text-current" />
         <span className="flex-1">{t('trialBanner.onboardingExpired')}</span>
         <Link href="/register" className="shrink-0 rounded-md bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700">
           {t('trialBanner.finishSignup')}
@@ -100,8 +100,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
   // Trial expirado
   if (status === 'trial_expired') {
     return (
-      <div className="flex items-center gap-3 border-b border-red-300 bg-red-100 px-5 py-3 text-sm text-red-900">
-        <AlertTriangle className="size-4 shrink-0 text-red-600" />
+      <div className="flex items-center gap-3 border-b border-red-300 bg-red-100 px-5 py-3 text-sm text-red-900 dark:border-state-danger-fg/30 dark:bg-state-danger-bg dark:text-state-danger-fg">
+        <AlertTriangle className="size-4 shrink-0 text-red-600 dark:text-current" />
         <span className="flex-1">{t('trialBanner.trialExpired')}</span>
         <Link href="/billing/upgrade" className="shrink-0 rounded-md bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700">
           {t('trialBanner.choosePlan')}
@@ -114,8 +114,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
   if (status === 'exempt') {
     if (!daysLeft || daysLeft <= 0) return null;
     return (
-      <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-800">
-        <Gift className="size-4 shrink-0 text-emerald-600" />
+      <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-800 dark:border-state-success-fg/30 dark:bg-state-success-bg dark:text-state-success-fg">
+        <Gift className="size-4 shrink-0 text-emerald-600 dark:text-current" />
         <span className="flex-1"><Trans i18nKey="trialBanner.exempt" count={daysLeft} components={{ b: <strong /> }} /></span>
       </div>
     );
@@ -125,8 +125,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
   if (status === 'trial') {
     if (daysLeft === null || daysLeft <= 0) {
       return (
-        <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-800">
-          <AlertTriangle className="size-4 shrink-0 text-emerald-600" />
+        <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-800 dark:border-state-success-fg/30 dark:bg-state-success-bg dark:text-state-success-fg">
+          <AlertTriangle className="size-4 shrink-0 text-emerald-600 dark:text-current" />
           <span className="flex-1">{t('trialBanner.trialToday')}</span>
           <Link href="/billing/upgrade" className="shrink-0 rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-700">
             {t('trialBanner.viewPlans')}
@@ -137,8 +137,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
 
     if (daysLeft <= 2) {
       return (
-        <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-800">
-          <CreditCard className="size-4 shrink-0 text-emerald-600" />
+        <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-800 dark:border-state-success-fg/30 dark:bg-state-success-bg dark:text-state-success-fg">
+          <CreditCard className="size-4 shrink-0 text-emerald-600 dark:text-current" />
           <span className="flex-1">
             <Trans i18nKey="trialBanner.trialSoon" count={daysLeft} components={{ b: <strong /> }} />
           </span>
@@ -151,8 +151,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
 
     if (daysLeft <= 7) {
       return (
-        <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-800">
-          <CreditCard className="size-4 shrink-0 text-emerald-600" />
+        <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-800 dark:border-state-success-fg/30 dark:bg-state-success-bg dark:text-state-success-fg">
+          <CreditCard className="size-4 shrink-0 text-emerald-600 dark:text-current" />
           <span className="flex-1">
             <Trans i18nKey="trialBanner.trialSoon" count={daysLeft} components={{ b: <strong /> }} />
           </span>
@@ -165,8 +165,8 @@ export function TrialBanner({ billing }: TrialBannerProps) {
 
     // > 7 dias — banner informativo verde
     return (
-      <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-800">
-        <Info className="size-4 shrink-0 text-emerald-600" />
+      <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-800 dark:border-state-success-fg/30 dark:bg-state-success-bg dark:text-state-success-fg">
+        <Info className="size-4 shrink-0 text-emerald-600 dark:text-current" />
         <span className="flex-1">
           <Trans i18nKey="trialBanner.trialRunning" count={daysLeft} components={{ b: <strong /> }} />
         </span>

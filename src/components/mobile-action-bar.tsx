@@ -61,7 +61,7 @@ export function MobileActionBar({ menuAllow }: MobileActionBarProps) {
     <>
       <nav
         aria-label={t("quickCreate.barTitle")}
-        className="fixed inset-x-0 bottom-0 z-40 flex h-[calc(4rem+env(safe-area-inset-bottom))] items-stretch border-t border-wa-line bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,.06)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex h-[calc(4rem+env(safe-area-inset-bottom))] items-stretch border-t border-wa-line bg-card pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,.06)] md:hidden"
       >
         {visiveis.map((action) => (
           <button key={action.key} type="button" onClick={() => go(action.href)} className={botao}>
@@ -89,7 +89,7 @@ export function MobileActionBar({ menuAllow }: MobileActionBarProps) {
                 key={action.key}
                 type="button"
                 onClick={() => go(action.href)}
-                className="flex items-center gap-2 rounded-lg border border-wa-line bg-white p-3 text-left text-[13px] font-semibold text-wa-ink active:bg-wa-line-2"
+                className="flex items-center gap-2 rounded-lg border border-wa-line bg-card p-3 text-left text-[13px] font-semibold text-wa-ink active:bg-wa-line-2"
               >
                 <action.icon className="size-4 shrink-0" />
                 <span className="min-w-0 break-words">{t(action.labelKey)}</span>

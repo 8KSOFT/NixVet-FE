@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
+/* `.tema-claro` abre uma ilha clara dentro do escuro (prévia de receita, termo:
+   representam papel). O :where não soma especificidade. */
+@custom-variant dark (&:is(.dark *):not(:where(.tema-claro, .tema-claro *)));
 
 @utility word-spacing-normal {
   word-spacing: normal;
@@ -15,13 +17,6 @@
 }
 
 :root {
-  /* Plataforma não tem modo escuro pronto — força os controles nativos do
-     navegador (inputs, selects, scrollbars) a sempre renderizar no claro,
-     mesmo com o SO em dark mode. "only" (em vez de só "light") também
-     desliga o auto-darkening/force-dark do Chrome Android, que sem isso
-     reescreve as cores da página inteira em alguns aparelhos mesmo sem
-     nenhuma regra @media (prefers-color-scheme: dark) no nosso CSS. */
-  color-scheme: only light;
   --app-header-h: 4rem;
   --app-sidebar-w: 260px;
   --app-sidebar-w-collapsed: 72px;
@@ -29,6 +24,18 @@
      todos os breakpoints, pra páginas como o WhatsApp poderem calcular sua
      altura (100dvh - header - 2x isso) sem o número desalinhar do CSS real. */
   --app-main-py: 1rem;
+}
+
+/* Cores do tema claro, o padrão. `.tema-claro` repete as mesmas para um trecho
+   que precisa continuar claro dentro do escuro. */
+:root,
+.tema-claro {
+  /* Controles nativos do navegador (inputs, selects, scrollbars) sempre no
+     claro, mesmo com o SO em dark mode. "only" (em vez de só "light") também
+     desliga o auto-darkening/force-dark do Chrome Android, que sem isso
+     reescreve as cores da página inteira em alguns aparelhos. O escuro da área
+     logada (PV-215) é a classe `.dark`, abaixo. */
+  color-scheme: only light;
   /* NixVet — healthtech clínico */
   --brand-deep: #12b37f;
   --brand-deep-dark: #09452d;
@@ -74,6 +81,11 @@
      para cartões e divisórias. */
   --input: #8391a0;
   --ring: #0b805c;
+  /* Fundo do menu lateral: igual à cor de ação no claro. É variável própria
+     porque no escuro a cor de ação clareia e o menu, com texto branco, não. */
+  --shell: #0b805c;
+  /* Moldura cinza dos modais de formulário (DashboardCreateFormDialog). */
+  --form-surface: #f2f2f7;
   --radius: 0.625rem;
   --sidebar: #0e1e2f;
   --sidebar-foreground: #ffffff;
@@ -119,6 +131,74 @@
   --wa-out-bg: #fdeef0;
 }
 
+/* Tema escuro (PV-215), só na área logada: a classe vai no <html> (ver
+   src/lib/tema.ts). O tema-contraste.test.ts confere cada par de texto e fundo,
+   e que toda cor do claro tem par aqui. */
+.dark {
+  color-scheme: only dark;
+  --background: #0f1714;
+  --foreground: #e6edea;
+  --card: #16201c;
+  --card-foreground: #e6edea;
+  --popover: #1b2722;
+  --popover-foreground: #e6edea;
+  /* A cor de ação clareia para ser lida sobre o fundo escuro; por isso o texto
+     DENTRO dela é escuro. Branco sobre --primary dá 2,34:1 aqui: use sempre
+     text-primary-foreground. */
+  --primary: #2fbf8f;
+  --primary-hover: #52d0a6;
+  --primary-foreground: #06281c;
+  --secondary: #22302a;
+  --secondary-foreground: #e6edea;
+  --muted: #1c2823;
+  --muted-foreground: #9fb0a8;
+  --accent: #26352f;
+  --accent-foreground: #e6edea;
+  --destructive: #f87171;
+  --destructive-foreground: #3d0a0a;
+  --border: #2a3833;
+  --border-strong: #3d4f47;
+  --state-success-bg: #12382a;
+  --state-success-fg: #6ee7b7;
+  --state-warning-bg: #3a2a10;
+  --state-warning-fg: #fbbf6b;
+  --state-danger-bg: #3d1a20;
+  --state-danger-fg: #fda4af;
+  --state-info-bg: #17294d;
+  --state-info-fg: #93c5fd;
+  --input: #6b7d75;
+  --ring: #2fbf8f;
+  --shell: #0b4634;
+  --form-surface: #121b17;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+
+  --wa-brand-50: #12382a;
+  --wa-brand-100: #17493a;
+  --wa-green-bg: #12382a;
+  --wa-ink: #e6edea;
+  --wa-ink-2: #a9b8b1;
+  --wa-ink-3: #8fa098;
+  --wa-line: #2a3833;
+  --wa-line-2: #1f2c26;
+  --wa-bg: #121b17;
+  --wa-warn: #fbbf6b;
+  --wa-warn-bg: #3a2a10;
+  --wa-blue: #93c5fd;
+  --wa-blue-bg: #17294d;
+  --wa-pink: #f9a8d4;
+  --wa-pink-bg: #3d1a2e;
+  --wa-pink-soft: #5a2643;
+  --wa-in: #6ee7b7;
+  --wa-in-bg: #12382a;
+  --wa-out: #fda4af;
+  --wa-out-bg: #3d1a20;
+}
+
+/* `color` é herdada já calculada: sem isto o texto da ilha viria do escuro. */
+.tema-claro {
+  color: var(--foreground);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -148,6 +228,8 @@
   --color-state-info-fg: var(--state-info-fg);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-shell: var(--shell);
+  --color-form-surface: var(--form-surface);
   --color-brand-deep: var(--brand-deep);
   --color-brand-deep-orange: var(--brand-deep-orange);
   --color-brand-deep-dark: var(--brand-deep-dark);

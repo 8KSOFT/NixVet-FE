@@ -48,6 +48,8 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { SeletorDeTema } from "@/components/tema/SeletorDeTema";
+import { TemaDaAreaLogada } from "@/components/tema/TemaDaAreaLogada";
 import { fetchPublicBranding } from "@/lib/branding";
 import { useMinhasPermissoesQuery } from '@/hooks/apiHooks/useMinhasPermissoes';
 import { useBillingStatus } from "@/hooks/useBillingStatus";
@@ -92,23 +94,23 @@ function notificationTypeMeta(type: string, t: TFunction): {
   badgeClass: string;
 } {
   if (type === "emergency") {
-    return { label: t("notifications.types.emergency"), icon: AlertOctagon, badgeClass: "bg-red-100 text-red-600" };
+    return { label: t("notifications.types.emergency"), icon: AlertOctagon, badgeClass: "bg-red-100 text-red-600 dark:bg-state-danger-bg dark:text-state-danger-fg" };
   }
   if (type === "human_attention") {
-    return { label: t("notifications.types.humanAttention"), icon: UserRound, badgeClass: "bg-amber-100 text-amber-600" };
+    return { label: t("notifications.types.humanAttention"), icon: UserRound, badgeClass: "bg-amber-100 text-amber-600 dark:bg-state-warning-bg dark:text-state-warning-fg" };
   }
   if (type === "conversation_alert") {
     return {
       label: t("notifications.types.conversationAlert"),
       icon: MessageSquare,
-      badgeClass: "bg-amber-100 text-amber-600",
+      badgeClass: "bg-amber-100 text-amber-600 dark:bg-state-warning-bg dark:text-state-warning-fg",
     };
   }
   if (type === "low_stock") {
-    return { label: t("notifications.types.lowStock"), icon: PackageX, badgeClass: "bg-amber-100 text-amber-600" };
+    return { label: t("notifications.types.lowStock"), icon: PackageX, badgeClass: "bg-amber-100 text-amber-600 dark:bg-state-warning-bg dark:text-state-warning-fg" };
   }
   if (type === "payment_reminder") {
-    return { label: t("notifications.types.paymentReminder"), icon: Receipt, badgeClass: "bg-amber-100 text-amber-600" };
+    return { label: t("notifications.types.paymentReminder"), icon: Receipt, badgeClass: "bg-amber-100 text-amber-600 dark:bg-state-warning-bg dark:text-state-warning-fg" };
   }
   return { label: t("notifications.types.default"), icon: Bell, badgeClass: "bg-primary/10 text-primary" };
 }
@@ -146,7 +148,7 @@ function NotificationsBell() {
       <Button
         variant="outline"
         size="icon"
-        className="relative size-8.5 rounded-wa border-wa-line bg-white text-wa-ink-2 shadow-none hover:bg-wa-line-2 hover:text-wa-ink"
+        className="relative size-8.5 rounded-wa border-wa-line bg-card text-wa-ink-2 shadow-none hover:bg-wa-line-2 hover:text-wa-ink"
         onClick={() => setOpen(true)}
         aria-label={t("notifications.title")}
       >
@@ -584,7 +586,7 @@ function SidebarNav({
               prefetch={false}
               aria-current={activeKey === BALCAO_NAV_ITEM.key ? "page" : undefined}
               className={cn(
-                "flex w-full items-center justify-center gap-1.5 rounded-wa bg-white py-1.75 text-[13.5px] font-semibold text-wa-brand-700 shadow-sm transition-colors duration-150 hover:bg-white/90 md:py-2.25",
+                "flex w-full items-center justify-center gap-1.5 rounded-wa bg-white py-1.75 text-[13.5px] font-semibold text-wa-brand-700 dark:text-shell shadow-sm transition-colors duration-150 hover:bg-white/90 md:py-2.25",
                 activeKey === BALCAO_NAV_ITEM.key && "ring-2 ring-white/40 ring-offset-2 ring-offset-wa-brand-600",
                 collapsed && "px-0",
                 isNavItemLocked(BALCAO_NAV_ITEM.key) && "opacity-50",
@@ -852,6 +854,7 @@ export default function DashboardLayout({
 
   return (
     <div className="flex min-h-screen bg-background">
+      <TemaDaAreaLogada />
       <CommandPalette
         open={commandPaletteOpen}
         onOpenChange={setCommandPaletteOpen}
@@ -860,7 +863,7 @@ export default function DashboardLayout({
 
       <a
         href="#conteudo-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus:ring-2 focus:ring-ring"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus:ring-2 focus:ring-ring"
       >
         {t("a11y.skipToContent")}
       </a>
@@ -868,7 +871,7 @@ export default function DashboardLayout({
       {/* Desktop sidebar — painel sólido (menos camadas que card + sombra) */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 border-r border-wa-brand-600 bg-wa-brand-600 text-sidebar-foreground transition-[width] duration-200 ease-out",
+          "fixed inset-y-0 left-0 z-50 border-r border-shell bg-shell text-sidebar-foreground transition-[width] duration-200 ease-out",
           collapsed ? "w-(--app-sidebar-w-collapsed)" : "w-(--app-sidebar-w)",
           "hidden md:flex flex-col",
         )}
@@ -892,7 +895,7 @@ export default function DashboardLayout({
           side="left"
           // h-dvh (viewport dinâmico): 100vh no mobile inclui a área atrás da
           // barra do navegador e cortava o final do menu.
-          className="w-[min(100%,280px)] h-dvh border-0 bg-wa-brand-600 p-0 text-sidebar-foreground shadow-none [&>button]:text-white [&>button]:ring-offset-sidebar"
+          className="w-[min(100%,280px)] h-dvh border-0 bg-shell p-0 text-sidebar-foreground shadow-none [&>button]:text-white [&>button]:ring-offset-sidebar"
         >
           <SheetHeader className="sr-only">
             <SheetTitle>{t("appShell.menu")}</SheetTitle>
@@ -943,7 +946,7 @@ export default function DashboardLayout({
             >
               <Search className="size-4 shrink-0" />
               <span className="flex-1 text-left text-[13.5px]">{t("shared.search")}</span>
-              <kbd className="rounded-[5px] border border-wa-line bg-white px-1.5 py-0.5 text-xs font-semibold text-wa-ink-2">
+              <kbd className="rounded-[5px] border border-wa-line bg-card px-1.5 py-0.5 text-xs font-semibold text-wa-ink-2">
                 Ctrl+K
               </kbd>
             </button>
@@ -990,7 +993,7 @@ export default function DashboardLayout({
                         className="object-cover"
                       />
                     ) : null}
-                    <AvatarFallback className="bg-wa-brand-600 text-[12.5px] font-bold text-white">
+                    <AvatarFallback className="bg-wa-brand-600 text-[12.5px] font-bold text-primary-foreground">
                       {saudacao.iniciais}
                     </AvatarFallback>
                   </Avatar>
@@ -1020,11 +1023,12 @@ export default function DashboardLayout({
                       href="/settings"
                       className="flex items-center gap-2"
                     >
-                      <Settings className="size-4 text-black" />
+                      <Settings className="size-4 text-black dark:text-current" />
                       {t("userMenu.settings")}
                     </Link>
                   </DropdownMenuItem>
                 )}
+                <SeletorDeTema papel={headerRole} />
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   className="flex items-center gap-2"

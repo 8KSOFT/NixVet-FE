@@ -37,7 +37,7 @@ export function DashboardCreateFormDialog({
           // p-0/pb-0 cancelam o padding do DialogContent base (inclusive o
           // md:pb-6 do dialog "normal") — este componente é 100% p-0 por
           // fora, quem dá respiro é o próprio rodapé interno (px-5 pb-5).
-          'flex flex-col overflow-hidden border-none bg-white p-0 pb-0',
+          'flex flex-col overflow-hidden border-none bg-card p-0 pb-0',
           // Largura padrão pensada pra formulário de 1-2 colunas (a maioria
           // das telas). Telas com conteúdo genuinamente largo (ex.: prévia
           // lado a lado, tabela de itens) pedem um `contentClassName` maior
@@ -54,13 +54,13 @@ export function DashboardCreateFormDialog({
       >
         <div
           className={cn(
-            'flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-border-strong bg-[#F2F2F7]',
+            'flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-border-strong bg-form-surface',
             containerClassName,
           )}
         >
           <DialogHeader
             className={cn(
-              'flex min-h-0 flex-1 flex-col items-start justify-between gap-0 rounded-2xl bg-[#F2F2F7] text-left',
+              'flex min-h-0 flex-1 flex-col items-start justify-between gap-0 rounded-2xl bg-form-surface text-left',
               headerClassName,
             )}
           >
@@ -88,14 +88,14 @@ export function DashboardCreateFormDialog({
             <div
               data-slot="dialog-scroll-body"
               className={cn(
-                'w-full min-h-0 flex-1 overflow-y-auto rounded-2xl border-t border-border-strong bg-white p-5',
+                'w-full min-h-0 flex-1 overflow-y-auto rounded-2xl border-t border-border-strong bg-card p-5',
                 bodyClassName,
               )}
             >
               {children}
             </div>
             {footer && (
-              <div className={cn('w-full shrink-0 bg-white px-5 pb-5 pt-4 md:pt-6', footerClassName)}>{footer}</div>
+              <div className={cn('w-full shrink-0 bg-card px-5 pb-5 pt-4 md:pt-6', footerClassName)}>{footer}</div>
             )}
           </DialogHeader>
         </div>
