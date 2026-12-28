@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { trocarIdioma } from '@/lib/i18n/instance';
 import {
   BR_TIMEZONE,
   formatConsultationWeekdayDate,
   formatDateBr,
+  formatDiaPorExtenso,
   formatTimeBr,
   formatTimeRangeBr,
 } from './datetime-br';
@@ -29,5 +31,19 @@ describe('datetime-br', () => {
     const d = new Date('2026-10-28T12:00:00Z');
     expect(formatDateBr(d)).toBe('28/10/2026');
     expect(formatDateBr(d.getTime())).toBe('28/10/2026');
+  });
+});
+
+// Regressão: a visão Dia da agenda mostrava "28 de December de 2026" em português.
+describe('formatDiaPorExtenso', () => {
+  afterEach(() => trocarIdioma('pt'));
+
+  it.each([
+    ['pt', '28 de dezembro de 2026'],
+    ['en', 'December 28, 2026'],
+    ['es', '28 de diciembre de 2026'],
+  ] as const)('%s', async (idioma, esperado) => {
+    await trocarIdioma(idioma);
+    expect(formatDiaPorExtenso(new Date(2026, 11, 28))).toBe(esperado);
   });
 });
