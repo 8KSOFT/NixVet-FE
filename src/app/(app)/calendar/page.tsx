@@ -71,7 +71,8 @@ import {
 import { useCreateMedicalRecordMutation } from '@/hooks/apiHooks/useMedicalRecords';
 import { useCreatePatientMutation } from '@/hooks/apiHooks/usePatients';
 import { PacienteBusca } from '@/components/paciente-busca';
-import { useTutorsListQuery, useCreateTutorMutation } from '@/hooks/apiHooks/useTutors';
+import { ResponsavelBusca } from '@/components/responsavel-busca';
+import { useCreateTutorMutation } from '@/hooks/apiHooks/useTutors';
 import { useVeterinariansQuery } from '@/hooks/apiHooks/useUsers';
 import { useResourcesListQuery } from '@/hooks/apiHooks/useResources';
 import { useAppointmentTypesQuery } from '@/hooks/apiHooks/useAppointmentTypes';
@@ -402,7 +403,6 @@ function CalendarContent() {
   const [patientFilterTutorId, setPatientFilterTutorId] = useState('');
 
   // ── Quick-register new patient/tutor inline ──
-  const { data: tutors = [] } = useTutorsListQuery(modalVisible);
   const [newPatientMode, setNewPatientMode] = useState(false);
   const [newTutorMode, setNewTutorMode] = useState(false); // false = select existing, true = create new
   const [creatingPatient, setCreatingPatient] = useState(false);
@@ -1252,26 +1252,15 @@ function CalendarContent() {
               <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="space-y-2 min-w-0 w-full">
                   <Label>{t('calendar.appointmentDialog.tutorLabel')}</Label>
-                  <Select
-                    value={patientFilterTutorId || '_all'}
-                    onValueChange={(v) => {
-                      const id = v === '_all' ? '' : v;
+                  <ResponsavelBusca
+                    value={patientFilterTutorId}
+                    onChange={(id) => {
                       setPatientFilterTutorId(id);
                       setFormData((p) => ({ ...p, patient_id: '' }));
                     }}
-                  >
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder={t('calendar.appointmentDialog.allTutorsPlaceholder')} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="_all">{t('calendar.appointmentDialog.allOption')}</SelectItem>
-                      {tutors.map((t) => (
-                        <SelectItem key={t.id} value={t.id}>
-                          {t.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                    placeholder={t('calendar.appointmentDialog.allTutorsPlaceholder')}
+                    opcaoVazia={t('calendar.appointmentDialog.allOption')}
+                  />
                 </div>
                 <div className="space-y-2 min-w-0 w-full">
                   <Label>{t('calendar.appointmentDialog.patientLabel')}</Label>
@@ -1296,26 +1285,15 @@ function CalendarContent() {
               <div className="space-y-4 md:space-y-6">
                 <div className="space-y-2">
                   <Label>{t('calendar.appointmentDialog.tutorLabel')}</Label>
-                  <Select
-                    value={patientFilterTutorId || '_all'}
-                    onValueChange={(v) => {
-                      const id = v === '_all' ? '' : v;
+                  <ResponsavelBusca
+                    value={patientFilterTutorId}
+                    onChange={(id) => {
                       setPatientFilterTutorId(id);
                       setFormData((p) => ({ ...p, patient_id: '' }));
                     }}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder={t('calendar.appointmentDialog.allTutorsPlaceholder')} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="_all">{t('calendar.appointmentDialog.allOption')}</SelectItem>
-                      {tutors.map((t) => (
-                        <SelectItem key={t.id} value={t.id}>
-                          {t.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                    placeholder={t('calendar.appointmentDialog.allTutorsPlaceholder')}
+                    opcaoVazia={t('calendar.appointmentDialog.allOption')}
+                  />
                 </div>
                 <div className="border border-primary/30 rounded-lg p-3 bg-primary/5 space-y-4">
                   <div className="flex items-center justify-between">
@@ -1428,18 +1406,13 @@ function CalendarContent() {
                     </div>
 
                     {!newTutorMode ? (
-                      <Select value={newTutorId} onValueChange={setNewTutorId}>
-                        <SelectTrigger className="w-full h-8 text-sm">
-                          <SelectValue placeholder={t('calendar.appointmentDialog.selectTutorOptional')} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {tutors.map((t) => (
-                            <SelectItem key={t.id} value={t.id}>
-                              {t.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      <ResponsavelBusca
+                        value={newTutorId}
+                        onChange={setNewTutorId}
+                        placeholder={t('calendar.appointmentDialog.selectTutorOptional')}
+                        opcaoVazia={t('medicalRecords.dialog.noTutorOption')}
+                        className="h-8 text-sm"
+                      />
                     ) : (
                       <>
                         <div className="space-y-4">

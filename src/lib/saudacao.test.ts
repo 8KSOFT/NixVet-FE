@@ -16,6 +16,20 @@ describe('saudacaoDoUsuario (PV-214)', () => {
     });
   });
 
+  it('tratamento acompanha o nome e não conta nas iniciais', () => {
+    expect(saudacaoDoUsuario('Dra. Camila Ferraz', 'Veterinário(a)')).toEqual({
+      primeiroNome: 'Dra. Camila',
+      iniciais: 'CF',
+    });
+    expect(saudacaoDoUsuario('Prof. Dr. João Reis', 'x')).toEqual({ primeiroNome: 'Prof. Dr. João', iniciais: 'JR' });
+    expect(saudacaoDoUsuario('dr Marcos', 'x')).toEqual({ primeiroNome: 'dr Marcos', iniciais: 'MA' });
+  });
+
+  it('nome que só começa parecido, ou só o tratamento, fica como está', () => {
+    expect(saudacaoDoUsuario('Drauzio Lima', 'x').primeiroNome).toBe('Drauzio');
+    expect(saudacaoDoUsuario('Dra.', 'x').primeiroNome).toBe('Dra.');
+  });
+
   it('ignora espaços sobrando', () => {
     expect(saudacaoDoUsuario('  Bia   Lima  ', 'Recepção').primeiroNome).toBe('Bia');
   });

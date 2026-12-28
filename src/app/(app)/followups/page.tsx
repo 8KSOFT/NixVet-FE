@@ -5,6 +5,7 @@ import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import { useTranslation } from 'react-i18next';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import type { FollowupFormValues } from '@/app/types/exam-followup';
+import type { ExamRequest } from '@/app/types/exam-request';
 import { Button } from '@/components/ui/button';
 import { DashboardCreateFormDialog } from '@/components/dashboard-create-form-dialog';
 import { Input } from '@/components/ui/input';
@@ -13,7 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, useWatch, Controller } from 'react-hook-form';
 import { Loader2, Plus, CheckCircle2, XCircle } from 'lucide-react';
 import { API_PAGE_SIZE } from '@/lib/pagination';
 import { ListPagination } from '@/components/list-pagination';
@@ -24,8 +25,15 @@ import {
   useMarkFollowupResultAvailableMutation,
   useUpdateFollowupStatusMutation,
 } from '@/hooks/apiHooks/useExamFollowups';
-import { useExamRequestsListQuery } from '@/hooks/apiHooks/useExamRequests';
+import { usePatientExamRequestsQuery } from '@/hooks/apiHooks/useExamRequests';
 import { PacienteBusca } from '@/components/paciente-busca';
+
+/** "28/12/2026 · Hemograma, Raio-X": a data e os exames, que é como a equipe reconhece o pedido. */
+function rotuloSolicitacao(e: Pick<ExamRequest, 'createdAt' | 'requested_exams'>): string {
+  const data = new Date(e.createdAt).toLocaleDateString('pt-BR');
+  const exames = e.requested_exams?.join(', ');
+  return exames ? `${data} · ${exames}` : data;
+}
 
 function FollowupsContent() {
   const { t } = useTranslation();
@@ -35,7 +43,13 @@ function FollowupsContent() {
   const [awaitingPage, setAwaitingPage] = useState(1);
   const [allPage, setAllPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
-  const { register, handleSubmit, reset, control } = useForm<FollowupFormValues>();
+  const { register, handleSubmit, reset, control, setValue } = useForm<FollowupFormValues>();
+  const pacienteId = useWatch({ control, name: 'patient_id' });
+  const {
+    data: examRequests = [],
+    isLoading: loadingExames,
+    isError: erroExames,
+  } = usePatientExamRequestsQuery(modalOpen ? pacienteId : null);
 
   // Entrada vinda do "+ Novo" (Command Palette / menu global) — abre o dialog de
   // criação já existente e limpa o parâmetro da URL logo em seguida.
@@ -49,7 +63,6 @@ function FollowupsContent() {
 
   const { data: awaitingPageData, isLoading: loadingAwaiting } = useAwaitingFollowupsQuery(awaitingPage);
   const { data: allPageData, isLoading: loadingAll } = useFollowupsQuery(allPage);
-  const { data: examRequests = [] } = useExamRequestsListQuery();
   const loading = loadingAwaiting || loadingAll;
 
   const awaiting = awaitingPageData?.items ?? [];
@@ -65,7 +78,8 @@ function FollowupsContent() {
 
   const onSubmit = async (values: FollowupFormValues) => {
     try {
-      await createFollowup.mutateAsync(values);
+      // Data opcional: o campo vazio vira '' e a API recusa ('' não é data).
+      await createFollowup.mutateAsync({ ...values, expected_result_date: values.expected_result_date || undefined });
       setModalOpen(false);
       reset();
     } catch (error: unknown) {
@@ -95,6 +109,15 @@ function FollowupsContent() {
     result_available: t('followups.statusResultAvailable'),
     closed: t('followups.statusClosed'),
   };
+  const avisoExames = !pacienteId
+    ? t('followups.selectPatientFirst')
+    : loadingExames
+      ? t('followups.loading')
+      : erroExames
+        ? t('followups.examRequestsError')
+        : examRequests.length === 0
+          ? t('followups.noExamRequests')
+          : t('followups.select');
   const followupStatusLabel = (status: string) => followupStatusLabels[status] ?? status;
 
   return (
@@ -346,28 +369,7 @@ function FollowupsContent() {
         }
       >
         <form id="followup-create-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4 md:space-y-6">
-          <div className="space-y-2">
-            <Label>{t('followups.examRequest')}</Label>
-            <Controller
-              name="exam_request_id"
-              control={control}
-              rules={{ required: true }}
-              render={({ field }) => (
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <SelectTrigger>
-                    <SelectValue placeholder={t('followups.select')} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {examRequests.map((e) => (
-                      <SelectItem key={e.id} value={e.id}>
-                        {e.id}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            />
-          </div>
+          {/* Paciente primeiro: a lista de solicitações é só a dele. */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <Label>{t('followups.patient')}</Label>
@@ -378,7 +380,10 @@ function FollowupsContent() {
                 render={({ field }) => (
                   <PacienteBusca
                     value={field.value}
-                    onChange={(v) => field.onChange(v)}
+                    onChange={(v) => {
+                      field.onChange(v);
+                      setValue('exam_request_id', '');
+                    }}
                     placeholder={t('followups.select')}
                   />
                 )}
@@ -388,6 +393,32 @@ function FollowupsContent() {
               <Label>{t('followups.expectedResultDate')}</Label>
               <Input type="date" {...register('expected_result_date')} />
             </div>
+          </div>
+          <div className="space-y-2">
+            <Label>{t('followups.examRequest')}</Label>
+            <Controller
+              name="exam_request_id"
+              control={control}
+              rules={{ required: true }}
+              render={({ field }) => (
+                <Select
+                  onValueChange={field.onChange}
+                  value={field.value ?? ''}
+                  disabled={!pacienteId || examRequests.length === 0}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder={avisoExames} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {examRequests.map((e) => (
+                      <SelectItem key={e.id} value={e.id}>
+                        {rotuloSolicitacao(e)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
           </div>
         </form>
       </DashboardCreateFormDialog>

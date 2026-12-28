@@ -381,8 +381,6 @@
     "searchPlaceholderShort": "Paciente, motivo, veterinario",
     "tutorFilterPlaceholder": "Filtrar por responsable",
     "tutorFilterPlaceholderShort": "Responsable",
-    "tutorFilterSearchPlaceholder": "Buscar responsable...",
-    "tutorFilterEmpty": "Ningún responsable encontrado",
     "tutorFilterAll": "Todos los responsables",
     "emptyState": "No se encontraron historias clínicas.",
     "noGuardian": "Sin responsable",
@@ -424,7 +422,6 @@
       "chiefComplaintPlaceholder": "Describa el motivo de consulta del responsable...",
       "savePatient": "Guardar animal",
       "tutorLabel": "Responsable",
-      "noTutorsPlaceholder": "Ningún responsable registrado",
       "noTutorOption": "Sin responsable (emergencia)",
       "newTutorTitle": "Registrar nuevo responsable",
       "newTutorButton": "Nuevo responsable",
@@ -498,7 +495,10 @@
     "statusPendingResult": "Esperando resultado",
     "statusAwaitingFollowup": "Esperando seguimiento",
     "statusResultAvailable": "Resultado disponible",
-    "statusClosed": "Cerrado"
+    "statusClosed": "Cerrado",
+    "selectPatientFirst": "Seleccione primero el paciente",
+    "noExamRequests": "Este paciente no tiene solicitudes de examen",
+    "examRequestsError": "No fue posible cargar las solicitudes"
   },
   "prontuario": {
     "back": "Volver",
@@ -3451,6 +3451,13 @@
     "loading": "Cargando…",
     "empty": "No se encontraron pacientes.",
     "error": "No fue posible buscar los pacientes."
+  },
+  "tutorPicker": {
+    "placeholder": "Seleccione el responsable",
+    "searchPlaceholder": "Buscar por nombre o CPF…",
+    "loading": "Cargando…",
+    "empty": "No se encontraron responsables.",
+    "error": "No fue posible buscar los responsables."
   },
   "productPicker": {
     "placeholder": "Seleccione el producto",

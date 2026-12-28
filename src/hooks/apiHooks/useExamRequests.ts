@@ -10,14 +10,18 @@ export const examRequestKeys = {
   all: ['exam-requests'] as const,
   lists: () => [...examRequestKeys.all, 'list'] as const,
   list: (page: number) => [...examRequestKeys.lists(), { page }] as const,
-  allFlat: () => [...examRequestKeys.all, 'all'] as const,
+  byPatient: (patientId: string) => [...examRequestKeys.all, 'by-patient', patientId] as const,
 };
 
-/** Lista completa de solicitações de exame (todas as páginas) — usada em selects. */
-export function useExamRequestsListQuery() {
+/**
+ * Solicitações de exame de UM paciente, da mais recente para a mais antiga.
+ * Sem paciente não busca: a lista da clínica inteira passa do rate limit (PV-226).
+ */
+export function usePatientExamRequestsQuery(patientId: string | null | undefined) {
   return useQuery({
-    queryKey: examRequestKeys.allFlat(),
-    queryFn: () => fetchAllListPages<ExamRequest>('/exam-requests'),
+    queryKey: examRequestKeys.byPatient(patientId ?? ''),
+    queryFn: () => fetchAllListPages<ExamRequest>('/exam-requests', { patient_id: patientId ?? '' }),
+    enabled: !!patientId,
   });
 }
 

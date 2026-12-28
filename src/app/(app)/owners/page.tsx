@@ -42,7 +42,7 @@ import {
   useUpdateTutorMutation,
   tutorKeys,
 } from '@/hooks/apiHooks/useTutors';
-import { usePatientsListQuery } from '@/hooks/apiHooks/usePatients';
+import { useTutorPatientsQuery } from '@/hooks/apiHooks/usePatients';
 import { useHasPermission } from '@/hooks/useHasPermission';
 import { OwnerFinancePanel } from './OwnerFinancePanel';
 import { ProfilePhoto, ProfilePhotoUploader } from '@/components/shared/profile-photo';
@@ -99,7 +99,7 @@ const formatCpfDisplay = (text: string) => {
 /** Lista de pets de um responsável — só busca quando a sanfona é aberta (o componente só monta nesse momento). */
 function OwnerPetsList({ tutorId }: { tutorId: string }) {
   const { t } = useTranslation('common');
-  const { data: pets, isLoading } = usePatientsListQuery(tutorId);
+  const { data: pets, isLoading } = useTutorPatientsQuery(tutorId);
   // Responsáveis é uma das telas da recepção, e o prontuário do pet exige
   // `medical_records.read`, que ela não tem: o atalho levava direto a uma tela
   // que agora responde 403 em cada uma das buscas que ela faz.

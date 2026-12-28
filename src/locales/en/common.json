@@ -381,8 +381,6 @@
     "searchPlaceholderShort": "Patient, complaint, vet",
     "tutorFilterPlaceholder": "Filter by owner",
     "tutorFilterPlaceholderShort": "Owner",
-    "tutorFilterSearchPlaceholder": "Search owner...",
-    "tutorFilterEmpty": "No owner found",
     "tutorFilterAll": "All owners",
     "emptyState": "No medical records found.",
     "noGuardian": "No owner",
@@ -424,7 +422,6 @@
       "chiefComplaintPlaceholder": "Describe the owner's complaint...",
       "savePatient": "Save patient",
       "tutorLabel": "Owner",
-      "noTutorsPlaceholder": "No owners registered",
       "noTutorOption": "No owner (emergency)",
       "newTutorTitle": "Register new owner",
       "newTutorButton": "New owner",
@@ -498,7 +495,10 @@
     "statusPendingResult": "Awaiting result",
     "statusAwaitingFollowup": "Awaiting follow-up",
     "statusResultAvailable": "Result available",
-    "statusClosed": "Closed"
+    "statusClosed": "Closed",
+    "selectPatientFirst": "Select the patient first",
+    "noExamRequests": "This patient has no exam requests",
+    "examRequestsError": "Could not load the exam requests"
   },
   "prontuario": {
     "back": "Back",
@@ -3451,6 +3451,13 @@
     "loading": "Loading…",
     "empty": "No patients found.",
     "error": "Could not search patients."
+  },
+  "tutorPicker": {
+    "placeholder": "Select the owner",
+    "searchPlaceholder": "Search by name or CPF…",
+    "loading": "Loading…",
+    "empty": "No owners found.",
+    "error": "Could not search owners."
   },
   "productPicker": {
     "placeholder": "Select the product",

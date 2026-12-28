@@ -222,9 +222,10 @@ o login passa).
   consultas por dia, mostrando "ThrottlerException" e a grade vazia.
 - **Corrigido na Agenda e no dashboard**: `GET /consultations/calendar` (até 62
   dias, uma resposta) e `/consultations/calendar/days` (contagem, visão Ano).
-- **Ainda com o risco**: `useTutorsListQuery`, `usePatientsListQuery` sem tutor e
-  `useExamRequestsListQuery`. **Não use `fetchAllListPages` em coleção que cresce
-  com a clínica**; ele serve para catálogo.
+- **Corrigido nas listas**: responsável se escolhe com `ResponsavelBusca` e paciente
+  com `PacienteBusca` (busca no servidor, 20 por vez); solicitação de exame vem só
+  do paciente escolhido. **Não use `fetchAllListPages` em coleção que cresce com a
+  clínica**; ele serve para catálogo ou para o recorte de um paciente/responsável.
 
 Produção não foi medida; o relato de 24/09 não tem volume que explique 429.
 
