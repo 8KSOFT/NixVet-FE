@@ -73,6 +73,7 @@
     "rimraf": "^5.0.5",
     "inflight": "^1.0.6",
     "tmp": "^0.2.3",
+    "@radix-ui/react-dialog": "1.1.15",
     "@eslint/eslintrc": {
       "minimatch": "^3.1.2"
     }
