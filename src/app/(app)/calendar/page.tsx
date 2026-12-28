@@ -53,7 +53,7 @@ import {
 } from 'lucide-react';
 import { formatTimeBr, formatConsultationWeekdayDate, formatTimeRangeBr } from '@/lib/datetime-br';
 import { useTranslation } from 'react-i18next';
-import { useCurrencyFormatter, resolveAppLanguage, CURRENCY_BY_LANGUAGE } from '@/lib/i18n/currency';
+import { useCurrencyFormatter } from '@/lib/i18n/currency';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import type { AvailabilitySlot, Consultation } from '@/app/types/consultation';
 import type { GoogleEvent } from '@/app/types/google-integration';
@@ -155,9 +155,8 @@ function SlotSelect({
 }
 
 function CalendarContent() {
-  const { t, i18n } = useTranslation('common');
+  const { t } = useTranslation('common');
   const fmt = useCurrencyFormatter();
-  const currencySymbol = CURRENCY_BY_LANGUAGE[resolveAppLanguage(i18n.language)].symbol;
   const WEEKDAYS = [
     t('calendar.weekdaysShort.sun'),
     t('calendar.weekdaysShort.mon'),
@@ -1602,7 +1601,7 @@ function CalendarContent() {
             />
           </div>
           <div className="space-y-2">
-            <Label>{t('calendar.appointmentDialog.priceLabel', { symbol: currencySymbol })}</Label>
+            <Label>{t('calendar.appointmentDialog.priceLabel')}</Label>
             <CurrencyInput
               value={formData.price}
               onValueChange={(v) => setFormData((p) => ({ ...p, price: v }))}
