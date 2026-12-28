@@ -12,10 +12,8 @@ import { telefoneValido } from '@/lib/telefone';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { toast } from 'sonner';
-import { Loader2, Plus, Search, UserPlus, PawPrint, ChevronRight, ChevronsUpDown, Check, X } from 'lucide-react';
+import { Loader2, Plus, Search, UserPlus, PawPrint, ChevronRight } from 'lucide-react';
 import { API_PAGE_SIZE } from '@/lib/pagination';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { ListPagination } from '@/components/list-pagination';
@@ -26,7 +24,8 @@ import type { MedicalRecord, MedicalRecordPatientRef } from '@/app/types/medical
 import { useCreateMedicalRecordMutation, useMedicalRecordsQuery } from '@/hooks/apiHooks/useMedicalRecords';
 import { useCreatePatientMutation } from '@/hooks/apiHooks/usePatients';
 import { PacienteBusca } from '@/components/paciente-busca';
-import { useTutorsListQuery, useCreateTutorMutation } from '@/hooks/apiHooks/useTutors';
+import { ResponsavelBusca } from '@/components/responsavel-busca';
+import { useCreateTutorMutation } from '@/hooks/apiHooks/useTutors';
 import { EstadoErro } from '@/components/estado-erro';
 import { useVeterinariansQuery } from '@/hooks/apiHooks/useUsers';
 
@@ -92,7 +91,6 @@ export default function MedicalRecordsListPage() {
   const [modalVisible, setModalVisible] = useState(false);
   const [filterPatient] = useState('');
   const [filterTutor, setFilterTutor] = useState('');
-  const [tutorFilterOpen, setTutorFilterOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [listPage, setListPage] = useState(1);
 
@@ -119,15 +117,6 @@ export default function MedicalRecordsListPage() {
   const listTotal = recordsPage?.total ?? 0;
   const listTotalPages = recordsPage?.totalPages ?? 1;
 
-  // A lista completa de tutores (todas as páginas) só alimenta selects — a grade de
-  // pastas usa `record.patient`/`record.patient.tutor`, que já vêm em cada linha.
-  // Tutores: o combobox de filtro (ao abrir), o dialog de novo paciente, e enquanto
-  // houver filtro ativo, pro nome do tutor escolhido no botão (o staleTime do hook
-  // evita refazer a varredura aqui). Pacientes do dialog "Nova ficha" são buscados
-  // no servidor pelo `PacienteBusca`, sem baixar a lista inteira.
-  const { data: tutors = [], isFetching: loadingTutors } = useTutorsListQuery(
-    tutorFilterOpen || patientModal || !!filterTutor,
-  );
   const { data: vets = [] } = useVeterinariansQuery();
 
   const createRecord = useCreateMedicalRecordMutation();
@@ -140,7 +129,6 @@ export default function MedicalRecordsListPage() {
     setListPage(1);
   }, [filterPatient, filterTutor]);
 
-  const selectedTutorName = tutors.find((tu) => tu.id === filterTutor)?.name;
 
   const handleCreate = async () => {
     if (!form.patient_id) {
@@ -278,70 +266,18 @@ export default function MedicalRecordsListPage() {
               rápido. Passa tutor_id pro backend (useMedicalRecordsQuery), então
               a paginação/contagem já vem certa, diferente do search de texto ao
               lado (que só filtra a página atual). */}
-          <Popover open={tutorFilterOpen} onOpenChange={setTutorFilterOpen}>
-            <PopoverTrigger asChild>
-              <Button
-                variant="outline"
-                role="combobox"
-                aria-expanded={tutorFilterOpen}
-                className="h-11 w-32 shrink-0 justify-start rounded-l-none rounded-r-full pl-2 pr-1.5 font-normal sm:h-15 sm:w-64 sm:justify-between sm:px-5"
-              >
-                <span className="min-w-0 max-w-22 truncate sm:max-w-none">
-                  {selectedTutorName || (
-                    <>
-                      <span className="sm:hidden">{t('medicalRecords.tutorFilterPlaceholderShort')}</span>
-                      <span className="hidden sm:inline">{t('medicalRecords.tutorFilterPlaceholder')}</span>
-                    </>
-                  )}
-                </span>
-                <span className="ml-0.5 flex shrink-0 items-center gap-1 sm:ml-2">
-                  {filterTutor && (
-                    <X
-                      className="h-4 w-4 text-muted-foreground hover:text-foreground"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setFilterTutor('');
-                      }}
-                    />
-                  )}
-                  <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
-                </span>
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-64 p-0" align="start">
-              <Command>
-                <CommandInput placeholder={t('medicalRecords.tutorFilterSearchPlaceholder')} />
-                <CommandList>
-                  <CommandEmpty>{t('medicalRecords.tutorFilterEmpty')}</CommandEmpty>
-                  <CommandGroup>
-                    <CommandItem
-                      value={t('medicalRecords.tutorFilterAll')}
-                      onSelect={() => {
-                        setFilterTutor('');
-                        setTutorFilterOpen(false);
-                      }}
-                    >
-                      <Check className={cn('h-4 w-4', filterTutor ? 'opacity-0' : 'opacity-100')} />
-                      {t('medicalRecords.tutorFilterAll')}
-                    </CommandItem>
-                    {tutors.map((tutor) => (
-                      <CommandItem
-                        key={tutor.id}
-                        value={tutor.name}
-                        onSelect={() => {
-                          setFilterTutor(tutor.id);
-                          setTutorFilterOpen(false);
-                        }}
-                      >
-                        <Check className={cn('h-4 w-4', filterTutor === tutor.id ? 'opacity-100' : 'opacity-0')} />
-                        {tutor.name}
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
-                </CommandList>
-              </Command>
-            </PopoverContent>
-          </Popover>
+          <ResponsavelBusca
+            value={filterTutor}
+            onChange={setFilterTutor}
+            placeholder={
+              <>
+                <span className="sm:hidden">{t('medicalRecords.tutorFilterPlaceholderShort')}</span>
+                <span className="hidden sm:inline">{t('medicalRecords.tutorFilterPlaceholder')}</span>
+              </>
+            }
+            opcaoVazia={t('medicalRecords.tutorFilterAll')}
+            className="h-11 w-32 shrink-0 rounded-l-none rounded-r-full pl-2 pr-1.5 sm:h-15 sm:w-64 sm:px-5"
+          />
         </div>
 
         {/* <div className="w-55">
@@ -686,33 +622,12 @@ export default function MedicalRecordsListPage() {
             <Label>{t('medicalRecords.dialog.tutorLabel')}</Label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <div className="flex-1 min-w-0">
-                <Select
-                  value={patientForm.tutor_id || '_none'}
-                  onValueChange={(v) =>
-                    setPatientForm((p) => ({
-                      ...p,
-                      tutor_id: v === '_none' ? '' : v,
-                    }))
-                  }
-                >
-                  <SelectTrigger>
-                    <SelectValue
-                      placeholder={
-                        tutors.length || loadingTutors
-                          ? t('medicalRecords.dialog.selectPlaceholder')
-                          : t('medicalRecords.dialog.noTutorsPlaceholder')
-                      }
-                    />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="_none">{t('medicalRecords.dialog.noTutorOption')}</SelectItem>
-                    {tutors.map((tutor) => (
-                      <SelectItem key={tutor.id} value={tutor.id}>
-                        {tutor.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <ResponsavelBusca
+                  value={patientForm.tutor_id === '_none' ? '' : patientForm.tutor_id}
+                  onChange={(id) => setPatientForm((p) => ({ ...p, tutor_id: id }))}
+                  placeholder={t('medicalRecords.dialog.noTutorOption')}
+                  opcaoVazia={t('medicalRecords.dialog.noTutorOption')}
+                />
               </div>
               <Button
                 type="button"

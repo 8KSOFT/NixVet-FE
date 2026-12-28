@@ -25,7 +25,7 @@ import {
   type PatientPayload,
 } from '@/hooks/apiHooks/usePatients';
 import { ProfilePhoto, ProfilePhotoUploader } from '@/components/shared/profile-photo';
-import { useTutorsListQuery } from '@/hooks/apiHooks/useTutors';
+import { ResponsavelBusca } from '@/components/responsavel-busca';
 import { EstadoErro } from '@/components/estado-erro';
 import { useCreateMedicalRecordMutation } from '@/hooks/apiHooks/useMedicalRecords';
 import {
@@ -145,12 +145,6 @@ function PatientsContent() {
   // alcança — o item do menu "+ Novo" é filtrado pela chave `medical-records`.)
   const podeVerProntuario = useHasPermission('medical_records.read');
 
-  // Lista completa de tutores (todas as páginas) só alimenta selects — a tabela usa
-  // `record.tutor`, incluído em cada linha. Busca quando o filtro abre, quando há
-  // filtro ativo (o botão mostra o nome do tutor escolhido) ou com o dialog de
-  // criar/editar aberto; não a cada visita à tela.
-  const [tutorFilterOpen, setTutorFilterOpen] = useState(false);
-  const { data: tutors = [] } = useTutorsListQuery(tutorFilterOpen || !!listTutorFilter || modalVisible);
   const { data: speciesOptions = [] } = useSupportOptionsQuery('ANIMAL_ESPECIE');
   const { data: sexOptions = [] } = useSupportOptionsQuery('ANIMAL_GENERO');
   const { data: breedOptions = [] } = usePagedSupportOptionsQuery(breedDiscriminator);
@@ -328,23 +322,13 @@ function PatientsContent() {
             <Label className="text-xs text-muted-foreground whitespace-nowrap shrink-0">
               {t('patients.dropdownLabel')}
             </Label>
-            <Select
-              value={listTutorFilter || '_all'}
-              onValueChange={(v) => setListTutorFilter(v === '_all' ? '' : v)}
-              onOpenChange={setTutorFilterOpen}
-            >
-              <SelectTrigger className="h-9 w-full sm:w-60">
-                <SelectValue placeholder={t('patients.dropdownStandardOption')} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="_all">{t('patients.dropdownStandardOption')}</SelectItem>
-                {tutors.map((t) => (
-                  <SelectItem key={t.id} value={t.id}>
-                    {t.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <ResponsavelBusca
+              value={listTutorFilter}
+              onChange={setListTutorFilter}
+              placeholder={t('patients.dropdownStandardOption')}
+              opcaoVazia={t('patients.dropdownStandardOption')}
+              className="h-9 sm:w-60"
+            />
           </div>
           <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/80 sm:w-auto">
             <Plus className="w-4 h-4 mr-2" /> {t('patients.createButton')}
@@ -668,18 +652,11 @@ function PatientsContent() {
                       required: watchedTutorChoice === 'yes' ? t('patients.form.selectTutorRequired') : false,
                     }}
                     render={({ field }) => (
-                      <Select value={field.value ?? ''} onValueChange={field.onChange}>
-                        <SelectTrigger>
-                          <SelectValue placeholder={t('patients.form.selectTutorPlaceholder')} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {tutors.map((tutor) => (
-                            <SelectItem key={tutor.id} value={tutor.id}>
-                              {tutor.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      <ResponsavelBusca
+                        value={field.value}
+                        onChange={field.onChange}
+                        placeholder={t('patients.form.selectTutorPlaceholder')}
+                      />
                     )}
                   />
                   {errors.tutor_id && <p className="text-sm text-destructive">{errors.tutor_id.message}</p>}

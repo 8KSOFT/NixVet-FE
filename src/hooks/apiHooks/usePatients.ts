@@ -11,7 +11,7 @@ export const patientKeys = {
   lists: () => [...patientKeys.all, 'list'] as const,
   list: (page: number, tutorId?: string, search?: string) =>
     [...patientKeys.lists(), { page, tutorId: tutorId || undefined, search: search || undefined }] as const,
-  allFlat: (tutorId?: string) => [...patientKeys.all, 'all', { tutorId: tutorId || undefined }] as const,
+  byTutor: (tutorId: string) => [...patientKeys.all, 'by-tutor', tutorId] as const,
   details: () => [...patientKeys.all, 'detail'] as const,
   detail: (id: string) => [...patientKeys.details(), id] as const,
   timeline: (id: string) => [...patientKeys.all, 'timeline', id] as const,
@@ -52,22 +52,15 @@ export function usePatientsQuery(page: number, tutorId?: string, search?: string
 }
 
 /**
- * Lista completa de pacientes (todas as páginas) — usada em selects (ex: orçamento, agenda).
- * Filtro opcional por tutor. `enabled` (default true) permite adiar a busca até o
- * select que a consome realmente aparecer (ex: só quando um modal abre) — sem isso,
- * telas como a Agenda disparavam essa busca "todas as páginas" a cada carregamento,
- * mesmo com o modal de agendamento fechado.
- *
- * `staleTime` de 5 min: são até 200 páginas por busca, e a base de pacientes não
- * muda entre uma tela e outra — sem isso, cada navegação que monta um select
- * refazia a varredura inteira. Cadastro/edição/exclusão invalidam `patientKeys.all`,
- * então o que a própria clínica muda aparece na hora mesmo assim.
+ * Todos os pacientes de UM responsável. O responsável é obrigatório de
+ * propósito: a lista da clínica inteira passa do rate limit da API (PV-226).
+ * Para escolher um paciente, use `PacienteBusca`.
  */
-export function usePatientsListQuery(tutorId?: string, enabled = true) {
+export function useTutorPatientsQuery(tutorId: string) {
   return useQuery({
-    queryKey: patientKeys.allFlat(tutorId),
-    queryFn: () => fetchAllListPages<PatientRow>('/patients', tutorId ? { tutor_id: tutorId } : {}),
-    enabled,
+    queryKey: patientKeys.byTutor(tutorId),
+    queryFn: () => fetchAllListPages<PatientRow>('/patients', { tutor_id: tutorId }),
+    enabled: !!tutorId,
     staleTime: 5 * 60_000,
   });
 }

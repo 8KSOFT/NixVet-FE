@@ -381,8 +381,6 @@
     "searchPlaceholderShort": "Paciente, queixa, veterinário",
     "tutorFilterPlaceholder": "Filtrar por responsável",
     "tutorFilterPlaceholderShort": "Responsável",
-    "tutorFilterSearchPlaceholder": "Buscar responsável...",
-    "tutorFilterEmpty": "Nenhum responsável encontrado",
     "tutorFilterAll": "Todos os responsáveis",
     "emptyState": "Nenhum prontuário encontrado.",
     "noGuardian": "Sem responsável",
@@ -424,7 +422,6 @@
       "chiefComplaintPlaceholder": "Descreva a queixa do tutor...",
       "savePatient": "Salvar animal",
       "tutorLabel": "Tutor",
-      "noTutorsPlaceholder": "Nenhum tutor cadastrado",
       "noTutorOption": "Sem tutor (emergência)",
       "newTutorTitle": "Cadastrar novo tutor",
       "newTutorButton": "Novo tutor",
@@ -498,7 +495,10 @@
     "statusPendingResult": "Aguardando resultado",
     "statusAwaitingFollowup": "Aguardando retorno",
     "statusResultAvailable": "Resultado disponível",
-    "statusClosed": "Concluído"
+    "statusClosed": "Concluído",
+    "selectPatientFirst": "Selecione o paciente primeiro",
+    "noExamRequests": "Este paciente não tem solicitação de exame",
+    "examRequestsError": "Não foi possível carregar as solicitações"
   },
   "prontuario": {
     "back": "Voltar",
@@ -3451,6 +3451,13 @@
     "loading": "Carregando…",
     "empty": "Nenhum paciente encontrado.",
     "error": "Não foi possível buscar os pacientes."
+  },
+  "tutorPicker": {
+    "placeholder": "Selecione o responsável",
+    "searchPlaceholder": "Buscar por nome ou CPF…",
+    "loading": "Carregando…",
+    "empty": "Nenhum responsável encontrado.",
+    "error": "Não foi possível buscar os responsáveis."
   },
   "productPicker": {
     "placeholder": "Selecione o produto",

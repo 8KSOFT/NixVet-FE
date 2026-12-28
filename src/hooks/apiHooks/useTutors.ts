@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/axios';
-import { fetchAllListPages, listQueryParams, parseListResponse } from '@/lib/pagination';
+import { listQueryParams, parseListResponse } from '@/lib/pagination';
 import type { Tutor, TutorPayload } from '@/app/types/tutor';
 
 export const tutorKeys = {
@@ -10,8 +10,9 @@ export const tutorKeys = {
   lists: () => [...tutorKeys.all, 'list'] as const,
   list: (page: number, incomplete = false) =>
     [...tutorKeys.lists(), { page, incomplete }] as const,
-  allFlat: () => [...tutorKeys.all, 'all'] as const,
+  detail: (id: string) => [...tutorKeys.all, 'detail', id] as const,
   search: (term: string) => [...tutorKeys.all, 'search', term] as const,
+  picker: (term: string) => [...tutorKeys.all, 'picker', term] as const,
 };
 
 /**
@@ -36,17 +37,35 @@ export function useTutorsQuery(page: number, options: { incomplete?: boolean } =
 }
 
 /**
- * Lista completa de tutores (todas as páginas) — usada em selects (ex: paciente, orçamento).
- * `enabled` (default true) permite adiar a busca até o select que a consome realmente
- * aparecer (ex: só quando um modal abre) — ver mesmo raciocínio em usePatientsListQuery,
- * inclusive o `staleTime` de 5 min (mutations invalidam `tutorKeys.all`).
+ * Busca do seletor de responsável (`ResponsavelBusca`): uma página só, filtrada
+ * no servidor por nome ou CPF. Com termo vazio traz os primeiros 20, para o
+ * seletor não abrir em branco. Substitui a lista completa da clínica, que
+ * passava do rate limit da API acima de ~1.500 cadastros (PV-226).
  */
-export function useTutorsListQuery(enabled = true) {
+export function useTutorPickerQuery(term: string, enabled: boolean, limit = 20) {
+  const trimmed = term.trim();
   return useQuery({
-    queryKey: tutorKeys.allFlat(),
-    queryFn: () => fetchAllListPages<Tutor>('/tutors'),
+    queryKey: tutorKeys.picker(trimmed),
+    queryFn: async () => {
+      const { data } = await api.get('/tutors', {
+        params: listQueryParams(1, limit, trimmed ? { search: trimmed } : {}),
+      });
+      return parseListResponse<Tutor>(data, 1, limit).items;
+    },
     enabled,
-    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
+  });
+}
+
+export function useTutorQuery(id: string | null | undefined) {
+  return useQuery({
+    queryKey: tutorKeys.detail(id ?? ''),
+    queryFn: async () => {
+      const { data } = await api.get<Tutor>(`/tutors/${id}`);
+      return data;
+    },
+    enabled: !!id,
   });
 }
 

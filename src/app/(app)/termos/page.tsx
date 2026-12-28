@@ -38,7 +38,6 @@ import {
   useCreateClinicalTermMutation,
   useClinicalTermPdfMutation,
 } from '@/hooks/apiHooks/useClinicalTerms';
-import { usePatientsListQuery } from '@/hooks/apiHooks/usePatients';
 import { PacienteBusca } from '@/components/paciente-busca';
 import { ListPagination } from '@/components/list-pagination';
 import { API_PAGE_SIZE } from '@/lib/pagination';
@@ -53,7 +52,6 @@ function getTypeLabels(t: TFunction): Record<TermType, string> {
 }
 
 /** `patient` ainda não vem da API (ver comentário em `needsPatientLookup`). */
-type TermWithPatient = ClinicalTerm & { patient?: { id: string; name: string } | null };
 
 const EMPTY = {
   type: 'no_medical_discharge' as TermType,
@@ -71,12 +69,6 @@ export default function TermosPage() {
   const [listPage, setListPage] = useState(1);
   const { data: termsPage, isLoading: loading, isFetching } = useClinicalTermsPagedQuery(listPage);
   const terms = termsPage?.items ?? [];
-  // A lista completa de pacientes (todas as páginas) só resta como fallback do nome
-  // do paciente na tabela, para termos que chegam sem `term.patient`. O select do
-  // dialog busca no servidor (`PacienteBusca`) e não depende mais dela — abrir o
-  // dialog não dispara a varredura.
-  const needsPatientLookup = terms.some((term) => term.patient_id && !(term as TermWithPatient).patient);
-  const { data: patients = [] } = usePatientsListQuery(undefined, needsPatientLookup);
   const createMutation = useCreateClinicalTermMutation();
   const pdfMutation = useClinicalTermPdfMutation();
   const saving = createMutation.isPending;
@@ -117,8 +109,8 @@ export default function TermosPage() {
     }
   };
 
-  const patientName = (term: TermWithPatient) =>
-    term.patient?.name ?? (term.patient_id ? patients.find((p) => p.id === term.patient_id)?.name ?? '—' : '—');
+  // Vazio quando o termo não tem paciente ou o paciente foi excluído.
+  const patientName = (term: ClinicalTerm) => term.patient?.name ?? '—';
 
   return (
     <div className="space-y-6">
