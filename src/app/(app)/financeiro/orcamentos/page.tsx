@@ -24,6 +24,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/components/ui/input';
 import { CurrencyInput } from '@/components/ui/currency-input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
 import { ProdutoBusca } from '@/components/produto-busca';
 import { ListPagination } from '@/components/list-pagination';
@@ -595,6 +596,27 @@ export default function OrcamentosPage() {
                     >
                       <Trash2 className="size-4" />
                     </Button>
+
+                    <label className="col-span-1 flex items-center gap-2 text-sm sm:col-span-7">
+                      <Checkbox
+                        checked={item.covered_by_plan}
+                        onCheckedChange={(v) => {
+                          updateItem(i, 'covered_by_plan', v === true);
+                          if (v !== true) updateItem(i, 'plan_coverage_amount', 0);
+                        }}
+                      />
+                      {t('financeiroOrcamentos.coveredByPlan')}
+                    </label>
+                    {item.covered_by_plan && (
+                      <CurrencyInput
+                        aria-label={t('financeiroOrcamentos.planCoverage')}
+                        placeholder={t('financeiroOrcamentos.planCoverage')}
+                        value={item.plan_coverage_amount}
+                        onValueChange={(v) => updateItem(i, 'plan_coverage_amount', Number(v))}
+                        wrapperClassName="col-span-1 sm:col-span-4"
+                        className="h-9"
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -621,7 +643,10 @@ export default function OrcamentosPage() {
                   {selected.veterinarian?.name ?? '—'}
                 </div>
                 <div>
-                  <span className="font-medium">{t('financeiroOrcamentos.type')}:</span> {selected.type}
+                  <span className="font-medium">{t('financeiroOrcamentos.type')}:</span>{' '}
+                  {selected.type === 'procedure'
+                    ? t('financeiroOrcamentos.typeProcedure')
+                    : t('financeiroOrcamentos.typeHospitalization')}
                 </div>
                 <div>
                   <span className="font-medium">{t('financeiroOrcamentos.status')}:</span>{' '}
