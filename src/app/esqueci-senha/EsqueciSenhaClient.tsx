@@ -11,35 +11,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { LogoColored } from '@/components/shared/componentizedImages/LogoColored';
-import api from '@/lib/axios';
+import { useConfirmPasswordResetMutation, useRequestPasswordResetMutation } from '@/hooks/apiHooks/useAuth';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import { detectSubdomainClient } from '@/lib/subdomain';
 
 type Step = 'request' | 'confirm';
-
-interface ApiEnvelope {
-  message?: string | string[];
-}
-
-/** Mensagem de erro da API, que pode vir como string ou array do class-validator. */
-function apiMessage(data: ApiEnvelope, fallback: string): string {
-  if (Array.isArray(data?.message)) return data.message.join(' | ');
-  return data?.message || fallback;
-}
-
-/**
- * POST pelo client único (lib/axios): pede `problem+json`, manda
- * `x-request-id` e tem timeout. A mensagem de erro sai de
- * `getApiErrorMessage`, que entende os dois formatos de erro da API.
- */
-async function postJson(path: string, body: unknown): Promise<{ ok: boolean; data: ApiEnvelope }> {
-  try {
-    const { data } = await api.post<ApiEnvelope>(path, body);
-    return { ok: true, data: data ?? {} };
-  } catch (error: unknown) {
-    return { ok: false, data: { message: getApiErrorMessage(error, '') } };
-  }
-}
 
 /**
  * Redefinição de senha da equipe em dois passos: pede o código por e-mail e
@@ -59,7 +35,9 @@ export default function EsqueciSenhaClient() {
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [loading, setLoading] = useState(false);
+  const pedir = useRequestPasswordResetMutation();
+  const confirmar = useConfirmPasswordResetMutation();
+  const loading = pedir.isPending || confirmar.isPending;
 
   useEffect(() => {
     const subdomain = detectSubdomainClient();
@@ -76,17 +54,12 @@ export default function EsqueciSenhaClient() {
     if (!email.trim()) return toast.error(t('resetPassword.emailRequired'));
     if (!resolvedCode) return toast.error(t('resetPassword.tenantRequired'));
 
-    setLoading(true);
     try {
-      const { ok, data } = await postJson('/auth/password-reset/request', {
+      await pedir.mutateAsync({
         email: email.trim().toLowerCase(),
         tenantCode: resolvedCode,
         turnstileToken,
       });
-      if (!ok) {
-        toast.error(apiMessage(data, t('resetPassword.sendFailed')));
-        return;
-      }
       toast.success(t('resetPassword.sentNeutral'));
       // Token de Turnstile é de uso único: o que validou o pedido já foi
       // gasto. Zerar aqui evita mandar um token queimado na confirmação e
@@ -94,10 +67,8 @@ export default function EsqueciSenhaClient() {
       // aparente — o widget do passo 2 monta e entrega um novo.
       setTurnstileToken(null);
       setStep('confirm');
-    } catch {
-      toast.error(t('resetPassword.connectFail'));
-    } finally {
-      setLoading(false);
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, t('resetPassword.sendFailed')));
     }
   };
 
@@ -107,25 +78,18 @@ export default function EsqueciSenhaClient() {
     if (password.length < 8) return toast.error(t('resetPassword.passwordMin'));
     if (password !== confirmPassword) return toast.error(t('resetPassword.mismatch'));
 
-    setLoading(true);
     try {
-      const { ok, data } = await postJson('/auth/password-reset/confirm', {
+      await confirmar.mutateAsync({
         email: email.trim().toLowerCase(),
         code: code.trim(),
         password,
         tenantCode: resolvedCode,
         turnstileToken,
       });
-      if (!ok) {
-        toast.error(apiMessage(data, t('resetPassword.confirmFailed')));
-        return;
-      }
       toast.success(t('resetPassword.done'));
       router.push('/login');
-    } catch {
-      toast.error(t('resetPassword.connectFail'));
-    } finally {
-      setLoading(false);
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, t('resetPassword.confirmFailed')));
     }
   };
 

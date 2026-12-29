@@ -4046,7 +4046,6 @@
     "tenantRequired": "Ingrese el código de la clínica.",
     "sendFailed": "No fue posible enviar el código.",
     "sentNeutral": "Si el correo está registrado, recibirá un código.",
-    "connectFail": "No fue posible conectar con el servidor.",
     "codeDigits": "El código tiene 6 dígitos.",
     "passwordMin": "La nueva contraseña debe tener al menos 8 caracteres.",
     "mismatch": "Las contraseñas no coinciden.",
