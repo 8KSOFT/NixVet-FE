@@ -49,12 +49,12 @@ export function StockEntriesTab({ products, suppliers }: StockEntriesTabProps) {
           ))}
         </div>
       ) : !data || data.data.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('settingsProdutos.entries.empty')}
         </div>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-border-strong">
-          <Table className="min-w-full border-collapse bg-white text-sm">
+          <Table className="min-w-full border-collapse bg-card text-sm">
             <TableHeader>
               <TableRow className="border-b border-border-strong h-15">
                 <TableHead>{t('settingsProdutos.entries.entryDateLabel')}</TableHead>

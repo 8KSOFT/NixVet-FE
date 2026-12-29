@@ -45,8 +45,8 @@ export function CentralDePlano() {
                 {(atual || plan.highlight) && (
                   <span
                     className={cn(
-                      'absolute -top-3 left-4 rounded-full px-3 py-0.5 text-xs font-bold text-white shadow',
-                      atual ? 'bg-foreground' : 'bg-primary',
+                      'absolute -top-3 left-4 rounded-full px-3 py-0.5 text-xs font-bold shadow',
+                      atual ? 'bg-foreground text-background' : 'bg-primary text-primary-foreground',
                     )}
                   >
                     {t(atual ? 'billingUpgrade.current' : 'billingUpgrade.popular')}
@@ -62,7 +62,7 @@ export function CentralDePlano() {
                 <ul className="flex-1 space-y-2">
                   {texto.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-500" aria-hidden />
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-green-500 dark:text-state-success-fg" aria-hidden />
                       {f}
                     </li>
                   ))}

@@ -467,7 +467,7 @@ export function SetupChecklistWidget() {
             )}
           >
             {item.done ? (
-              <CheckCircle2 className="size-4 shrink-0 text-green-500" />
+              <CheckCircle2 className="size-4 shrink-0 text-green-500 dark:text-state-success-fg" />
             ) : (
               <Circle className="size-4 shrink-0 text-muted-foreground" />
             )}

@@ -112,7 +112,7 @@ export default function SpecialtiesPage() {
                           variant="outline"
                           size="sm"
                           aria-label={t('specialties.remove')}
-                          className="text-red-600 hover:text-red-700"
+                          className="text-red-600 dark:text-state-danger-fg hover:text-red-700 dark:hover:text-state-danger-fg"
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>

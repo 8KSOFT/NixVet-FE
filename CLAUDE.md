@@ -425,7 +425,7 @@ O plano completo, com fases, cuidados e decisões pendentes do chefe, está em
 - **`sameAs` vazio de propósito** (`PERFIS_OFICIAIS`): só entra perfil que existe
   e é da empresa.
 
-## Tema escuro (PV-215): EM ANDAMENTO, etapa 1 de 5
+## Tema escuro (PV-215): EM ANDAMENTO, etapa 2 de 5
 
 Só na área logada, padrão claro, escolha no `localStorage` (`nixvet_tema`). Até a liberação, **só o superadmin**
 vê o seletor (menu do avatar) e o escuro: `TEMA_LIBERADO_PARA_TODOS` em `src/lib/tema.ts`.
@@ -438,6 +438,12 @@ vê o seletor (menu do avatar) e o escuro: `TEMA_LIBERADO_PARA_TODOS` em `src/li
 - **O menu lateral usa `bg-shell`**, não `bg-wa-brand-600`: no claro é a mesma cor, no escuro continua verde fechado.
 - **Tela nova não usa cor fixa** (`bg-white`, `text-black`, `bg-red-50`, hexadecimal). Use `bg-card`, `text-foreground`,
   `state-*`. O que representa papel (prévia de receita, termo) fica claro com a classe `tema-claro` no contêiner.
+- **`cores-fixas.test.ts` trava a volta de cor fixa**: conta, por arquivo, a cor sem par `dark:` do mesmo tipo na mesma
+  linha, contra o teto em `cores-fixas.teto.json`. Converteu uma tela? Baixe com
+  `ATUALIZAR_TETO_CORES=1 npx vitest run src/lib/cores-fixas.test.ts`. Linha com `tema-claro` não conta.
+- **O claro não pode mudar.** Troque só por token de mesmo valor (`bg-white` por `bg-card`) e, para cor de paleta,
+  acrescente o par `dark:` em vez de trocar pelo `state-*`, que tem tom diferente no claro.
+- Faltam (etapa 3): gráficos, editor de fluxos do chatbot, WhatsApp, ícones coloridos e avisos (toasts).
 - Cor nova em `:root` precisa de par em `.dark`: o `tema-contraste.test.ts` cobra o par e o contraste (WCAG AA).
 
 ## Iniciativa: responsividade mobile-first (modais + páginas) — EM ANDAMENTO

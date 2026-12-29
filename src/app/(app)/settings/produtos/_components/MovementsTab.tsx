@@ -94,12 +94,12 @@ export function MovementsTab({ products }: MovementsTabProps) {
           ))}
         </div>
       ) : !data || data.data.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('settingsProdutos.movements.empty')}
         </div>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-border-strong">
-          <Table className="min-w-full border-collapse bg-white text-sm">
+          <Table className="min-w-full border-collapse bg-card text-sm">
             <TableHeader>
               <TableRow className="border-b border-border-strong h-15">
                 <TableHead>{t('settingsProdutos.movements.colDate')}</TableHead>
@@ -118,7 +118,7 @@ export function MovementsTab({ products }: MovementsTabProps) {
                     <Badge variant="secondary">{t(`settingsProdutos.movements.reasons.${movement.reason}`)}</Badge>
                   </TableCell>
                   <TableCell
-                    className={`text-right tabular-nums ${movement.delta < 0 ? 'text-destructive' : 'text-emerald-600'}`}
+                    className={`text-right tabular-nums ${movement.delta < 0 ? 'text-destructive' : 'text-emerald-600 dark:text-state-success-fg'}`}
                   >
                     {movement.delta > 0 ? '+' : ''}
                     {movement.delta}

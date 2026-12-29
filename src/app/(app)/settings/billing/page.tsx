@@ -30,10 +30,10 @@ import { usePlanFullLabel } from '@/lib/i18n/plans';
 import { useCurrencyFormatter } from '@/lib/i18n/currency';
 
 const STATUS_CONFIG: Record<string, { labelKey: string; color: string; icon: React.ElementType }> = {
-  active: { labelKey: 'settingsBilling.status.active', color: 'text-green-600 bg-green-50 border-green-200', icon: CheckCircle2 },
-  trial: { labelKey: 'settingsBilling.status.trial', color: 'text-blue-600 bg-blue-50 border-blue-200', icon: Clock },
-  trial_expired: { labelKey: 'settingsBilling.status.trialExpired', color: 'text-orange-600 bg-orange-50 border-orange-200', icon: AlertTriangle },
-  overdue: { labelKey: 'settingsBilling.status.overdue', color: 'text-red-600 bg-red-50 border-red-200', icon: AlertTriangle },
+  active: { labelKey: 'settingsBilling.status.active', color: 'text-green-600 dark:text-state-success-fg bg-green-50 dark:bg-state-success-bg border-green-200 dark:border-state-success-fg/30', icon: CheckCircle2 },
+  trial: { labelKey: 'settingsBilling.status.trial', color: 'text-blue-600 dark:text-state-info-fg bg-blue-50 dark:bg-state-info-bg border-blue-200 dark:border-state-info-fg/30', icon: Clock },
+  trial_expired: { labelKey: 'settingsBilling.status.trialExpired', color: 'text-orange-600 dark:text-state-warning-fg bg-orange-50 dark:bg-state-warning-bg border-orange-200 dark:border-state-warning-fg/30', icon: AlertTriangle },
+  overdue: { labelKey: 'settingsBilling.status.overdue', color: 'text-red-600 dark:text-state-danger-fg bg-red-50 dark:bg-state-danger-bg border-red-200 dark:border-state-danger-fg/30', icon: AlertTriangle },
   suspended: { labelKey: 'settingsBilling.status.suspended', color: 'text-muted-foreground bg-muted border-border', icon: XCircle },
   cancelled: { labelKey: 'settingsBilling.status.cancelled', color: 'text-muted-foreground bg-muted border-border', icon: XCircle },
 };
@@ -133,7 +133,7 @@ export default function BillingSettingsPage() {
               )}
 
               {cancelAtDate && (
-                <p className="text-sm text-orange-700">
+                <p className="text-sm text-orange-700 dark:text-state-warning-fg">
                   {t('settingsBilling.cancelScheduledPrefix')} <strong>{cancelAtDate}</strong>
                 </p>
               )}
@@ -169,7 +169,7 @@ export default function BillingSettingsPage() {
             </div>
           ) : invoices.length === 0 ? (
             <Card className="flex flex-col items-center gap-2 p-8 text-center">
-              <FileText className="size-8 text-slate-200" />
+              <FileText className="size-8 text-slate-200 dark:text-muted-foreground" />
               <p className="text-sm text-muted-foreground">{t('settingsBilling.noInvoices')}</p>
             </Card>
           ) : (
@@ -193,7 +193,7 @@ export default function BillingSettingsPage() {
                           href={inv.pdfUrl ?? inv.invoiceUrl ?? '#'}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 rounded-md bg-green-50 border border-green-200 text-green-700 px-2 py-1 text-xs font-medium hover:bg-green-100 transition-colors"
+                          className="flex items-center gap-1 rounded-md bg-green-50 dark:bg-state-success-bg border border-green-200 dark:border-state-success-fg/30 text-green-700 dark:text-state-success-fg px-2 py-1 text-xs font-medium hover:bg-green-100 dark:hover:bg-state-success-fg/20 transition-colors"
                         >
                           <FileText className="size-3" /> {t('settingsBilling.downloadNfse')} <ExternalLink className="size-3" />
                         </a>
@@ -219,18 +219,18 @@ export default function BillingSettingsPage() {
       {podeGerir && billing?.status === 'active' && billing.hasSubscription && !cancelAtDate && (
         <div className="border-t pt-4">
           {!confirmCancel ? (
-            <Button size="sm" variant="ghost" className="text-red-600 hover:bg-red-50 hover:text-red-700" onClick={() => setConfirmCancel(true)}>
+            <Button size="sm" variant="ghost" className="text-red-600 dark:text-state-danger-fg hover:bg-red-50 dark:hover:bg-state-danger-fg/20 hover:text-red-700 dark:hover:text-state-danger-fg" onClick={() => setConfirmCancel(true)}>
               {t('settingsBilling.cancelSubscription')}
             </Button>
           ) : (
-            <div className="max-w-md rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+            <div className="max-w-md rounded-lg border border-red-200 dark:border-state-danger-fg/30 bg-red-50 dark:bg-state-danger-bg p-4 text-sm text-red-800 dark:text-state-danger-fg">
               <p className="mb-3 font-medium">{t('settingsBilling.confirmCancelTitle')}</p>
-              <p className="mb-3 text-xs text-red-700">{t('settingsBilling.confirmCancelDescription')}</p>
+              <p className="mb-3 text-xs text-red-700 dark:text-state-danger-fg">{t('settingsBilling.confirmCancelDescription')}</p>
               <div className="flex gap-2">
                 <Button size="sm" variant="outline" className="flex-1" onClick={() => setConfirmCancel(false)} disabled={cancelling}>
                   {t('settingsBilling.keepPlan')}
                 </Button>
-                <Button size="sm" className="flex-1 bg-red-600 hover:bg-red-700" onClick={handleCancel} disabled={cancelling}>
+                <Button size="sm" className="flex-1 bg-red-600 hover:bg-red-700 dark:bg-destructive/60 dark:text-white dark:hover:bg-destructive/70" onClick={handleCancel} disabled={cancelling}>
                   {cancelling ? <Loader2 className="mr-1 size-3 animate-spin" /> : null}
                   {t('settingsBilling.confirmCancelButton')}
                 </Button>

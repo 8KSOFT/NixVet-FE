@@ -86,7 +86,7 @@ function DiffBadge({ diff, inverse }: { diff: DREDiff; inverse?: boolean }) {
   const up = diff.diff_amount >= 0;
   const good = inverse ? !up : up;
   return (
-    <span className={cn('inline-flex items-center gap-0.5 text-xs font-medium', good ? 'text-green-600' : 'text-red-600')}>
+    <span className={cn('inline-flex items-center gap-0.5 text-xs font-medium', good ? 'text-green-600 dark:text-state-success-fg' : 'text-red-600 dark:text-state-danger-fg')}>
       {up ? '↑' : '↓'} {up ? '+' : ''}
       {diff.diff_pct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
     </span>
@@ -338,9 +338,9 @@ function FinanceiroDREPageContent() {
                 className={cn(
                   'text-2xl font-bold',
                   kpis.margem_bruta_pct > 40
-                    ? 'text-green-600'
+                    ? 'text-green-600 dark:text-state-success-fg'
                     : kpis.margem_bruta_pct < 20
-                      ? 'text-red-600'
+                      ? 'text-red-600 dark:text-state-danger-fg'
                       : 'text-foreground',
                 )}
               >
@@ -364,7 +364,7 @@ function FinanceiroDREPageContent() {
                 <p
                   className={cn(
                     'flex items-center gap-1 text-2xl font-bold',
-                    kpis.crescimento_mom_pct >= 0 ? 'text-green-600' : 'text-red-600',
+                    kpis.crescimento_mom_pct >= 0 ? 'text-green-600 dark:text-state-success-fg' : 'text-red-600 dark:text-state-danger-fg',
                   )}
                 >
                   {kpis.crescimento_mom_pct >= 0 ? (
@@ -389,7 +389,7 @@ function FinanceiroDREPageContent() {
               <Skeleton className="h-7 w-28" />
             ) : (
               <>
-                <p className="text-2xl font-bold text-blue-600">{fmt(kpis.receita_particular)}</p>
+                <p className="text-2xl font-bold text-blue-600 dark:text-state-info-fg">{fmt(kpis.receita_particular)}</p>
                 <div className="mt-1 h-1.5 w-full rounded-full bg-muted">
                   <div
                     className="h-1.5 rounded-full bg-blue-600"
@@ -456,7 +456,7 @@ function FinanceiroDREPageContent() {
           value={dre?.gross_revenue ?? 0}
           extra={activeComparison && <DiffBadge diff={activeComparison.gross_revenue} />}
           icon={TrendingUp}
-          color="text-green-600"
+          color="text-green-600 dark:text-state-success-fg"
           loading={loading}
           fmt={fmt}
         />
@@ -466,7 +466,7 @@ function FinanceiroDREPageContent() {
           subtext={dre ? t('financeiroDre.pctOfNetRevenue', { pct: fmtPct(dre.gross_margin_pct ?? 0) }) : undefined}
           extra={activeComparison && <DiffBadge diff={activeComparison.gross_profit} />}
           icon={DollarSign}
-          color={(dre?.gross_profit ?? 0) >= 0 ? 'text-blue-600' : 'text-red-600'}
+          color={(dre?.gross_profit ?? 0) >= 0 ? 'text-blue-600 dark:text-state-info-fg' : 'text-red-600 dark:text-state-danger-fg'}
           loading={loading}
           fmt={fmt}
         />
@@ -476,7 +476,7 @@ function FinanceiroDREPageContent() {
           subtext={dre ? t('financeiroDre.pctOfRevenue', { pct: fmtPct(pctOfNet(dre.opex)) }) : undefined}
           extra={activeComparison && <DiffBadge diff={activeComparison.opex} inverse />}
           icon={TrendingDown}
-          color="text-orange-500"
+          color="text-orange-500 dark:text-state-warning-fg"
           loading={loading}
           fmt={fmt}
         />
@@ -486,7 +486,7 @@ function FinanceiroDREPageContent() {
           subtext={dre ? fmtPct(dre.ebitda_margin_pct ?? 0) : undefined}
           extra={activeComparison && <DiffBadge diff={activeComparison.ebitda} />}
           icon={BarChart2}
-          color={(dre?.ebitda ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'}
+          color={(dre?.ebitda ?? 0) >= 0 ? 'text-green-600 dark:text-state-success-fg' : 'text-red-600 dark:text-state-danger-fg'}
           loading={loading}
           fmt={fmt}
         />
@@ -532,14 +532,14 @@ function FinanceiroDREPageContent() {
                 value={dre.gross_revenue}
                 diff={activeComparison?.gross_revenue}
                 bold
-                color="text-green-600"
+                color="text-green-600 dark:text-state-success-fg"
                 fmt={fmt}
               />
               {Object.entries(dre.breakdown.by_category).map(([cat, val]) => (
                 <DRERow key={cat} label={catLabel(cat)} value={val} indent fmt={fmt} />
               ))}
               <DRERow label={t('financeiroDre.rowDeductions')} value={dre.deductions} bold fmt={fmt} />
-              <DRERow label={t('financeiroDre.rowNetRevenue')} value={dre.net_revenue} bold color="text-blue-600" fmt={fmt} />
+              <DRERow label={t('financeiroDre.rowNetRevenue')} value={dre.net_revenue} bold color="text-blue-600 dark:text-state-info-fg" fmt={fmt} />
               <DRERow
                 label={t('financeiroDre.rowCmv')}
                 value={dre.cmv}
@@ -558,7 +558,7 @@ function FinanceiroDREPageContent() {
                 pct={dre.gross_margin_pct ?? 0}
                 diff={activeComparison?.gross_profit}
                 bold
-                color={dre.gross_profit >= 0 ? 'text-green-600' : 'text-red-600'}
+                color={dre.gross_profit >= 0 ? 'text-green-600 dark:text-state-success-fg' : 'text-red-600 dark:text-state-danger-fg'}
                 fmt={fmt}
               />
               <DRERow
@@ -579,7 +579,7 @@ function FinanceiroDREPageContent() {
                 pct={dre.ebitda_margin_pct ?? 0}
                 diff={activeComparison?.ebitda}
                 bold
-                color={dre.ebitda >= 0 ? 'text-green-600' : 'text-red-600'}
+                color={dre.ebitda >= 0 ? 'text-green-600 dark:text-state-success-fg' : 'text-red-600 dark:text-state-danger-fg'}
                 fmt={fmt}
               />
             </div>

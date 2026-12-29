@@ -137,14 +137,14 @@ function FollowupsContent() {
           <Loader2 className="w-6 h-6 animate-spin text-primary" />
         </div>
       ) : awaiting.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('followups.noAwaiting')}
         </div>
       ) : (
         <div>
           {/* Desktop / tablet: tabela */}
           <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('followups.patient')}</TableHead>
@@ -174,7 +174,7 @@ function FollowupsContent() {
                           aria-label={t('followups.resultAvailable')}
                           onClick={() => markResultAvailable(item.id)}
                         >
-                          <CheckCircle2 className="w-4 h-4 text-green-600" />
+                          <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-state-success-fg" />
                         </Button>
                       )}
                       <Button
@@ -197,7 +197,7 @@ function FollowupsContent() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {awaiting.map((item) => (
-              <div key={item.id} className="rounded-lg border border-border-strong bg-white p-4">
+              <div key={item.id} className="rounded-lg border border-border-strong bg-card p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{item.Patient?.name}</p>
@@ -215,7 +215,7 @@ function FollowupsContent() {
                       aria-label={t('followups.resultAvailable')}
                       onClick={() => markResultAvailable(item.id)}
                     >
-                      <CheckCircle2 className="w-4 h-4 text-green-600" />
+                      <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-state-success-fg" />
                     </Button>
                   )}
                   <Button
@@ -246,14 +246,14 @@ function FollowupsContent() {
 
       <h3 className="font-medium text-foreground mt-6 mb-2">{t('followups.all')}</h3>
       {all.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('followups.noneRegistered')}
         </div>
       ) : (
         <>
           {/* Desktop / tablet: tabela */}
           <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('followups.patient')}</TableHead>
@@ -280,7 +280,7 @@ function FollowupsContent() {
                           aria-label={t('followups.resultAvailable')}
                           onClick={() => markResultAvailable(item.id)}
                         >
-                          <CheckCircle2 className="w-4 h-4 text-green-600" />
+                          <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-state-success-fg" />
                         </Button>
                       )}
                       {item.followup_status !== 'closed' && (
@@ -305,7 +305,7 @@ function FollowupsContent() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {all.map((item) => (
-              <div key={item.id} className="rounded-lg border border-border-strong bg-white p-4">
+              <div key={item.id} className="rounded-lg border border-border-strong bg-card p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{item.Patient?.name}</p>
@@ -323,7 +323,7 @@ function FollowupsContent() {
                       aria-label={t('followups.resultAvailable')}
                       onClick={() => markResultAvailable(item.id)}
                     >
-                      <CheckCircle2 className="w-4 h-4 text-green-600" />
+                      <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-state-success-fg" />
                     </Button>
                   )}
                   {item.followup_status !== 'closed' && (

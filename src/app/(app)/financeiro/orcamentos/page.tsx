@@ -287,20 +287,20 @@ export default function OrcamentosPage() {
       </div>
 
       {loading ? (
-        <div className="space-y-2 rounded-lg border border-border-strong bg-white p-6">
+        <div className="space-y-2 rounded-lg border border-border-strong bg-card p-6">
           {Array.from({ length: 4 }).map((_, i) => (
             <Skeleton key={i} className="h-12 w-full" />
           ))}
         </div>
       ) : budgets.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('financeiroOrcamentos.emptyState')}
         </div>
       ) : (
         <>
           {/* Desktop / tablet: tabela */}
           <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('financeiroOrcamentos.columnNumber')}</TableHead>
@@ -330,8 +330,8 @@ export default function OrcamentosPage() {
                           : t('financeiroOrcamentos.typeHospitalization')}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">{totalFmt}</TableCell>
-                      <TableCell className="text-right tabular-nums text-green-600">{planFmt}</TableCell>
-                      <TableCell className="text-right tabular-nums text-blue-600">{tutorFmt}</TableCell>
+                      <TableCell className="text-right tabular-nums text-green-600 dark:text-state-success-fg">{planFmt}</TableCell>
+                      <TableCell className="text-right tabular-nums text-blue-600 dark:text-state-info-fg">{tutorFmt}</TableCell>
                       <TableCell>
                         <Badge variant={STATUS_COLORS[b.status] ?? 'secondary'}>
                           {getStatusLabel(t, b.status)}
@@ -350,7 +350,7 @@ export default function OrcamentosPage() {
                           </Button>
                           {b.status === 'draft' || b.status === 'sent' ? (
                             <Button variant="ghost" size="icon" onClick={() => handleApprove(b.id)} title={t('financeiroOrcamentos.approveAction')}>
-                              <CheckCircle className="size-4 text-green-600" />
+                              <CheckCircle className="size-4 text-green-600 dark:text-state-success-fg" />
                             </Button>
                           ) : null}
                           {canCancel(b.status) ? (
@@ -380,7 +380,7 @@ export default function OrcamentosPage() {
               const planFmt = b.summary?.plan_coverage_formatted ?? fmt(totals.plan);
               const tutorFmt = b.summary?.tutor_responsibility_formatted ?? fmt(totals.tutor);
               return (
-                <div key={b.id} className="rounded-lg border border-border-strong bg-white p-4">
+                <div key={b.id} className="rounded-lg border border-border-strong bg-card p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="truncate font-medium">{b.patient?.name}</p>
@@ -407,11 +407,11 @@ export default function OrcamentosPage() {
                     </div>
                     <div>
                       <p className="text-xs text-muted-foreground">{t('financeiroOrcamentos.planCoverage')}</p>
-                      <p className="tabular-nums text-green-600">{planFmt}</p>
+                      <p className="tabular-nums text-green-600 dark:text-state-success-fg">{planFmt}</p>
                     </div>
                     <div>
                       <p className="text-xs text-muted-foreground">{t('financeiroOrcamentos.tutorPays')}</p>
-                      <p className="tabular-nums text-blue-600">{tutorFmt}</p>
+                      <p className="tabular-nums text-blue-600 dark:text-state-info-fg">{tutorFmt}</p>
                     </div>
                   </div>
 
@@ -424,7 +424,7 @@ export default function OrcamentosPage() {
                     </Button>
                     {b.status === 'draft' || b.status === 'sent' ? (
                       <Button variant="ghost" size="icon" onClick={() => handleApprove(b.id)} title={t('financeiroOrcamentos.approveAction')}>
-                        <CheckCircle className="size-4 text-green-600" />
+                        <CheckCircle className="size-4 text-green-600 dark:text-state-success-fg" />
                       </Button>
                     ) : null}
                     {canCancel(b.status) ? (
@@ -712,11 +712,11 @@ export default function OrcamentosPage() {
                       <span>{t('financeiroOrcamentos.grandTotal')}</span>
                       <span className="font-semibold">{totalFmt}</span>
                     </div>
-                    <div className="flex justify-between text-green-600">
+                    <div className="flex justify-between text-green-600 dark:text-state-success-fg">
                       <span>{t('financeiroOrcamentos.coveredByPlan')}</span>
                       <span>{planFmt}</span>
                     </div>
-                    <div className="flex justify-between text-blue-600">
+                    <div className="flex justify-between text-blue-600 dark:text-state-info-fg">
                       <span>{t('financeiroOrcamentos.tutorResponsibility')}</span>
                       <span>{tutorFmt}</span>
                     </div>

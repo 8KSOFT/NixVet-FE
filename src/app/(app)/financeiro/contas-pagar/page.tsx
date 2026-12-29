@@ -267,7 +267,7 @@ export default function ContasPagarPage() {
   const renderActions = (p: Payable) => (
     p.status === 'pending' || p.status === 'overdue' ? (
       <div className="flex justify-end gap-2">
-        <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => openPay(p)}>
+        <Button size="sm" className="bg-green-600 hover:bg-green-700 dark:hover:bg-green-500" onClick={() => openPay(p)}>
           <Wallet className="mr-1 size-3.5" />
           {t('financeiroContasPagar.payButton')}
         </Button>
@@ -279,7 +279,7 @@ export default function ContasPagarPage() {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={() => openEdit(p)}>{t('financeiroContasPagar.editItem')}</DropdownMenuItem>
-            <DropdownMenuItem className="text-red-600" onClick={() => cancelPayable(p)}>
+            <DropdownMenuItem className="text-red-600 dark:text-state-danger-fg" onClick={() => cancelPayable(p)}>
               {t('financeiroContasPagar.cancel')}
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -289,7 +289,7 @@ export default function ContasPagarPage() {
       <Link
         href="/financeiro/lancamentos"
         target="_blank"
-        className="text-xs text-blue-600 hover:underline"
+        className="text-xs text-blue-600 dark:text-state-info-fg hover:underline"
       >
         {t('financeiroContasPagar.viewEntry')}
       </Link>
@@ -314,7 +314,7 @@ export default function ContasPagarPage() {
       </div>
 
       {summary && summary.overdue > 0 && (
-        <div className="flex items-center gap-2 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div className="flex items-center gap-2 rounded-md border border-red-300 dark:border-state-danger-fg/30 bg-red-50 dark:bg-state-danger-bg p-3 text-sm text-red-800 dark:text-state-danger-fg">
           <AlertTriangle className="size-4 shrink-0" />
           <span>
             {t('financeiroContasPagar.overdueAlert', { count: summary.overdue })}{' '}
@@ -327,28 +327,28 @@ export default function ContasPagarPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">{t('financeiroContasPagar.totalOverdue')}</CardTitle>
-            <AlertTriangle className="size-4 text-red-600" />
+            <AlertTriangle className="size-4 text-red-600 dark:text-state-danger-fg" />
           </CardHeader>
           <CardContent>
-            {loading ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-red-600">{summaryFailed ? '—' : fmt(summary?.overdue_amount)}</p>}
+            {loading ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-red-600 dark:text-state-danger-fg">{summaryFailed ? '—' : fmt(summary?.overdue_amount)}</p>}
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">{t('financeiroContasPagar.dueIn7Days')}</CardTitle>
-            <CalendarClock className="size-4 text-orange-500" />
+            <CalendarClock className="size-4 text-orange-500 dark:text-state-warning-fg" />
           </CardHeader>
           <CardContent>
-            {loading ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-orange-500">{summaryFailed ? '—' : fmt(summary?.due_7_days)}</p>}
+            {loading ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-orange-500 dark:text-state-warning-fg">{summaryFailed ? '—' : fmt(summary?.due_7_days)}</p>}
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">{t('financeiroContasPagar.totalForecastMonth')}</CardTitle>
-            <CircleDollarSign className="size-4 text-blue-600" />
+            <CircleDollarSign className="size-4 text-blue-600 dark:text-state-info-fg" />
           </CardHeader>
           <CardContent>
-            {loading ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-blue-600">{summaryFailed ? '—' : fmt(summary?.total_month)}</p>}
+            {loading ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-blue-600 dark:text-state-info-fg">{summaryFailed ? '—' : fmt(summary?.total_month)}</p>}
           </CardContent>
         </Card>
       </div>
@@ -424,7 +424,7 @@ export default function ContasPagarPage() {
           ) : (
             <>
             <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow>
                     <TableHead className="px-3 py-2 text-left text-xs text-muted-foreground">{t('financeiroContasPagar.tableHeaderDueDate')}</TableHead>
@@ -440,7 +440,7 @@ export default function ContasPagarPage() {
                   {payables.map((p) => {
                     const meta = STATUS_META[p.status];
                     return (
-                      <TableRow key={p.id} className={cn(p.status === 'overdue' && 'bg-red-50/50')}>
+                      <TableRow key={p.id} className={cn(p.status === 'overdue' && 'bg-red-50/50 dark:bg-state-danger-bg/50')}>
                         <TableCell className="border border-border px-3 py-3 text-muted-foreground">
                           {new Date(`${p.due_date}T12:00:00`).toLocaleDateString('pt-BR')}
                         </TableCell>
@@ -468,7 +468,7 @@ export default function ContasPagarPage() {
                 return (
                   <div
                     key={p.id}
-                    className={cn('space-y-2 rounded-lg border border-border bg-white p-3 text-sm', p.status === 'overdue' && 'bg-red-50/50')}
+                    className={cn('space-y-2 rounded-lg border border-border bg-card p-3 text-sm', p.status === 'overdue' && 'bg-red-50/50 dark:bg-state-danger-bg/50')}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <p className="min-w-0 break-words font-medium">{p.description}</p>
@@ -672,7 +672,7 @@ export default function ContasPagarPage() {
               {t('financeiroContasPagar.cancel')}
             </Button>
             <Button
-              className="bg-green-600 hover:bg-green-700"
+              className="bg-green-600 hover:bg-green-700 dark:hover:bg-green-500"
               onClick={submitPay}
               disabled={submittingPay || !payMethod}
             >

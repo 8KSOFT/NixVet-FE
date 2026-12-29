@@ -79,7 +79,7 @@ export default function BularioPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-              className="pl-12 rounded-full h-15! placeholder:text-black/80"
+              className="pl-12 rounded-full h-15! placeholder:text-black/80 dark:placeholder:text-muted-foreground"
             />
           </div>
           {dataSource && (
@@ -118,7 +118,7 @@ export default function BularioPage() {
           <div>
             {/* Desktop / tablet: tabela */}
             <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('bulario.medicine')}</TableHead>
@@ -152,7 +152,7 @@ export default function BularioPage() {
             {/* Mobile: cards */}
             <div className="space-y-3 md:hidden">
               {dataSource.map((item) => (
-                <div key={item.id} className="rounded-lg border border-border-strong bg-white p-4">
+                <div key={item.id} className="rounded-lg border border-border-strong bg-card p-4">
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <p className="truncate font-medium">{item.title}</p>
@@ -218,7 +218,7 @@ export default function BularioPage() {
                   <div className="flex items-center gap-2 mb-2">
                     <h4 className="font-semibold text-primary">{t('bulario.posology')}</h4>
                     {detailItem.vetalpha_validated && (
-                      <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700">
+                      <span className="rounded-full bg-green-100 dark:bg-state-success-bg px-2 py-0.5 text-xs text-green-700 dark:text-state-success-fg">
                         {t('bulario.vetalphaValidated')}
                       </span>
                     )}
@@ -294,19 +294,19 @@ export default function BularioPage() {
                       <div key={idx} className="mb-4">
                         <h4
                           className={`mb-2 flex items-center gap-2 font-semibold ${
-                            isDose ? "text-emerald-700" : "text-primary"
+                            isDose ? "text-emerald-700 dark:text-state-success-fg" : "text-primary"
                           }`}
                         >
                           {section.title}
                           {isDose && (
-                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                            <span className="rounded-full bg-emerald-100 dark:bg-state-success-bg px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-state-success-fg">
                               {t('bulario.doses')}
                             </span>
                           )}
                         </h4>
                         <div
                           className={`border rounded divide-y text-sm ${
-                            isDose ? "border-emerald-300 bg-emerald-50/40" : ""
+                            isDose ? "border-emerald-300 dark:border-state-success-fg/30 bg-emerald-50/40 dark:bg-state-success-bg/50" : ""
                           }`}
                         >
                           {section.data?.map((entry, i) => (

@@ -182,14 +182,14 @@ export default function SuperadminFinancePage() {
           label={t('superadminFinance.kpis.mrr.label')}
           value={fmt(kpis?.mrr_brl ?? 0)}
           sub={t('superadminFinance.kpis.mrr.sub')}
-          color="text-green-600 bg-green-100"
+          color="text-green-600 dark:text-state-success-fg bg-green-100 dark:bg-state-success-bg"
         />
         <KpiCard
           icon={DollarSign}
           label={t('superadminFinance.kpis.revenuePeriod.label')}
           value={fmt(kpis?.revenue_period_brl ?? 0)}
           sub={t('superadminFinance.kpis.revenuePeriod.sub')}
-          color="text-emerald-600 bg-emerald-100"
+          color="text-emerald-600 dark:text-state-success-fg bg-emerald-100 dark:bg-state-success-bg"
         />
         <KpiCard
           icon={Users}
@@ -202,14 +202,14 @@ export default function SuperadminFinancePage() {
           icon={AlertTriangle}
           label={t('superadminFinance.kpis.overdue.label')}
           value={String(kpis?.overdue ?? 0)}
-          color="text-red-600 bg-red-100"
+          color="text-red-600 dark:text-state-danger-fg bg-red-100 dark:bg-state-danger-bg"
         />
         <KpiCard
           icon={Clock}
           label={t('superadminFinance.kpis.trialExpiring.label')}
           value={String(kpis?.trial_expiring ?? 0)}
           sub={t('superadminFinance.kpis.trialExpiring.sub')}
-          color="text-amber-600 bg-amber-100"
+          color="text-amber-600 dark:text-state-warning-fg bg-amber-100 dark:bg-state-warning-bg"
         />
         <KpiCard
           icon={Cpu}
@@ -226,7 +226,7 @@ export default function SuperadminFinancePage() {
                   calls: kpis?.ai_calls ?? 0,
                 })
           }
-          color="text-purple-600 bg-purple-100"
+          color="text-purple-600 dark:text-purple-200 bg-purple-100 dark:bg-purple-950"
         />
       </div>
 
@@ -238,7 +238,7 @@ export default function SuperadminFinancePage() {
               <p className="text-sm text-muted-foreground">{t('superadminFinance.monthlyRevenue.empty')}</p>
             ) : (
               <div className="overflow-x-auto">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('superadminFinance.monthlyRevenue.columns.month')}</TableHead>
@@ -268,7 +268,7 @@ export default function SuperadminFinancePage() {
               <p className="text-sm text-muted-foreground">{t('superadminFinance.monthlyAiCost.empty')}</p>
             ) : (
               <div className="overflow-x-auto">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('superadminFinance.monthlyAiCost.columns.month')}</TableHead>
@@ -302,7 +302,7 @@ export default function SuperadminFinancePage() {
               <p className="text-sm text-muted-foreground">{t('superadminFinance.aiByOperation.empty')}</p>
             ) : (
               <div className="overflow-x-auto">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('superadminFinance.aiByOperation.columns.operation')}</TableHead>
@@ -332,7 +332,7 @@ export default function SuperadminFinancePage() {
               <p className="text-sm text-muted-foreground">{t('superadminFinance.topAiTenants.empty')}</p>
             ) : (
               <div className="overflow-x-auto">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('superadminFinance.topAiTenants.columns.clinic')}</TableHead>
@@ -376,18 +376,18 @@ export default function SuperadminFinancePage() {
           </div>
 
           {loadingTenants ? (
-            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+            <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
               {t('superadminFinance.loading')}
             </div>
           ) : tenants.length === 0 ? (
-            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+            <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
               {t('superadminFinance.emptyFilterList')}
             </div>
           ) : (
             <>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto md:block">
-                <Table className="min-w-full border-collapse bg-white text-sm">
+                <Table className="min-w-full border-collapse bg-card text-sm">
                   <TableHeader>
                     <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('superadminFinance.table.clinic')}</TableHead>
@@ -451,7 +451,7 @@ export default function SuperadminFinancePage() {
                     variant: 'outline' as const,
                   };
                   return (
-                    <div key={row.id} className="rounded-lg border border-border-strong bg-white p-4">
+                    <div key={row.id} className="rounded-lg border border-border-strong bg-card p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="truncate font-medium">{row.name}</p>
@@ -525,12 +525,11 @@ function KpiCard({
   sub?: string;
   color: string;
 }) {
-  const [textColor, bgColor] = color.split(' ');
   return (
     <Card>
       <CardContent className="p-4 flex items-start gap-3">
-        <div className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${bgColor}`}>
-          <Icon className={`size-4 ${textColor}`} />
+        <div className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${color}`}>
+          <Icon className="size-4" />
         </div>
         <div className="min-w-0">
           <p className="text-lg font-bold leading-tight wrap-break-word">{value}</p>

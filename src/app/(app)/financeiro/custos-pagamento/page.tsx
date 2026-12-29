@@ -89,9 +89,9 @@ function CustosPagamentoPageContent() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          { label: t('financeiroCustos.totalFeesLabel'), value: totalFees, color: 'text-orange-500' },
-          { label: t('financeiroCustos.netRevenueLabel'), value: netRevenue, color: 'text-green-600' },
-          { label: t('financeiroCustos.pixSavingsLabel'), value: pixOnlySavings, color: 'text-blue-600' },
+          { label: t('financeiroCustos.totalFeesLabel'), value: totalFees, color: 'text-orange-500 dark:text-state-warning-fg' },
+          { label: t('financeiroCustos.netRevenueLabel'), value: netRevenue, color: 'text-green-600 dark:text-state-success-fg' },
+          { label: t('financeiroCustos.pixSavingsLabel'), value: pixOnlySavings, color: 'text-blue-600 dark:text-state-info-fg' },
         ].map(({ label, value, color }) => (
           <Card key={label}>
             <CardHeader className="pb-2">
@@ -133,7 +133,7 @@ function CustosPagamentoPageContent() {
               <>
                 {/* Desktop: tabela */}
                 <div className="hidden md:block">
-                  <Table className="min-w-full border-collapse bg-white text-sm">
+                  <Table className="min-w-full border-collapse bg-card text-sm">
                     <TableHeader>
                       <TableRow className="border-b border-border-strong h-15">
                         <TableHead>{t('financeiroCustos.methodColumn')}</TableHead>
@@ -146,7 +146,7 @@ function CustosPagamentoPageContent() {
                         <TableRow className="cursor-pointer hover:bg-muted/50 border-b border-border-strong h-15" key={method}>
                           <TableCell>{METHOD_LABELS[method] ?? method}</TableCell>
                           <TableCell className="text-right tabular-nums">{fmt(v.volume)}</TableCell>
-                          <TableCell className="text-right tabular-nums text-orange-500">{fmt(v.fee_total)}</TableCell>
+                          <TableCell className="text-right tabular-nums text-orange-500 dark:text-state-warning-fg">{fmt(v.fee_total)}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -162,7 +162,7 @@ function CustosPagamentoPageContent() {
                       <span className="text-sm font-medium">{METHOD_LABELS[method] ?? method}</span>
                       <div className="text-right">
                         <p className="text-sm tabular-nums">{fmt(v.volume)}</p>
-                        <p className="text-xs tabular-nums text-orange-500">{fmt(v.fee_total)}</p>
+                        <p className="text-xs tabular-nums text-orange-500 dark:text-state-warning-fg">{fmt(v.fee_total)}</p>
                       </div>
                     </div>
                   ))}

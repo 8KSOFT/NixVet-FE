@@ -49,7 +49,7 @@ export function SpecialtyField({
         </SelectContent>
       </Select>
       {atual && !noCatalogo && (
-        <p className="text-xs text-amber-700">{t('specialties.field.notInList', { value: atual })}</p>
+        <p className="text-xs text-amber-700 dark:text-state-warning-fg">{t('specialties.field.notInList', { value: atual })}</p>
       )}
     </div>
   );

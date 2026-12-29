@@ -254,7 +254,7 @@ export default function MedicalRecordsListPage() {
               placeholder={
                 isMobile ? t('medicalRecords.searchPlaceholderShort') : t('medicalRecords.searchPlaceholder')
               }
-              className="h-11! rounded-l-full rounded-r-none border-r-0 pl-10 text-sm placeholder:text-black/80 sm:h-15! sm:pl-12 sm:text-base"
+              className="h-11! rounded-l-full rounded-r-none border-r-0 pl-10 text-sm placeholder:text-black/80 dark:placeholder:text-muted-foreground sm:h-15! sm:pl-12 sm:text-base"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -329,7 +329,7 @@ export default function MedicalRecordsListPage() {
                         de arquivo de verdade. Gradiente simulando luz vindo de
                         cima: mais clara no topo, mais escura perto da borda da
                         pasta (onde ela "entra" por baixo, fazendo sombra). */}
-                    <div className="absolute -top-3.5 left-2 flex h-4 w-3/8 items-center rounded-t-2xl border border-b-0 border-slate-400 bg-linear-to-b from-slate-100 from-45% to-slate-300 px-3 transition-colors duration-200 group-hover:border-primary/40 group-hover:from-primary/15 group-hover:to-primary/30">
+                    <div className="absolute -top-3.5 left-2 flex h-4 w-3/8 items-center rounded-t-2xl border border-b-0 border-slate-400 dark:border-border-strong bg-linear-to-b from-slate-100 dark:from-secondary from-45% to-slate-300 dark:to-muted px-3 transition-colors duration-200 group-hover:border-primary/40 group-hover:from-primary/15 group-hover:to-primary/30">
                       <p className="truncate text-xs font-bold text-foreground transition-colors duration-200 group-hover:text-primary">
                         {group.patient.name}
                       </p>
@@ -344,7 +344,7 @@ export default function MedicalRecordsListPage() {
                       <div
                         key={record.id}
                         className={cn(
-                          'pointer-events-none absolute inset-x-3 top-1 h-9 overflow-hidden rounded-md border border-border bg-white shadow-sm transition-transform duration-300',
+                          'pointer-events-none absolute inset-x-3 top-1 h-9 overflow-hidden rounded-md border border-border bg-card shadow-sm transition-transform duration-300',
                           JUICY_EASE,
                           FICHA_STACK_HOVER[i],
                           FICHA_STACK_DELAY[i],
@@ -372,7 +372,7 @@ export default function MedicalRecordsListPage() {
                         dobra de baixo), como se abrisse. */}
                     <div
                       className={cn(
-                        'relative flex h-64 origin-bottom flex-col justify-between rounded-xl rounded-tl-none border border-border-strong bg-white p-3.5 shadow-sm transition duration-300',
+                        'relative flex h-64 origin-bottom flex-col justify-between rounded-xl rounded-tl-none border border-border-strong bg-card p-3.5 shadow-sm transition duration-300',
                         JUICY_EASE,
                         'group-hover:border-primary/40 group-hover:shadow-xl group-hover:translate-y-0.5 group-hover:-rotate-x-14',
                         'group-focus-visible:ring-2 group-focus-visible:ring-primary/50',
@@ -387,7 +387,7 @@ export default function MedicalRecordsListPage() {
                               precisa do responsável mesmo (evita repetir). Visual
                               de adesivo de etiqueta, com a linha de escrever o
                               nome. */}
-                          <div className="min-w-0 rounded-[3px] border border-border bg-white px-2 pt-1.5 pb-1 shadow-sm">
+                          <div className="min-w-0 rounded-[3px] border border-border bg-card px-2 pt-1.5 pb-1 shadow-sm">
                             <p
                               className="truncate border-b border-dashed border-border-strong pb-0.5 text-xs font-medium text-muted-foreground"
                               title={group.patient.tutor?.name ?? undefined}
@@ -415,7 +415,7 @@ export default function MedicalRecordsListPage() {
                               <rect x="7" y="7" width="8" height="16" rx="4" />
                             </svg>
 
-                            <div className="-rotate-7 rounded-sm bg-white pt-1 pr-1.5 pb-3 pl-1.5 shadow-lg ring-1 ring-black/20 transition-transform duration-300 group-hover:-rotate-4">
+                            <div className="tema-claro -rotate-7 rounded-sm bg-white pt-1 pr-1.5 pb-3 pl-1.5 shadow-lg ring-1 ring-black/20 transition-transform duration-300 group-hover:-rotate-4">
                               {group.patient.photo_url ? (
                                 <ProfilePhoto
                                   url={group.patient.photo_url}

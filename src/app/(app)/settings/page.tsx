@@ -351,10 +351,10 @@ export default function SettingsPage() {
         </Card>
       )}
 
-      <Card className="mb-6 shadow-sm border-blue-100 bg-blue-50/60">
+      <Card className="mb-6 shadow-sm border-blue-100 dark:border-state-info-fg/30 bg-blue-50/60 dark:bg-state-info-bg/50">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base text-foreground font-semibold">
-            <Bell className="size-4 text-blue-600" />
+            <Bell className="size-4 text-blue-600 dark:text-state-info-fg" />
             {t('settingsHub.reminders.title')}
           </CardTitle>
         </CardHeader>

@@ -382,7 +382,7 @@ export default function BalcaoPage() {
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="rounded-lg border border-border-strong bg-white py-12 text-center text-sm text-muted-foreground">
+          <div className="rounded-lg border border-border-strong bg-card py-12 text-center text-sm text-muted-foreground">
             {t('balcao.noProductsFound')}
           </div>
         ) : (
@@ -409,7 +409,7 @@ export default function BalcaoPage() {
                           <PackageX className="size-3" /> {t('balcao.outOfStock')}
                         </Badge>
                       ) : lowStock ? (
-                        <Badge className="gap-1 bg-amber-100 text-amber-700 hover:bg-amber-100">
+                        <Badge className="gap-1 bg-amber-100 dark:bg-state-warning-bg text-amber-700 dark:text-state-warning-fg hover:bg-amber-100 dark:hover:bg-state-warning-fg/20">
                           <AlertTriangle className="size-3" /> {t('balcao.lowStock')}
                         </Badge>
                       ) : inCart ? (
@@ -450,12 +450,12 @@ export default function BalcaoPage() {
         <button
           type="button"
           onClick={() => setCartOpen(true)}
-          className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex items-center justify-between gap-3 rounded-full bg-primary px-5 py-3.5 text-white shadow-lg md:hidden"
+          className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex items-center justify-between gap-3 rounded-full bg-primary px-5 py-3.5 text-primary-foreground shadow-lg md:hidden"
         >
           <span className="flex items-center gap-3 font-semibold">
             <span className="relative flex shrink-0 items-center">
               <ShoppingCart className="size-5" />
-              <span className="absolute -top-2 -right-2 flex size-4.5 min-w-4.5 items-center justify-center rounded-full bg-white px-0.5 text-xs font-bold text-primary">
+              <span className="absolute -top-2 -right-2 flex size-4.5 min-w-4.5 items-center justify-center rounded-full bg-card px-0.5 text-xs font-bold text-primary">
                 {totalItems}
               </span>
             </span>

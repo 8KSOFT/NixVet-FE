@@ -52,7 +52,7 @@ export default function CookieConsent() {
       aria-label={t('cookieConsent.ariaLabel')}
       className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4"
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-3 rounded-2xl border border-border bg-white p-4 shadow-lg sm:flex-row sm:items-center sm:gap-4 sm:p-5">
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-lg sm:flex-row sm:items-center sm:gap-4 sm:p-5">
         <p className="flex-1 text-[13.5px] leading-relaxed text-muted-foreground">
           <Trans
             i18nKey="cookieConsent.text"
@@ -76,7 +76,7 @@ export default function CookieConsent() {
           </Button>
           <Button
             onClick={responder('granted')}
-            className="flex-1 rounded-full bg-primary text-white hover:bg-primary/90 sm:flex-none"
+            className="flex-1 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 sm:flex-none"
           >
             {t('cookieConsent.accept')}
           </Button>

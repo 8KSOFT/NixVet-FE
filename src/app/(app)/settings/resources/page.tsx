@@ -71,13 +71,13 @@ export default function SettingsResourcesPage() {
               <Loader2 className="w-5 h-5 animate-spin text-primary" />
             </div>
           ) : list.length === 0 ? (
-            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+            <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
               {t('settingsResources.emptyState')}
             </div>
           ) : (
             <div>
             <div className="overflow-x-auto rounded-lg border border-border-strong">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('settingsResources.columnName')}</TableHead>

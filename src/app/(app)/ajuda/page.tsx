@@ -395,7 +395,7 @@ export default function AjudaPage() {
                             onClick={() => void handleFeedback(bubble.id, true)}
                           >
                             <ThumbsUp
-                              className={`size-3 ${bubble.feedback === 'helpful' ? 'text-green-600' : ''}`}
+                              className={`size-3 ${bubble.feedback === 'helpful' ? 'text-green-600 dark:text-state-success-fg' : ''}`}
                             />
                           </Button>
                           <Button

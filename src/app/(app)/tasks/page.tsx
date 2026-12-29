@@ -93,14 +93,14 @@ function TasksContent() {
             <Loader2 className="w-6 h-6 animate-spin text-primary" />
           </div>
         ) : list.length === 0 ? (
-          <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+          <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
             {t('tasks.empty')}
           </div>
         ) : (
           <div>
             {/* Desktop / tablet: tabela */}
             <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('tasks.colPatient')}</TableHead>
@@ -134,7 +134,7 @@ function TasksContent() {
                             aria-label={t('tasks.complete')}
                             onClick={() => markDone(task.id)}
                           >
-                            <CheckCircle2 className="w-4 h-4 text-green-600" />
+                            <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-state-success-fg" />
                           </Button>
                         ) : (
                           '—'
@@ -149,7 +149,7 @@ function TasksContent() {
             {/* Mobile: cards */}
             <div className="space-y-3 md:hidden">
               {list.map((task) => (
-                <div key={task.id} className="rounded-lg border border-border-strong bg-white p-4">
+                <div key={task.id} className="rounded-lg border border-border-strong bg-card p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">
                       <ProfilePhoto url={task.patient?.photo_url} name={task.patient?.name} className="size-8 shrink-0" />
@@ -177,7 +177,7 @@ function TasksContent() {
                         aria-label={t('tasks.complete')}
                         onClick={() => markDone(task.id)}
                       >
-                        <CheckCircle2 className="w-4 h-4 text-green-600" />
+                        <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-state-success-fg" />
                       </Button>
                     )}
                   </div>

@@ -26,13 +26,13 @@ import { usePlanOptions, usePlanShortLabel } from '@/lib/i18n/plans';
 import { exibirTelefone } from '@/lib/telefone';
 
 const STATUS_COLORS: Record<string, string> = {
-  active: 'bg-green-100 text-green-800 border-green-200',
-  exempt: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-  trial: 'bg-blue-100 text-blue-800 border-blue-200',
-  trial_expired: 'bg-red-100 text-red-800 border-red-200',
-  overdue: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+  active: 'bg-green-100 dark:bg-state-success-bg text-green-800 dark:text-state-success-fg border-green-200 dark:border-state-success-fg/30',
+  exempt: 'bg-emerald-100 dark:bg-state-success-bg text-emerald-800 dark:text-state-success-fg border-emerald-200 dark:border-state-success-fg/30',
+  trial: 'bg-blue-100 dark:bg-state-info-bg text-blue-800 dark:text-state-info-fg border-blue-200 dark:border-state-info-fg/30',
+  trial_expired: 'bg-red-100 dark:bg-state-danger-bg text-red-800 dark:text-state-danger-fg border-red-200 dark:border-state-danger-fg/30',
+  overdue: 'bg-yellow-100 dark:bg-state-warning-bg text-yellow-800 dark:text-state-warning-fg border-yellow-200 dark:border-state-warning-fg/30',
   suspended: 'bg-muted text-foreground border-border',
-  cancelled: 'bg-red-100 text-red-800 border-red-200',
+  cancelled: 'bg-red-100 dark:bg-state-danger-bg text-red-800 dark:text-state-danger-fg border-red-200 dark:border-state-danger-fg/30',
 };
 
 const addDays = (d: number) => new Date(Date.now() + d * 86400000).toISOString();
@@ -160,7 +160,7 @@ export default function ClinicDetailPage() {
               </div>
             )}
             {clinic.cancel_at && (
-              <div className="text-sm text-orange-600 bg-orange-50 border border-orange-200 rounded-md px-3 py-2">
+              <div className="text-sm text-orange-600 dark:text-state-warning-fg bg-orange-50 dark:bg-state-warning-bg border border-orange-200 dark:border-state-warning-fg/30 rounded-md px-3 py-2">
                 ⚠️ {t('superadminClinics.editDialog.cancelScheduled', { date: new Date(clinic.cancel_at).toLocaleDateString('pt-BR') })}
               </div>
             )}
@@ -168,13 +168,13 @@ export default function ClinicDetailPage() {
             {/* Ações rápidas */}
             <div className="flex flex-wrap gap-2 pt-2">
               {!isAccessible && (
-                <Button size="sm" variant="outline" className="gap-1 text-emerald-700 border-emerald-200"
+                <Button size="sm" variant="outline" className="gap-1 text-emerald-700 dark:text-state-success-fg border-emerald-200 dark:border-state-success-fg/30"
                   onClick={() => void patch({ subscription_status: 'active' })}>
                   <ShieldCheck className="size-3.5" /> {t('superadminClinics.detail.releaseAccess')}
                 </Button>
               )}
               {isAccessible && (
-                <Button size="sm" variant="outline" className="gap-1 text-red-600 border-red-200"
+                <Button size="sm" variant="outline" className="gap-1 text-red-600 dark:text-state-danger-fg border-red-200 dark:border-state-danger-fg/30"
                   onClick={() => void patch({ subscription_status: 'suspended' })}>
                   <ShieldOff className="size-3.5" /> {t('superadminClinics.actions.suspend')}
                 </Button>

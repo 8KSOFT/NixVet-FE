@@ -43,9 +43,9 @@ function daysInternado(admissionDate: string): number {
 }
 
 const SEVERITY_STYLES: Record<string, string> = {
-  stable: 'bg-green-100 text-green-700 border border-green-200',
-  attention: 'bg-yellow-100 text-yellow-700 border border-yellow-200',
-  critical: 'bg-red-100 text-red-700 border border-red-200',
+  stable: 'bg-green-100 dark:bg-state-success-bg text-green-700 dark:text-state-success-fg border border-green-200 dark:border-state-success-fg/30',
+  attention: 'bg-yellow-100 dark:bg-state-warning-bg text-yellow-700 dark:text-state-warning-fg border border-yellow-200 dark:border-state-warning-fg/30',
+  critical: 'bg-red-100 dark:bg-state-danger-bg text-red-700 dark:text-state-danger-fg border border-red-200 dark:border-state-danger-fg/30',
 };
 
 /**
@@ -63,7 +63,7 @@ function severityBadge(
   severityLabels: Record<string, string>,
 ): { color: string; label: string } {
   if (status !== 'active') {
-    return { color: 'bg-slate-200 text-muted-foreground', label: statusLabels[status] ?? status };
+    return { color: 'bg-slate-200 dark:bg-secondary text-muted-foreground', label: statusLabels[status] ?? status };
   }
   const key = severity ?? 'stable';
   return { color: SEVERITY_STYLES[key] ?? SEVERITY_STYLES.stable, label: severityLabels[key] ?? key };
@@ -197,7 +197,7 @@ function InternacoesPageContent() {
                         de arquivo de verdade. Gradiente simulando luz vindo de
                         cima: mais clara no topo, mais escura perto da borda da
                         pasta (onde ela "entra" por baixo, fazendo sombra). */}
-                    <div className="absolute -top-3.5 left-2 flex h-4 w-3/8 items-center rounded-t-2xl border border-b-0 border-slate-400 bg-linear-to-b from-slate-100 from-45% to-slate-300 px-3 transition-colors duration-200 group-hover:border-primary/40 group-hover:from-primary/15 group-hover:to-primary/30">
+                    <div className="absolute -top-3.5 left-2 flex h-4 w-3/8 items-center rounded-t-2xl border border-b-0 border-slate-400 dark:border-border-strong bg-linear-to-b from-slate-100 dark:from-secondary from-45% to-slate-300 dark:to-muted px-3 transition-colors duration-200 group-hover:border-primary/40 group-hover:from-primary/15 group-hover:to-primary/30">
                       <p className="truncate text-xs font-bold text-foreground transition-colors duration-200 group-hover:text-primary">
                         {h.patient?.name}
                       </p>
@@ -206,7 +206,7 @@ function InternacoesPageContent() {
                     {/* Corpo da pasta — dossiê de um caso único, sem fichas
                         empilhadas (cada internação já é uma pasta por si só).
                         A capa tomba pra frente no hover, como se abrisse. */}
-                    <div className="relative flex h-64 origin-bottom flex-col justify-between rounded-xl rounded-tl-none border border-border-strong bg-white p-3.5 shadow-sm transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0.5 group-hover:-rotate-x-14 group-hover:border-primary/40 group-hover:shadow-xl group-focus-visible:ring-2 group-focus-visible:ring-primary/50">
+                    <div className="relative flex h-64 origin-bottom flex-col justify-between rounded-xl rounded-tl-none border border-border-strong bg-card p-3.5 shadow-sm transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0.5 group-hover:-rotate-x-14 group-hover:border-primary/40 group-hover:shadow-xl group-focus-visible:ring-2 group-focus-visible:ring-primary/50">
                       <div>
                         {/* Etiqueta do veterinário (esquerda, no topo) e foto
                             (direita, com o status logo abaixo dela) —
@@ -218,7 +218,7 @@ function InternacoesPageContent() {
                               nome), nomes grandes truncam. Veterinário é a
                               linha "escrita" na régua; espécie + box vão
                               juntos embaixo. */}
-                          <div className="w-40 min-w-0 rounded-[3px] border border-border bg-white px-2 pt-1.5 pb-1 shadow-sm">
+                          <div className="w-40 min-w-0 rounded-[3px] border border-border bg-card px-2 pt-1.5 pb-1 shadow-sm">
                             <p
                               className="truncate border-b border-dashed border-border-strong pb-0.5 text-xs font-medium text-muted-foreground"
                               title={h.veterinarian?.name}
@@ -249,7 +249,7 @@ function InternacoesPageContent() {
                                 <rect x="7" y="7" width="8" height="16" rx="4" />
                               </svg>
 
-                              <div className="-rotate-4 rounded-sm bg-white p-1.5 pb-3 shadow-lg ring-1 ring-black/20 transition-transform duration-300 group-hover:-rotate-2">
+                              <div className="tema-claro -rotate-4 rounded-sm bg-white p-1.5 pb-3 shadow-lg ring-1 ring-black/20 transition-transform duration-300 group-hover:-rotate-2">
                                 {photoUrl ? (
                                   <ProfilePhoto
                                     url={photoUrl}
@@ -320,7 +320,7 @@ function InternacoesPageContent() {
 
         <TabsContent value="history" className="mt-8">
           <div className="overflow-x-auto border border-border-strong rounded-lg">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('internacoes.tableHeaderPatient')}</TableHead>

@@ -110,7 +110,7 @@ export function StockEntryDetailDialog({ entryId, onOpenChange, suppliers }: Sto
           ) : null}
 
           <div className="overflow-x-auto rounded-lg border border-border-strong">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-12">
                   <TableHead>{t('settingsProdutos.entries.colProduct')}</TableHead>

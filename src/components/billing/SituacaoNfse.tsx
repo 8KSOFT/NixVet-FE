@@ -5,11 +5,11 @@ import type { SituacaoNfse as Situacao } from '@/app/types/billing';
 import { cn } from '@/lib/utils';
 
 const COR: Record<Situacao, string> = {
-  ISSUED: 'text-green-700',
+  ISSUED: 'text-green-700 dark:text-state-success-fg',
   PROCESSING: 'text-muted-foreground',
   AWAITING: 'text-muted-foreground',
-  ERROR: 'text-red-600',
-  NOT_REQUESTED: 'text-amber-700',
+  ERROR: 'text-red-600 dark:text-state-danger-fg',
+  NOT_REQUESTED: 'text-amber-700 dark:text-state-warning-fg',
   CANCELLED: 'text-muted-foreground',
 };
 

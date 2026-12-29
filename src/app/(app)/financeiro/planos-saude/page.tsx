@@ -223,28 +223,28 @@ export default function PlanosSaudeReceivablesPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">{t('financeiroPlanosSaude.cardReceivableOnTime')}</CardTitle>
-            <CircleDollarSign className="size-4 text-blue-600" />
+            <CircleDollarSign className="size-4 text-blue-600 dark:text-state-info-fg" />
           </CardHeader>
           <CardContent>
-            {loadingAging ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-blue-600">{agingFailed ? '—' : fmt(aging?.on_time.amount)}</p>}
+            {loadingAging ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-blue-600 dark:text-state-info-fg">{agingFailed ? '—' : fmt(aging?.on_time.amount)}</p>}
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">{t('financeiroPlanosSaude.cardOverdue')}</CardTitle>
-            <AlertTriangle className="size-4 text-red-600" />
+            <AlertTriangle className="size-4 text-red-600 dark:text-state-danger-fg" />
           </CardHeader>
           <CardContent>
-            {loadingAging ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-red-600">{agingFailed ? '—' : fmt(lateTotal)}</p>}
+            {loadingAging ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-red-600 dark:text-state-danger-fg">{agingFailed ? '—' : fmt(lateTotal)}</p>}
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">{t('financeiroPlanosSaude.cardGlossed')}</CardTitle>
-            <FileWarning className="size-4 text-orange-500" />
+            <FileWarning className="size-4 text-orange-500 dark:text-state-warning-fg" />
           </CardHeader>
           <CardContent>
-            {loadingAging ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-orange-500">{agingFailed ? '—' : fmt(aging?.total_glossed)}</p>}
+            {loadingAging ? <Skeleton className="h-7 w-28" /> : <p className="text-2xl font-bold text-orange-500 dark:text-state-warning-fg">{agingFailed ? '—' : fmt(aging?.total_glossed)}</p>}
           </CardContent>
         </Card>
       </div>
@@ -278,7 +278,7 @@ export default function PlanosSaudeReceivablesPage() {
                           key={String(c.key)}
                           className={cn(
                             'border-l border-border px-3 py-2 text-right text-xs ',
-                            c.late ? 'text-red-600' : 'text-muted-foreground',
+                            c.late ? 'text-red-600 dark:text-state-danger-fg' : 'text-muted-foreground',
                           )}
                         >
                           {c.label}
@@ -298,7 +298,7 @@ export default function PlanosSaudeReceivablesPage() {
                               key={String(c.key)}
                               className={cn(
                                 'border border-border px-3 py-3 text-right tabular-nums',
-                                c.late && bucket.amount > 0 ? 'bg-red-50 font-medium text-red-700' : 'text-muted-foreground',
+                                c.late && bucket.amount > 0 ? 'bg-red-50 dark:bg-state-danger-bg font-medium text-red-700 dark:text-state-danger-fg' : 'text-muted-foreground',
                               )}
                             >
                               {bucket.amount > 0 ? fmt(bucket.amount) : '—'}
@@ -328,8 +328,8 @@ export default function PlanosSaudeReceivablesPage() {
                         if (bucket.amount <= 0) return null;
                         return (
                           <div key={String(c.key)} className="flex items-center justify-between text-sm">
-                            <span className={cn(c.late ? 'text-red-600' : 'text-muted-foreground')}>{c.label}</span>
-                            <span className={cn('tabular-nums', c.late ? 'font-medium text-red-700' : 'text-muted-foreground')}>
+                            <span className={cn(c.late ? 'text-red-600 dark:text-state-danger-fg' : 'text-muted-foreground')}>{c.label}</span>
+                            <span className={cn('tabular-nums', c.late ? 'font-medium text-red-700 dark:text-state-danger-fg' : 'text-muted-foreground')}>
                               {fmt(bucket.amount)}
                             </span>
                           </div>
@@ -436,7 +436,7 @@ export default function PlanosSaudeReceivablesPage() {
                       const overdue =
                         (r.status === 'pending' || r.status === 'partial') && r.expected_repasse_date < todayISO();
                       return (
-                        <TableRow key={r.id} className={cn(overdue && 'bg-red-50/50')}>
+                        <TableRow key={r.id} className={cn(overdue && 'bg-red-50/50 dark:bg-state-danger-bg/50')}>
                           <TableCell className="border border-border px-3 py-3 font-medium text-foreground">
                             {r.health_plan?.name ?? '—'}
                           </TableCell>
@@ -446,12 +446,12 @@ export default function PlanosSaudeReceivablesPage() {
                           <TableCell className="border border-border px-3 py-3 text-right tabular-nums text-muted-foreground">
                             {fmt(r.expected_amount)}
                             {r.status === 'partial' && (
-                              <span className="block text-xs text-orange-600">
+                              <span className="block text-xs text-orange-600 dark:text-state-warning-fg">
                                 {t('financeiroPlanosSaude.receivedPartial', { amount: fmt(r.received_amount) })}
                               </span>
                             )}
                           </TableCell>
-                          <TableCell className={cn('border border-border px-3 py-3', overdue ? 'font-medium text-red-700' : 'text-muted-foreground')}>
+                          <TableCell className={cn('border border-border px-3 py-3', overdue ? 'font-medium text-red-700 dark:text-state-danger-fg' : 'text-muted-foreground')}>
                             {new Date(`${r.expected_repasse_date}T12:00:00`).toLocaleDateString('pt-BR')}
                           </TableCell>
                           <TableCell className="border border-border px-3 py-3">
@@ -460,7 +460,7 @@ export default function PlanosSaudeReceivablesPage() {
                           <TableCell className="border border-border px-3 py-3 text-right">
                             {r.status === 'pending' || r.status === 'partial' || r.status === 'contested' ? (
                               <div className="flex justify-end gap-2">
-                                <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => openReceive(r)}>
+                                <Button size="sm" className="bg-green-600 hover:bg-green-700 dark:hover:bg-green-500" onClick={() => openReceive(r)}>
                                   <CheckCircle className="mr-1 size-3.5" />
                                   {t('financeiroPlanosSaude.receiveButton')}
                                 </Button>
@@ -490,7 +490,7 @@ export default function PlanosSaudeReceivablesPage() {
                   const overdue =
                     (r.status === 'pending' || r.status === 'partial') && r.expected_repasse_date < todayISO();
                   return (
-                    <div key={r.id} className={cn('rounded-lg border border-border p-3', overdue && 'bg-red-50/50')}>
+                    <div key={r.id} className={cn('rounded-lg border border-border p-3', overdue && 'bg-red-50/50 dark:bg-state-danger-bg/50')}>
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="truncate font-medium text-foreground">{r.health_plan?.name ?? '—'}</p>
@@ -501,13 +501,13 @@ export default function PlanosSaudeReceivablesPage() {
                         <Badge variant={meta.variant} className={cn('shrink-0', meta.className)}>{STATUS_LABELS[r.status]}</Badge>
                       </div>
                       <div className="mt-2 flex items-center justify-between text-sm">
-                        <span className={cn(overdue ? 'font-medium text-red-700' : 'text-muted-foreground')}>
+                        <span className={cn(overdue ? 'font-medium text-red-700 dark:text-state-danger-fg' : 'text-muted-foreground')}>
                           {new Date(`${r.expected_repasse_date}T12:00:00`).toLocaleDateString('pt-BR')}
                         </span>
                         <span className="tabular-nums text-foreground">
                           {fmt(r.expected_amount)}
                           {r.status === 'partial' && (
-                            <span className="block text-right text-xs text-orange-600">
+                            <span className="block text-right text-xs text-orange-600 dark:text-state-warning-fg">
                               {t('financeiroPlanosSaude.receivedPartial', { amount: fmt(r.received_amount) })}
                             </span>
                           )}
@@ -521,7 +521,7 @@ export default function PlanosSaudeReceivablesPage() {
                             </Button>
                           ) : (
                             <>
-                              <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => openReceive(r)}>
+                              <Button size="sm" className="bg-green-600 hover:bg-green-700 dark:hover:bg-green-500" onClick={() => openReceive(r)}>
                                 <CheckCircle className="mr-1 size-3.5" />
                                 {t('financeiroPlanosSaude.receiveButton')}
                               </Button>
@@ -567,7 +567,7 @@ export default function PlanosSaudeReceivablesPage() {
                 <Label htmlFor="recv-amount">{t('financeiroPlanosSaude.receivedAmountLabel')}</Label>
                 <CurrencyInput id="recv-amount" value={receivedAmount} onValueChange={setReceivedAmount} />
                 {Number(receivedAmount) > 0 && Number(receivedAmount) < Number(receiving.expected_amount) && (
-                  <p className="mt-1 text-xs text-orange-600">
+                  <p className="mt-1 text-xs text-orange-600 dark:text-state-warning-fg">
                     {t('financeiroPlanosSaude.partialReceiptWarning', {
                       amount: fmt(Number(receiving.expected_amount) - Number(receivedAmount)),
                     })}
@@ -589,7 +589,7 @@ export default function PlanosSaudeReceivablesPage() {
             <Button variant="outline" onClick={() => setReceiving(null)} disabled={submitting}>
               {t('financeiroPlanosSaude.cancel')}
             </Button>
-            <Button className="bg-green-600 hover:bg-green-700" onClick={submitReceive} disabled={submitting}>
+            <Button className="bg-green-600 hover:bg-green-700 dark:hover:bg-green-500" onClick={submitReceive} disabled={submitting}>
               {t('financeiroPlanosSaude.confirm')}
             </Button>
           </DialogFooter>

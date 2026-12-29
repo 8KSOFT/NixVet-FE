@@ -44,7 +44,7 @@ export function ErrorScreen({
 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
-      <AlertTriangle className="size-10 text-amber-500" aria-hidden />
+      <AlertTriangle className="size-10 text-amber-500 dark:text-state-warning-fg" aria-hidden />
       <h1 className="text-xl font-semibold">{titulo ?? t('errorScreen.title')}</h1>
       <p className="max-w-md text-sm text-muted-foreground">
         {t('errorScreen.description')}

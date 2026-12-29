@@ -214,7 +214,7 @@ export default function HolidaysPage() {
             <>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto md:block">
-              <Table className="min-w-full border-collapse bg-white text-sm">
+              <Table className="min-w-full border-collapse bg-card text-sm">
                 <TableHeader>
                   <TableRow className="border-b border-border-strong h-15">
                     <TableHead>{t('settingsHolidays.date')}</TableHead>
@@ -231,7 +231,7 @@ export default function HolidaysPage() {
                       <TableCell>{h.name}</TableCell>
                       <TableCell>
                         {h.is_regional ? (
-                          <Badge variant="outline" className="border-orange-300 text-orange-700">
+                          <Badge variant="outline" className="border-orange-300 dark:border-state-warning-fg/30 text-orange-700 dark:text-state-warning-fg">
                             {t('settingsHolidays.regional')} {h.city ? `(${h.city}/${h.state})` : ''}
                           </Badge>
                         ) : (
@@ -303,7 +303,7 @@ export default function HolidaysPage() {
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       {h.is_regional ? (
-                        <Badge variant="outline" className="border-orange-300 text-orange-700">
+                        <Badge variant="outline" className="border-orange-300 dark:border-state-warning-fg/30 text-orange-700 dark:text-state-warning-fg">
                           {t('settingsHolidays.regional')} {h.city ? `(${h.city}/${h.state})` : ''}
                         </Badge>
                       ) : (
@@ -416,7 +416,7 @@ export default function HolidaysPage() {
                 </div>
                 {/* Desktop / tablet: tabela */}
                 <div className="hidden max-h-[40vh] overflow-y-auto overflow-x-auto rounded-lg border border-border-strong md:block">
-                  <Table className="min-w-full border-collapse bg-white text-sm">
+                  <Table className="min-w-full border-collapse bg-card text-sm">
                     <TableHeader>
                       <TableRow className="border-b border-border-strong h-15">
                         <TableHead className="w-10"></TableHead>
@@ -438,7 +438,7 @@ export default function HolidaysPage() {
                           <TableCell>{s.name}</TableCell>
                           <TableCell>
                             {s.is_regional ? (
-                              <Badge variant="outline" className="border-orange-300 text-orange-700 text-xs">{t('settingsHolidays.regional')}</Badge>
+                              <Badge variant="outline" className="border-orange-300 dark:border-state-warning-fg/30 text-orange-700 dark:text-state-warning-fg text-xs">{t('settingsHolidays.regional')}</Badge>
                             ) : (
                               <Badge variant="outline" className="border-primary/40 text-primary text-xs">{t('settingsHolidays.national')}</Badge>
                             )}
@@ -467,7 +467,7 @@ export default function HolidaysPage() {
                         <div className="flex items-start justify-between gap-2">
                           <p className="truncate font-medium">{s.name}</p>
                           {s.is_regional ? (
-                            <Badge variant="outline" className="shrink-0 border-orange-300 text-xs text-orange-700">{t('settingsHolidays.regional')}</Badge>
+                            <Badge variant="outline" className="shrink-0 border-orange-300 dark:border-state-warning-fg/30 text-xs text-orange-700 dark:text-state-warning-fg">{t('settingsHolidays.regional')}</Badge>
                           ) : (
                             <Badge variant="outline" className="shrink-0 border-primary/40 text-xs text-primary">{t('settingsHolidays.national')}</Badge>
                           )}

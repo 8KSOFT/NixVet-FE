@@ -227,7 +227,7 @@ function ExamRequestsContent() {
         <h1 className="text-2xl font-bold flex items-center gap-2">
           {t('exams.pageTitle')}
         </h1>
-        <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/70 text-white sm:w-auto">
+        <Button onClick={handleAdd} className="w-full bg-primary hover:bg-primary/70 text-primary-foreground sm:w-auto">
           <Plus className="w-4 h-4 mr-1" /> {t('exams.newRequest')}
         </Button>
       </div>
@@ -237,14 +237,14 @@ function ExamRequestsContent() {
           <Loader2 className="animate-spin w-6 h-6" />
         </div>
       ) : examRequests.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('exams.emptyState')}
         </div>
       ) : (
         <div>
           {/* Desktop / tablet: tabela */}
           <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('exams.columnDate')}</TableHead>
@@ -307,7 +307,7 @@ function ExamRequestsContent() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {examRequests.map((record) => (
-              <div key={record.id} className="rounded-lg border border-border-strong bg-white p-4">
+              <div key={record.id} className="rounded-lg border border-border-strong bg-card p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{getPatient(record)?.name ?? '—'}</p>
@@ -393,7 +393,7 @@ function ExamRequestsContent() {
             <Button type="button" variant="outline" className="h-10" onClick={() => setModalVisible(false)}>
               {t('exams.cancel')}
             </Button>
-            <Button className="h-10 bg-primary hover:bg-blue-700 text-white" onClick={handleSubmit(onSubmit)}>
+            <Button className="h-10 bg-primary hover:bg-blue-700 dark:hover:bg-primary/85 text-primary-foreground" onClick={handleSubmit(onSubmit)}>
               {t('exams.generateRequest')}
             </Button>
           </div>
@@ -499,7 +499,7 @@ function ExamRequestsContent() {
                 }}
               />
               {showExamDropdown && (filteredExamOptions.length > 0 || examInput.trim()) && (
-                <div className="absolute z-20 top-full left-0 right-0 bg-white border rounded-lg shadow-lg max-h-52 overflow-y-auto mt-1">
+                <div className="absolute z-20 top-full left-0 right-0 bg-card border rounded-lg shadow-lg max-h-52 overflow-y-auto mt-1">
                   {/* Lista do catálogo */}
                   {filteredExamOptions.slice(0, 12).map((o) => (
                     <button
@@ -568,7 +568,7 @@ function ExamRequestsContent() {
             <Button variant="outline" onClick={() => setAddExamModalVisible(false)}>
               {t('exams.cancel')}
             </Button>
-            <Button className="bg-primary hover:bg-blue-700 text-white" onClick={handleAddExamToCatalog}>
+            <Button className="bg-primary hover:bg-blue-700 dark:hover:bg-primary/85 text-primary-foreground" onClick={handleAddExamToCatalog}>
               {t('exams.add')}
             </Button>
           </div>
@@ -617,7 +617,7 @@ function ExamRequestsContent() {
             <Button variant="outline" onClick={() => setEmailModalVisible(false)}>
               {t('exams.cancel')}
             </Button>
-            <Button className="bg-primary hover:bg-blue-700 text-white" onClick={handleSendEmail}>
+            <Button className="bg-primary hover:bg-blue-700 dark:hover:bg-primary/85 text-primary-foreground" onClick={handleSendEmail}>
               {t('exams.send')}
             </Button>
           </DialogFooter>

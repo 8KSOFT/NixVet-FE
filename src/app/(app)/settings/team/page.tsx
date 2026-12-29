@@ -289,9 +289,9 @@ function TeamContent() {
       </div>
 
       {!invitesLoading && (pendingInvites?.length ?? 0) > 0 && (
-        <div className="mb-8 rounded-lg border border-blue-100 bg-blue-50/60 p-4">
+        <div className="mb-8 rounded-lg border border-blue-100 dark:border-state-info-fg/30 bg-blue-50/60 dark:bg-state-info-bg/50 p-4">
           <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-foreground">
-            <Mail className="size-4 text-blue-500" /> {t('team.inviteTitle')}
+            <Mail className="size-4 text-blue-500 dark:text-state-info-fg" /> {t('team.inviteTitle')}
           </h2>
           <div className="space-y-2">
             {(pendingInvites ?? []).map((invite) => {
@@ -299,7 +299,7 @@ function TeamContent() {
               return (
                 <div
                   key={invite.id}
-                  className="flex flex-col gap-2 rounded-md border border-blue-100 bg-white p-3 text-sm sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2 rounded-md border border-blue-100 dark:border-state-info-fg/30 bg-card p-3 text-sm sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-medium text-foreground">{invite.name}</p>
@@ -349,14 +349,14 @@ function TeamContent() {
           <Loader2 className="w-6 h-6 animate-spin text-primary" />
         </div>
       ) : users.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('team.empty')}
         </div>
       ) : (
         <div>
           {/* Desktop / tablet: tabela */}
           <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('team.colName')}</TableHead>
@@ -419,7 +419,7 @@ function TeamContent() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {users.map((user) => (
-              <div key={user.id} className="rounded-lg border border-border-strong bg-white p-4">
+              <div key={user.id} className="rounded-lg border border-border-strong bg-card p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
                     <ProfilePhoto url={user.photo_url} name={user.name} className="size-9 shrink-0" />
@@ -561,7 +561,7 @@ function TeamContent() {
                 )}
               </div>
             ) : (
-              <div className="flex items-start gap-2 rounded-md border border-blue-100 bg-blue-50 p-3 text-xs text-blue-800">
+              <div className="flex items-start gap-2 rounded-md border border-blue-100 dark:border-state-info-fg/30 bg-blue-50 dark:bg-state-info-bg p-3 text-xs text-blue-800 dark:text-state-info-fg">
                 <Mail className="mt-0.5 size-3.5 shrink-0" />
                 {t('team.inviteFormNotice')}
               </div>
@@ -610,7 +610,7 @@ function TeamContent() {
               {accessProfilesPanelOpen && (
                 <div
                   className={cn(
-                    'absolute left-0 right-0 z-50 rounded-lg border border-border-strong bg-white p-2 shadow-md',
+                    'absolute left-0 right-0 z-50 rounded-lg border border-border-strong bg-card p-2 shadow-md',
                     accessProfilesPanelPlacement === 'top' ? 'bottom-full mb-1' : 'top-full mt-1',
                   )}
                 >

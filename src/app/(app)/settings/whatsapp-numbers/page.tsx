@@ -57,10 +57,10 @@ function StatusBadge({ status, loading }: { status: NumberStatus | null; loading
   const { t } = useTranslation();
   if (loading) return <Badge variant="outline" className="gap-1"><Loader2 className="w-3 h-3 animate-spin" />{t('settingsWhatsappNumbers.status.checking')}</Badge>;
   if (!status) return <Badge variant="outline" className="text-muted-foreground">—</Badge>;
-  if (status.connected) return <Badge className="bg-green-100 text-green-800 border-green-200 gap-1"><Wifi className="w-3 h-3" />{t('settingsWhatsappNumbers.status.connected')}</Badge>;
+  if (status.connected) return <Badge className="bg-green-100 dark:bg-state-success-bg text-green-800 dark:text-state-success-fg border-green-200 dark:border-state-success-fg/30 gap-1"><Wifi className="w-3 h-3" />{t('settingsWhatsappNumbers.status.connected')}</Badge>;
   return (
     <div className="flex flex-col items-start gap-1">
-      <Badge variant="outline" className="text-red-600 border-red-200 gap-1"><WifiOff className="w-3 h-3" />{t('settingsWhatsappNumbers.status.disconnected')}</Badge>
+      <Badge variant="outline" className="text-red-600 dark:text-state-danger-fg border-red-200 dark:border-state-danger-fg/30 gap-1"><WifiOff className="w-3 h-3" />{t('settingsWhatsappNumbers.status.disconnected')}</Badge>
       {status.motivo && (
         <span className="text-xs text-muted-foreground">{t(`settingsWhatsappNumbers.motivo.${status.motivo}`)}</span>
       )}
@@ -242,7 +242,7 @@ export default function SettingsWhatsappNumbersPage() {
       <p className="text-muted-foreground mb-6">{t('settingsWhatsappNumbers.subtitle')}</p>
 
       {canManage && (
-        <Card className="mb-6 border-primary/20 bg-gradient-to-br from-blue-50/90 to-white shadow-sm">
+        <Card className="mb-6 border-primary/20 bg-gradient-to-br from-blue-50/90 dark:from-state-info-bg to-card shadow-sm">
           <CardHeader>
             <CardTitle className="text-primary font-semibold text-base">
               {t('settingsWhatsappNumbers.chatbot.title')}
@@ -274,7 +274,7 @@ export default function SettingsWhatsappNumbersPage() {
               <Loader2 className="w-5 h-5 animate-spin text-primary" />
             </div>
           ) : list.length === 0 ? (
-            <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+            <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
               {canManage
                 ? t('settingsWhatsappNumbers.empty.withAction', { action: t('settingsWhatsappNumbers.actions.connect') })
                 : t('settingsWhatsappNumbers.empty.none')}
@@ -283,7 +283,7 @@ export default function SettingsWhatsappNumbersPage() {
             <div>
               {/* Desktop / tablet: tabela */}
               <div className="hidden overflow-x-auto md:block">
-                <Table className="min-w-full border-collapse bg-white text-sm">
+                <Table className="min-w-full border-collapse bg-card text-sm">
                   <TableHeader>
                     <TableRow className="border-b border-border-strong h-15">
                       <TableHead>{t('settingsWhatsappNumbers.table.number')}</TableHead>
@@ -352,7 +352,7 @@ export default function SettingsWhatsappNumbersPage() {
                 <Loader2 className="w-8 h-8 animate-spin text-primary" />
               </div>
             ) : qrCode ? (
-              <div className="border rounded-lg p-3 bg-white">
+              <div className="tema-claro border rounded-lg p-3 bg-white">
                 {qrCode.startsWith('data:') ? (
                   <Image src={qrCode} alt="QR Code WhatsApp" width={240} height={240} unoptimized />
                 ) : (

@@ -158,14 +158,14 @@ export default function AccessControlPermissionsPage() {
           <Loader2 className="w-6 h-6 animate-spin text-primary" />
         </div>
       ) : list.length === 0 ? (
-        <div className="rounded-lg border border-border-strong bg-white py-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-border-strong bg-card py-8 text-center text-sm text-muted-foreground">
           {t('superadminPermissions.empty')}
         </div>
       ) : (
         <div>
           {/* Desktop / tablet: tabela */}
           <div className="hidden overflow-x-auto rounded-lg border border-border-strong md:block">
-            <Table className="min-w-full border-collapse bg-white text-sm">
+            <Table className="min-w-full border-collapse bg-card text-sm">
               <TableHeader>
                 <TableRow className="border-b border-border-strong h-15">
                   <TableHead>{t('superadminPermissions.columnKey')}</TableHead>
@@ -233,7 +233,7 @@ export default function AccessControlPermissionsPage() {
           {/* Mobile: cards */}
           <div className="space-y-3 md:hidden">
             {list.map((r) => (
-              <div key={r.id} className="rounded-lg border border-border-strong bg-white p-4">
+              <div key={r.id} className="rounded-lg border border-border-strong bg-card p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{r.name}</p>
@@ -315,7 +315,7 @@ export default function AccessControlPermissionsPage() {
                 placeholder={t('superadminPermissions.fieldKeyPlaceholder')}
                 {...register('key', { required: true })}
               />
-              {errors.key && <p className="text-red-500 text-xs mt-1">{t('superadminPermissions.requiredField')}</p>}
+              {errors.key && <p className="text-red-500 dark:text-state-danger-fg text-xs mt-1">{t('superadminPermissions.requiredField')}</p>}
             </div>
             <div>
               <Label htmlFor="name">{t('superadminPermissions.fieldName')}</Label>
@@ -324,7 +324,7 @@ export default function AccessControlPermissionsPage() {
                 placeholder={t('superadminPermissions.fieldNamePlaceholder')}
                 {...register('name', { required: true })}
               />
-              {errors.name && <p className="text-red-500 text-xs mt-1">{t('superadminPermissions.requiredField')}</p>}
+              {errors.name && <p className="text-red-500 dark:text-state-danger-fg text-xs mt-1">{t('superadminPermissions.requiredField')}</p>}
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
@@ -335,7 +335,7 @@ export default function AccessControlPermissionsPage() {
                   {...register('resource', { required: true })}
                 />
                 {errors.resource && (
-                  <p className="text-red-500 text-xs mt-1">{t('superadminPermissions.requiredField')}</p>
+                  <p className="text-red-500 dark:text-state-danger-fg text-xs mt-1">{t('superadminPermissions.requiredField')}</p>
                 )}
               </div>
               <div>
@@ -346,7 +346,7 @@ export default function AccessControlPermissionsPage() {
                   {...register('action', { required: true })}
                 />
                 {errors.action && (
-                  <p className="text-red-500 text-xs mt-1">{t('superadminPermissions.requiredField')}</p>
+                  <p className="text-red-500 dark:text-state-danger-fg text-xs mt-1">{t('superadminPermissions.requiredField')}</p>
                 )}
               </div>
             </div>

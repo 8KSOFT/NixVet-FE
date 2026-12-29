@@ -130,31 +130,31 @@ function ReceitaLiquidaPageContent() {
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <TrendingDown className="w-4 h-4 text-red-500" /> {t('financeiroReceita.cost')}
+                  <TrendingDown className="w-4 h-4 text-red-500 dark:text-state-danger-fg" /> {t('financeiroReceita.cost')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-red-500">{fmt(data.summary.total_cost)}</p>
+                <p className="text-2xl font-bold text-red-500 dark:text-state-danger-fg">{fmt(data.summary.total_cost)}</p>
               </CardContent>
             </Card>
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <DollarSign className="w-4 h-4 text-green-600" /> {t('financeiroReceita.netRevenue')}
+                  <DollarSign className="w-4 h-4 text-green-600 dark:text-state-success-fg" /> {t('financeiroReceita.netRevenue')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-green-600">{fmt(data.summary.net_revenue)}</p>
+                <p className="text-2xl font-bold text-green-600 dark:text-state-success-fg">{fmt(data.summary.net_revenue)}</p>
               </CardContent>
             </Card>
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                  <Percent className="w-4 h-4 text-blue-500" /> {t('financeiroReceita.margin')}
+                  <Percent className="w-4 h-4 text-blue-500 dark:text-state-info-fg" /> {t('financeiroReceita.margin')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-blue-500">{data.summary.margin_pct.toFixed(1)}%</p>
+                <p className="text-2xl font-bold text-blue-500 dark:text-state-info-fg">{data.summary.margin_pct.toFixed(1)}%</p>
               </CardContent>
             </Card>
           </div>
@@ -199,7 +199,7 @@ function ReceitaLiquidaPageContent() {
                 <>
                   {/* Desktop: tabela de 6 colunas */}
                   <div className="hidden md:block">
-                    <Table className="min-w-full border-collapse bg-white text-sm">
+                    <Table className="min-w-full border-collapse bg-card text-sm">
                       <TableHeader>
                         <TableRow className="border-b border-border-strong h-15">
                           <TableHead>{t('financeiroReceita.tableHeaderItem')}</TableHead>
@@ -220,17 +220,17 @@ function ReceitaLiquidaPageContent() {
                             <TableCell className="text-right">{fmt(item.charged_amount)}</TableCell>
                             <TableCell className="text-right text-muted-foreground">{fmt(item.cost_amount)}</TableCell>
                             <TableCell
-                              className={`text-right font-semibold ${item.net_amount >= 0 ? 'text-green-600' : 'text-red-500'}`}
+                              className={`text-right font-semibold ${item.net_amount >= 0 ? 'text-green-600 dark:text-state-success-fg' : 'text-red-500 dark:text-state-danger-fg'}`}
                             >
                               {fmt(item.net_amount)}
                             </TableCell>
                             <TableCell>
                               {item.payment_source === 'particular' ? (
-                                <Badge className="bg-green-100 text-green-800 border-green-300">
+                                <Badge className="bg-green-100 dark:bg-state-success-bg text-green-800 dark:text-state-success-fg border-green-300 dark:border-state-success-fg/30">
                                   {t('financeiroReceita.particularOption')}
                                 </Badge>
                               ) : (
-                                <Badge className="bg-blue-100 text-blue-800 border-blue-300">
+                                <Badge className="bg-blue-100 dark:bg-state-info-bg text-blue-800 dark:text-state-info-fg border-blue-300 dark:border-state-info-fg/30">
                                   {item.health_plan_name ?? t('financeiroReceita.healthPlanLabel')}
                                 </Badge>
                               )}
@@ -251,15 +251,15 @@ function ReceitaLiquidaPageContent() {
                         </div>
                         <div className="mt-2 flex items-center justify-between">
                           {item.payment_source === 'particular' ? (
-                            <Badge className="bg-green-100 text-green-800 border-green-300">
+                            <Badge className="bg-green-100 dark:bg-state-success-bg text-green-800 dark:text-state-success-fg border-green-300 dark:border-state-success-fg/30">
                               {t('financeiroReceita.particularOption')}
                             </Badge>
                           ) : (
-                            <Badge className="bg-blue-100 text-blue-800 border-blue-300">
+                            <Badge className="bg-blue-100 dark:bg-state-info-bg text-blue-800 dark:text-state-info-fg border-blue-300 dark:border-state-info-fg/30">
                               {item.health_plan_name ?? t('financeiroReceita.healthPlanLabel')}
                             </Badge>
                           )}
-                          <span className={`text-sm font-semibold tabular-nums ${item.net_amount >= 0 ? 'text-green-600' : 'text-red-500'}`}>
+                          <span className={`text-sm font-semibold tabular-nums ${item.net_amount >= 0 ? 'text-green-600 dark:text-state-success-fg' : 'text-red-500 dark:text-state-danger-fg'}`}>
                             {fmt(item.net_amount)}
                           </span>
                         </div>
