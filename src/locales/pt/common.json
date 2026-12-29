@@ -2093,6 +2093,18 @@
     }
   },
   "financeiroOrcamentos": {
+    "whatsappButton": "Enviar por WhatsApp",
+    "whatsappSuccess": "Orçamento enviado ao responsável.",
+    "whatsappError": "Erro ao enviar pelo WhatsApp",
+    "convertButton": "Converter",
+    "convertTitle": "Converter orçamento",
+    "convertTarget": "Converter em",
+    "targetConsultation": "Consulta",
+    "convertWhen": "Data e hora",
+    "convertReason": "Motivo / observações",
+    "convertFillError": "Preencha data, veterinário e motivo",
+    "convertSuccess": "Orçamento convertido.",
+    "convertError": "Erro ao converter orçamento",
     "title": "Orçamentos",
     "subtitle": "Gerencie orçamentos para procedimentos e internações",
     "newBudget": "Novo Orçamento",
