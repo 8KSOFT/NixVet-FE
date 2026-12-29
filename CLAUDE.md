@@ -425,7 +425,7 @@ O plano completo, com fases, cuidados e decisões pendentes do chefe, está em
 - **`sameAs` vazio de propósito** (`PERFIS_OFICIAIS`): só entra perfil que existe
   e é da empresa.
 
-## Tema escuro (PV-215): EM ANDAMENTO, etapa 3 de 5
+## Tema escuro (PV-215): EM ANDAMENTO, etapa 4 de 5
 
 Só na área logada, padrão claro, escolha no `localStorage` (`nixvet_tema`). Até a liberação, **só o superadmin**
 vê o seletor (menu do avatar) e o escuro: `TEMA_LIBERADO_PARA_TODOS` em `src/lib/tema.ts`.
@@ -446,7 +446,9 @@ vê o seletor (menu do avatar) e o escuro: `TEMA_LIBERADO_PARA_TODOS` em `src/li
 - **Biblioteca com cor própria**: Recharts e React Flow são ajustados no bloco `.dark` do `globals.css` (eixos, balão,
   controles); gráfico novo já herda. Quem só aceita o tema por prop (avisos do sonner, `colorMode` do React Flow) usa
   `useTemaEscuro()`. As cores dos nós do editor de fluxos ficam em `node-colors.ts`, com par do escuro.
-- Faltam: conferência de todas as telas (etapa 4) e liberação para todos (etapa 5).
+- **Seletor nativo (`<select>`) leva `dark:border-input`**: a `border` padrão some no cartão escuro.
+- Etapa 4 conferiu as 63 telas em 1440 e 390 px com dados simulados, com abas, janelas e menus abertos. O que segue abaixo
+  de 4,5 no escuro já é igual ou pior no claro (`text-muted-foreground/60`, número do sino). Falta a liberação (etapa 5).
 - Cor nova em `:root` precisa de par em `.dark`: o `tema-contraste.test.ts` cobra o par e o contraste (WCAG AA).
 
 ## Iniciativa: responsividade mobile-first (modais + páginas) — EM ANDAMENTO

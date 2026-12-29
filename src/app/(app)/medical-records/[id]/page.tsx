@@ -907,7 +907,7 @@ export default function MedicalRecordDetailPage() {
           <div className="space-y-2"><Label>{t('medicalRecordDetail.attachModal.descriptionLabel')}</Label><Input value={attachForm.name} onChange={e => setAttachForm(p => ({ ...p, name: e.target.value }))} placeholder={t('medicalRecordDetail.attachModal.descriptionPlaceholder')} /></div>
           <div className="space-y-2">
             <Label>{t('medicalRecordDetail.attachModal.categoryLabel')}</Label>
-            <select className="w-full border rounded px-3 py-2 text-sm" value={attachForm.category} onChange={e => setAttachForm(p => ({ ...p, category: e.target.value }))}>
+            <select className="w-full border rounded px-3 py-2 text-sm dark:border-input" value={attachForm.category} onChange={e => setAttachForm(p => ({ ...p, category: e.target.value }))}>
               <option value="exame">{t('medicalRecordDetail.attachModal.categoryExam')}</option>
               <option value="imagem">{t('medicalRecordDetail.attachModal.categoryImage')}</option>
               <option value="documento">{t('medicalRecordDetail.attachModal.categoryDocument')}</option>
