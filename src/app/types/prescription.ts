@@ -43,4 +43,18 @@ export interface PrescriptionSignature {
 export interface SignPrescriptionPayload {
   prescription_type: PrescriptionLegalModel;
   is_human_antibacterial?: boolean;
+  /** `QUALIFIED_ICP`: certificado ICP-Brasil do veterinário pela Certillion (PV-272). */
+  signing_method?: 'ADVANCED' | 'QUALIFIED_ICP';
+  /** ICP: descarta a tentativa que ficou sem resposta da Certillion e assina de novo. */
+  descartar_pendente?: boolean;
+}
+
+/** `GET /prescriptions/signature/icp` (PV-272). */
+export interface IcpStatus {
+  disponivel: boolean;
+  motivo: string | null;
+  ambiente: 'test' | 'production';
+  pscs: string[];
+  sessao: { psc: string; expira_em: string } | null;
+  limite_pdf_bytes: number | null;
 }

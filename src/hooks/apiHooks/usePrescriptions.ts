@@ -9,6 +9,7 @@ import { consultationKeys } from '@/hooks/apiHooks/useConsultations';
 import type { Consultation } from '@/app/types/consultation';
 import type {
   CreatePrescriptionPayload,
+  IcpStatus,
   Prescription,
   PrescriptionSignature,
   SignPrescriptionPayload,
@@ -23,6 +24,7 @@ export const prescriptionKeys = {
   // `pdf(id)` derruba os dois de uma vez quando a assinatura muda.
   pdf: (id: string) => [...prescriptionKeys.all, 'pdf', id] as const,
   signedPdf: (id: string) => [...prescriptionKeys.pdf(id), 'signed'] as const,
+  icp: () => [...prescriptionKeys.all, 'icp'] as const,
 };
 
 /**
@@ -189,3 +191,50 @@ export function useRevokeSignatureMutation() {
   });
 }
 
+
+// ── Assinatura ICP-Brasil pela Certillion (PV-272) ─────────────────────────
+
+/** A clínica pode assinar com ICP? Quais PSCs? O vet já tem certificado autorizado? */
+export function useIcpStatusQuery(enabled: boolean) {
+  return useQuery({
+    queryKey: prescriptionKeys.icp(),
+    queryFn: async () => {
+      const { data } = await api.get('/prescriptions/signature/icp');
+      return data as IcpStatus;
+    },
+    enabled,
+    staleTime: 30_000,
+  });
+}
+
+/** Inicia a autorização no PSC; o navegador segue para a `url` devolvida. */
+export function useAutorizarIcpMutation() {
+  return useMutation({
+    mutationFn: async (psc: string) => {
+      const { data } = await api.post('/prescriptions/signature/icp/autorizar', { psc });
+      return data as { url: string };
+    },
+  });
+}
+
+/** Retorno do PSC: troca o `code` pela sessão de assinatura. */
+export function useRetornoIcpMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (params: { code: string; state: string }) => {
+      const { data } = await api.post('/prescriptions/signature/icp/retorno', params);
+      return data as { psc: string; expira_em: string };
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: prescriptionKeys.icp() }),
+  });
+}
+
+export function useEncerrarSessaoIcpMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      await api.delete('/prescriptions/signature/icp/sessao');
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: prescriptionKeys.icp() }),
+  });
+}
