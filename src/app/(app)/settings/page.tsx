@@ -548,7 +548,7 @@ export default function SettingsPage() {
                       <Label className="text-sm font-semibold">{t('settingsHub.google.calendarLabel')}</Label>
                       {googleCalendars.length > 0 ? (
                         <select
-                          className="w-full border rounded px-3 py-2 text-sm mt-1"
+                          className="w-full border rounded px-3 py-2 text-sm mt-1 dark:border-input"
                           value={selectedCalendarId}
                           onChange={(e) => setSelectedCalendarId(e.target.value)}
                         >
@@ -569,7 +569,7 @@ export default function SettingsPage() {
                     <div>
                       <Label className="text-sm font-semibold">{t('settingsHub.google.syncDirectionLabel')}</Label>
                       <select
-                        className="w-full border rounded px-3 py-2 text-sm mt-1"
+                        className="w-full border rounded px-3 py-2 text-sm mt-1 dark:border-input"
                         value={syncDirection}
                         onChange={(e) => setSyncDirection(e.target.value)}
                       >
