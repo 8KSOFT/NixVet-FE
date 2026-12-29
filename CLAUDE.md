@@ -425,6 +425,21 @@ O plano completo, com fases, cuidados e decisões pendentes do chefe, está em
 - **`sameAs` vazio de propósito** (`PERFIS_OFICIAIS`): só entra perfil que existe
   e é da empresa.
 
+## Tema escuro (PV-215): EM ANDAMENTO, etapa 1 de 5
+
+Só na área logada, padrão claro, escolha no `localStorage` (`nixvet_tema`). Até a liberação, **só o superadmin**
+vê o seletor (menu do avatar) e o escuro: `TEMA_LIBERADO_PARA_TODOS` em `src/lib/tema.ts`.
+
+- **A classe `dark` no `<html>` tem dois donos que precisam concordar**: o script do `<head>` (`scriptDoTema`, roda antes
+  da primeira pintura) e `<TemaDaAreaLogada />` (navegação sem recarregar e troca pelo seletor). O `tema.test.ts` executa
+  o script e confere os dois. Rota nova em `(app)/` entra sozinha, via `ROTAS_PROTEGIDAS`.
+- **No escuro a cor de ação clareia e o texto dentro dela é escuro.** `text-white` sobre `bg-primary` ou `bg-wa-brand-600`
+  dá 2,34:1. Use `text-primary-foreground`.
+- **O menu lateral usa `bg-shell`**, não `bg-wa-brand-600`: no claro é a mesma cor, no escuro continua verde fechado.
+- **Tela nova não usa cor fixa** (`bg-white`, `text-black`, `bg-red-50`, hexadecimal). Use `bg-card`, `text-foreground`,
+  `state-*`. O que representa papel (prévia de receita, termo) fica claro com a classe `tema-claro` no contêiner.
+- Cor nova em `:root` precisa de par em `.dark`: o `tema-contraste.test.ts` cobra o par e o contraste (WCAG AA).
+
 ## Iniciativa: responsividade mobile-first (modais + páginas) — EM ANDAMENTO
 
 Objetivo: nenhuma tela deve ter scroll horizontal ou conteúdo cortado no mobile. Modais viram bottom sheet no mobile (desktop mantém o card centralizado de sempre). Iniciativa page-by-page seguindo a ordem do menu lateral — algumas páginas já cobertas, a maioria ainda não. Retome com uma varredura sistemática usando o checklist abaixo.

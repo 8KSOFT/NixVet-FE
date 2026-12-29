@@ -110,6 +110,12 @@
     "cancel": "Cancelar",
     "save": "Salvar"
   },
+  "theme": {
+    "label": "Tema",
+    "claro": "Claro",
+    "escuro": "Escuro",
+    "sistema": "Sistema"
+  },
   "userMenu": {
     "profile": "Meu Perfil",
     "settings": "Configurações",

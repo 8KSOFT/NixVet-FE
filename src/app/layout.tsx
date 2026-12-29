@@ -10,6 +10,7 @@ import { Inter, Poppins } from "next/font/google";
 import AppProviders from '@/components/AppProviders';
 import Analytics from '@/components/analytics/Analytics';
 import CookieConsent from '@/components/analytics/CookieConsent';
+import { scriptDoTema } from '@/lib/tema';
 import "./globals.css";
 
 const inter = Inter({
@@ -65,10 +66,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Plataforma ainda não tem modo escuro — ignora o tema do SO e mantém a UI
-// nativa do navegador (inputs, scrollbars) sempre no claro. "only light"
-// (e não só "light") também desliga o force-dark automático do Chrome
-// Android, que senão reescreve as cores da página em alguns aparelhos.
+// O site é claro por padrão, sem seguir o tema do SO. "only light" (e não só
+// "light") também desliga o force-dark automático do Chrome Android, que senão
+// reescreve as cores da página em alguns aparelhos. Na área logada, a classe
+// `.dark` troca o color-scheme pelo CSS (ver src/lib/tema.ts).
 export const viewport: Viewport = {
   colorScheme: "only light",
 };
@@ -79,7 +80,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${poppins.variable}`}>
+    // suppressHydrationWarning: o script do tema pode pôr a classe `dark` no
+    // <html> antes da hidratação. Vale só para os atributos deste elemento.
+    <html
+      lang="pt-BR"
+      className={`${inter.variable} ${poppins.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Antes da primeira pintura: sem isto a tela piscaria branca. */}
+        <script dangerouslySetInnerHTML={{ __html: scriptDoTema() }} />
+      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <AppProviders>{children}</AppProviders>
         {/* Fora do AppProviders: nenhum dos dois depende de react-query ou

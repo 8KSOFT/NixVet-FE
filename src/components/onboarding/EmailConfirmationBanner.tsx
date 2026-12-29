@@ -86,8 +86,8 @@ export function EmailConfirmationBanner() {
   };
 
   return (
-    <div className="flex flex-col gap-2 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-900 sm:flex-row sm:items-center sm:gap-3">
-      <Mail className="size-4 shrink-0 text-emerald-600" />
+    <div className="flex flex-col gap-2 border-b border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-900 dark:border-state-success-fg/30 dark:bg-state-success-bg dark:text-state-success-fg sm:flex-row sm:items-center sm:gap-3">
+      <Mail className="size-4 shrink-0 text-emerald-600 dark:text-current" />
       <span className="flex-1">
         {email ? (
           <Trans i18nKey="emailConfirmation.promptWithEmail" values={{ email }} components={{ b: <strong /> }} />
@@ -99,7 +99,7 @@ export function EmailConfirmationBanner() {
         <Button
           size="sm"
           variant="outline"
-          className="shrink-0 border-emerald-300 bg-white text-emerald-700 hover:bg-emerald-100"
+          className="shrink-0 border-emerald-300 bg-white text-emerald-700 hover:bg-emerald-100 dark:border-current dark:bg-transparent dark:text-current dark:hover:bg-state-success-fg/10"
           onClick={handleResend}
           disabled={requestMutation.isPending}
         >
@@ -119,7 +119,7 @@ export function EmailConfirmationBanner() {
           </Button>
           <button
             type="button"
-            className="text-xs text-emerald-700 underline underline-offset-2"
+            className="text-xs text-emerald-700 dark:text-current underline underline-offset-2"
             onClick={handleResend}
             disabled={requestMutation.isPending}
           >
