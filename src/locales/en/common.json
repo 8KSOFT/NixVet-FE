@@ -4046,7 +4046,6 @@
     "tenantRequired": "Enter the clinic code.",
     "sendFailed": "Could not send the code.",
     "sentNeutral": "If the email is registered, you will receive a code.",
-    "connectFail": "Could not connect to the server.",
     "codeDigits": "The code has 6 digits.",
     "passwordMin": "The new password must have at least 8 characters.",
     "mismatch": "The passwords do not match.",

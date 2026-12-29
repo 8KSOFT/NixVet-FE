@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import api from "@/lib/axios";
+import { useLoginMutation } from "@/hooks/apiHooks/useAuth";
 import { logarErroDeApi } from "@/lib/problem";
 import { fetchPublicBranding } from "@/lib/branding";
 import { establishSession } from "@/lib/session";
@@ -20,14 +20,6 @@ import { getApiErrorMessage } from "@/app/utils/api-error-message";
 import { LogoCompactoDynamic } from "@/components/shared/componentizedImages/LogoCompactoDynamic";
 import Image from "next/image";
 import { useIsMobile } from "@/hooks/use-mobile";
-
-interface LoginResponsePayload {
-  // Sem `access_token`: no web a sessão volta em cookie HttpOnly (Set-Cookie).
-  user?: {
-    tenant_id: string;
-    name: string;
-  } & Record<string, unknown>;
-}
 
 export default function LoginClient() {
   const { t: translation } = useTranslation("common");
@@ -38,7 +30,7 @@ export default function LoginClient() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [tenantCode, setTenantCode] = useState("");
-  const [loading, setLoading] = useState(false);
+  const login = useLoginMutation();
   const [brandName, setBrandName] = useState("");
   const [, setBrandLogo] = useState<string | null>(null);
   const [defaultTenantCode, setDefaultTenantCode] = useState<string | null>(
@@ -84,8 +76,6 @@ export default function LoginClient() {
       return;
     }
 
-    setLoading(true);
-
     const subdomain = detectSubdomainClient();
     const code = (
       tenantCode.trim() || (subdomain ? (defaultTenantCode?.trim() ?? "") : "")
@@ -93,16 +83,13 @@ export default function LoginClient() {
 
     if (!code) {
       toast.error(translation("auth.tenantCodeRequired"));
-      setLoading(false);
       return;
     }
     try {
-      // Pelo client único (lib/axios): pede `problem+json`, manda
-      // `x-request-id` e tem timeout. `withCredentials` já vem do client —
-      // sem ele o browser descartaria o Set-Cookie (a API mora em outro
-      // subdomínio). O interceptor não manda tenant antigo no login nem tenta
-      // refresh num 401 desta rota.
-      const { data } = await api.post<LoginResponsePayload>("/auth/login", {
+      // `withCredentials` já vem do client único: sem ele o browser descartaria
+      // o Set-Cookie (a API mora em outro subdomínio). O interceptor não manda
+      // tenant antigo no login nem tenta refresh num 401 desta rota.
+      const data = await login.mutateAsync({
         email: trimmedEmail,
         password: trimmedPassword,
         tenantCode: code,
@@ -128,8 +115,6 @@ export default function LoginClient() {
           translation("auth.loginError"),
         ),
       );
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -223,7 +208,10 @@ export default function LoginClient() {
               {translation("auth.cardTitle")}
             </h2>
 
+            {/* `post`: enviado antes de o JavaScript carregar, o padrão (GET) poria a
+                senha no endereço da página, no histórico e no log do servidor. */}
             <form
+              method="post"
               onSubmit={handleLogin}
               className="flex w-full flex-1 flex-col sm:flex-none"
             >
@@ -295,9 +283,9 @@ export default function LoginClient() {
                   <Button
                     type="submit"
                     className="w-full py-3.5 text-base font-medium rounded-full sm:w-35 sm:py-2.5"
-                    disabled={loading}
+                    disabled={login.isPending}
                   >
-                    {loading && <Loader2 className="size-4 animate-spin" />}
+                    {login.isPending && <Loader2 className="size-4 animate-spin" />}
                     {translation("auth.submit")}
                   </Button>
                 </div>

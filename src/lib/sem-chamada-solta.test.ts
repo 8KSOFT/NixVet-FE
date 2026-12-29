@@ -8,12 +8,9 @@ import { describe, expect, it } from 'vitest';
  * resposta e cache ficam num lugar só.
  *
  * Quem pode importar `@/lib/axios` fora dos hooks é a lista abaixo, e cada
- * linha tem o motivo. Entrar na lista é decisão explícita, não atalho.
+ * linha tem o motivo. Vazia desde que o login migrou: entrar é decisão explícita, não atalho.
  */
-const PERMITIDOS: Record<string, string> = {
-  'app/login/LoginClient.tsx': 'autenticação: migrar exige teste e2e do login (PV-194, pendente)',
-  'app/esqueci-senha/EsqueciSenhaClient.tsx': 'autenticação: migrar junto com o login (PV-194, pendente)',
-};
+const PERMITIDOS: Record<string, string> = {};
 
 const RAIZ = join(process.cwd(), 'src');
 const IMPORTA_AXIOS = /from\s+['"]@\/lib\/axios['"]/;

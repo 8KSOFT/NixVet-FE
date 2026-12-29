@@ -583,12 +583,12 @@ que pt/en/es tenham as mesmas chaves e variáveis.
 
 `color-scheme: only light` (não só `light`) em `globals.css` e no `viewport` do `layout.tsx` — resolve o Chrome Android "force-dark" reescrevendo as cores do site em alguns aparelhos mesmo sem nenhuma regra `prefers-color-scheme` no nosso CSS.
 
-## Suíte de testes do front (2026-10-28): mergeada na main, e2e ainda por fazer
+## Suíte de testes do front (2026-10-28), com e2e desde 29/12/2026
 
 Entrou na `main` pelo PR #1 em 28/10/2026, com build, lint, test e typecheck verdes. O NixMed (BE, FE e
 Mobile) recebeu a mesma suíte no mesmo dia e foi implantado junto com o renome de domínio humano. O que
-falta aqui: specs de e2e (o `e2e/` do NixMed-FE serve de base), portar testes e piso de cobertura para o
-NixVet-BE, e corrigir o `Accept: application/problem+json` (ver achados abaixo).
+falta aqui: portar testes e piso de cobertura para o NixVet-BE, e corrigir o
+`Accept: application/problem+json` (ver achados abaixo).
 
 Correções de produto que a suíte forçou, já na `main`: o menu lê o `localStorage` por
 `useSyncExternalStore` com snapshot de servidor (`useMinhasPermissoes`), o que acabou com o erro de
@@ -604,9 +604,10 @@ também bloqueia o deploy. Os testes ficam ao lado do código (`*.test.ts(x)`).
   sessão e 402, CSP, planos, portão de sessão, matriz de permissões, analytics/consentimento),
   `useBillingStatus`, `useUnreadNotificationsCount` (regressão do `NaN` de 25/08), `TelefoneInput`,
   `ListPagination`, `EstadoErro` e a paridade dos 3 idiomas.
-- Playwright (`playwright.config.ts`) está instalado, **sem specs ainda neste repositório**: o NixMed-FE
-  tem `e2e/` pronto (login, paciente, varredura de rotas) para adaptar (aqui há tutor e paciente, e a
-  sessão usa `nixvet_*`).
+- **E2e (`npm run test:e2e`)**: Playwright contra a stack local, com banco próprio (`nixvet_e2e`). Como subir em
+  `e2e/README.md`. Cobre login, esqueci a senha, responsável e paciente, Agenda, celular, permissões e 29 rotas.
+  Não roda sozinho em lugar nenhum: rode antes de mexer em login, Agenda ou permissão.
+- **Formulário com senha leva `method="post"`**: sem isso, enviar antes de o JavaScript carregar põe a senha na URL.
 - **Armadilhas que custaram tempo**: `mockReset()` num `beforeEach` junto com mock que lança erro faz o
   erro vazar para o teste (a config já usa `restoreMocks`); o login da API tem limite de 10/min e 60/h por
   IP, então e2e faz um login só e reaproveita a sessão (`storageState`).
