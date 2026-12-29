@@ -169,7 +169,7 @@ export function ProfilePhotoUploader({
         <ProfilePhoto url={url} name={name} className={cn('size-20', className)} />
 
         {/* Escurece no hover para deixar claro que a imagem é clicável. */}
-        <span className="absolute inset-0 flex items-center justify-center rounded-full bg-foreground/0 transition-colors group-hover:bg-foreground/35">
+        <span className="absolute inset-0 flex items-center justify-center rounded-full bg-foreground/0 transition-colors group-hover:bg-foreground/35 dark:group-hover:bg-black/50">
           <Camera className="size-6 text-white opacity-0 transition-opacity group-hover:opacity-100" />
         </span>
 
@@ -178,7 +178,7 @@ export function ProfilePhotoUploader({
         </span>
 
         {busy ? (
-          <span className="absolute inset-0 flex items-center justify-center rounded-full bg-foreground/45">
+          <span className="absolute inset-0 flex items-center justify-center rounded-full bg-foreground/45 dark:bg-black/50">
             <Loader2 className="size-5 animate-spin text-white" />
           </span>
         ) : null}

@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   TEMAS,
-  TEMA_LIBERADO_PARA_TODOS,
   TEMA_STORAGE_KEY,
   assinarTema,
   deveFicarEscuro,
@@ -35,24 +34,20 @@ afterEach(() => {
 
 describe('script do <head>', () => {
   const casos = [undefined, ...TEMAS].flatMap((escolha) =>
-    ['superadmin', 'admin', undefined].flatMap((papel) =>
-      [true, false].map((sistemaEscuro) => ({ escolha, papel, sistemaEscuro })),
-    ),
+    [true, false].map((sistemaEscuro) => ({ escolha, sistemaEscuro })),
   );
 
-  it.each(casos)('concorda com deveFicarEscuro: $escolha, $papel, sistema escuro $sistemaEscuro', (c) => {
+  it.each(casos)('concorda com deveFicarEscuro: $escolha, sistema escuro $sistemaEscuro', (c) => {
     if (c.escolha) localStorage.setItem(TEMA_STORAGE_KEY, c.escolha);
-    if (c.papel) localStorage.setItem('user', JSON.stringify({ role: c.papel }));
     sistemaEm(c.sistemaEscuro);
 
     expect(rodarScript('/dashboard')).toBe(
-      deveFicarEscuro({ escolha: lerTema(), papel: c.papel, sistemaEscuro: c.sistemaEscuro }),
+      deveFicarEscuro({ escolha: lerTema(), sistemaEscuro: c.sistemaEscuro }),
     );
   });
 
   it('só escurece a área logada', () => {
     localStorage.setItem(TEMA_STORAGE_KEY, 'escuro');
-    localStorage.setItem('user', JSON.stringify({ role: 'superadmin' }));
 
     for (const publica of ['/', '/login', '/register', '/privacidade', '/termos-servicos-aplicativo']) {
       expect(rodarScript(publica), publica).toBe(false);
@@ -60,19 +55,18 @@ describe('script do <head>', () => {
     expect(rodarScript('/settings/exams')).toBe(true);
   });
 
-  it('não derruba a página com o armazenamento corrompido', () => {
-    localStorage.setItem(TEMA_STORAGE_KEY, 'escuro');
-    for (const user of ['{quebrado', 'null', '"texto"']) {
-      localStorage.setItem('user', user);
-      expect(rodarScript('/dashboard')).toBe(false);
-    }
+  it('não derruba a página com o armazenamento bloqueado', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('bloqueado');
+    });
+    expect(rodarScript('/dashboard')).toBe(false);
   });
 });
 
 describe('regra do tema', () => {
   it('o padrão é claro, mesmo com o sistema no escuro', () => {
     expect(lerTema()).toBe('claro');
-    expect(deveFicarEscuro({ escolha: lerTema(), papel: 'superadmin', sistemaEscuro: true })).toBe(false);
+    expect(deveFicarEscuro({ escolha: lerTema(), sistemaEscuro: true })).toBe(false);
   });
 
   it('valor desconhecido guardado volta ao padrão', () => {
@@ -80,11 +74,11 @@ describe('regra do tema', () => {
     expect(lerTema()).toBe('claro');
   });
 
-  // Muda junto com a liberação (etapa 5 do plano).
-  it('só o superadmin vê o escuro enquanto as telas são convertidas', () => {
-    expect(TEMA_LIBERADO_PARA_TODOS).toBe(false);
-    expect(deveFicarEscuro({ escolha: 'escuro', papel: 'admin', sistemaEscuro: true })).toBe(false);
-    expect(deveFicarEscuro({ escolha: 'escuro', papel: 'superadmin', sistemaEscuro: false })).toBe(true);
+  it('escolha explícita vale mais que o sistema; "sistema" acompanha', () => {
+    expect(deveFicarEscuro({ escolha: 'escuro', sistemaEscuro: false })).toBe(true);
+    expect(deveFicarEscuro({ escolha: 'claro', sistemaEscuro: true })).toBe(false);
+    expect(deveFicarEscuro({ escolha: 'sistema', sistemaEscuro: true })).toBe(true);
+    expect(deveFicarEscuro({ escolha: 'sistema', sistemaEscuro: false })).toBe(false);
   });
 
   it('salvar avisa quem assina, e cancelar para de avisar', () => {

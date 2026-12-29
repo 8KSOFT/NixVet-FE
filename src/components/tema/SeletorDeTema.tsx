@@ -14,7 +14,6 @@ import {
   assinarTema,
   isTema,
   lerTema,
-  podeEscolherTema,
   salvarTema,
   type Tema,
 } from '@/lib/tema';
@@ -22,11 +21,9 @@ import {
 const temaNoServidor = (): Tema => TEMA_PADRAO;
 
 /** Claro, Escuro ou Sistema, dentro do menu do usuário. */
-export function SeletorDeTema({ papel }: { papel: string | null }) {
+export function SeletorDeTema() {
   const { t } = useTranslation('common');
   const tema = useSyncExternalStore(assinarTema, lerTema, temaNoServidor);
-
-  if (!podeEscolherTema(papel)) return null;
 
   return (
     <>

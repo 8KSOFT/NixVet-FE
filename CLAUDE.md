@@ -425,10 +425,10 @@ O plano completo, com fases, cuidados e decisões pendentes do chefe, está em
 - **`sameAs` vazio de propósito** (`PERFIS_OFICIAIS`): só entra perfil que existe
   e é da empresa.
 
-## Tema escuro (PV-215): EM ANDAMENTO, etapa 4 de 5
+## Tema escuro (PV-215): liberado para todos
 
-Só na área logada, padrão claro, escolha no `localStorage` (`nixvet_tema`). Até a liberação, **só o superadmin**
-vê o seletor (menu do avatar) e o escuro: `TEMA_LIBERADO_PARA_TODOS` em `src/lib/tema.ts`.
+Só na área logada, padrão claro, escolha no `localStorage` (`nixvet_tema`), então vale por navegador e não por usuário.
+Seletor no menu do avatar, para todos os papéis (Claro, Escuro, Sistema). Regra em `src/lib/tema.ts`.
 
 - **A classe `dark` no `<html>` tem dois donos que precisam concordar**: o script do `<head>` (`scriptDoTema`, roda antes
   da primeira pintura) e `<TemaDaAreaLogada />` (navegação sem recarregar e troca pelo seletor). O `tema.test.ts` executa
@@ -447,8 +447,10 @@ vê o seletor (menu do avatar) e o escuro: `TEMA_LIBERADO_PARA_TODOS` em `src/li
   controles); gráfico novo já herda. Quem só aceita o tema por prop (avisos do sonner, `colorMode` do React Flow) usa
   `useTemaEscuro()`. As cores dos nós do editor de fluxos ficam em `node-colors.ts`, com par do escuro.
 - **Seletor nativo (`<select>`) leva `dark:border-input`**: a `border` padrão some no cartão escuro.
+- **Véu que escurece (fundo de janela, foto ao passar o mouse) usa `bg-black/NN`**, nunca `bg-foreground/NN` nem
+  `bg-wa-ink/NN`: no escuro essas cores são claras e o véu clareia.
 - Etapa 4 conferiu as 63 telas em 1440 e 390 px com dados simulados, com abas, janelas e menus abertos. O que segue abaixo
-  de 4,5 no escuro já é igual ou pior no claro (`text-muted-foreground/60`, número do sino). Falta a liberação (etapa 5).
+  de 4,5 no escuro já é igual ou pior no claro (`text-muted-foreground/60`, número do sino).
 - Cor nova em `:root` precisa de par em `.dark`: o `tema-contraste.test.ts` cobra o par e o contraste (WCAG AA).
 
 ## Iniciativa: responsividade mobile-first (modais + páginas) — EM ANDAMENTO
