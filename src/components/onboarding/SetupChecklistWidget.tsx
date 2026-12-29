@@ -121,7 +121,7 @@ function CelebrationOverlay({ items, onComplete }: { items: ChecklistItem[]; onC
   return (
     <div
       className={cn(
-        'fixed inset-0 z-100 flex items-center justify-center bg-wa-ink/60 p-4',
+        'fixed inset-0 z-100 flex items-center justify-center bg-wa-ink/60 p-4 dark:bg-black/60',
         phase === 'out' && 'animate-[wa-fade-out_400ms_ease-in_forwards]',
       )}
     >
@@ -157,7 +157,7 @@ function CelebrationOverlay({ items, onComplete }: { items: ChecklistItem[]; onC
                 className="size-28 fill-wa-brand-600 text-wa-brand-700 drop-shadow-lg"
                 style={{ animation: 'wa-star-pop 550ms cubic-bezier(0.16, 1, 0.3, 1) both' }}
               />
-              <span className="absolute text-xl font-bold text-white">100%</span>
+              <span className="absolute text-xl font-bold text-primary-foreground">100%</span>
             </div>
             <p className="text-lg font-bold text-wa-ink">{t('setupChecklist.allSet')}</p>
             <p className="text-sm text-wa-ink-2">{t('setupChecklist.clinicDone')}</p>

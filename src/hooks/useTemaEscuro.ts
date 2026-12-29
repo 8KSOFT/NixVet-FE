@@ -15,7 +15,7 @@ function assinar(aoMudar: () => void): () => void {
  * prop (avisos do sonner, editor de fluxos); o resto usa as variáveis do CSS.
  *
  * Observa a classe do `<html>`, que é a verdade final: os dois donos dela
- * (script do `<head>` e `<TemaDaAreaLogada />`) já resolveram papel e sistema.
+ * (script do `<head>` e `<TemaDaAreaLogada />`) já resolveram a escolha e o sistema.
  */
 export function useTemaEscuro(): boolean {
   return useSyncExternalStore(assinar, lerClasse, () => false);

@@ -1028,7 +1028,7 @@ export default function DashboardLayout({
                     </Link>
                   </DropdownMenuItem>
                 )}
-                <SeletorDeTema papel={headerRole} />
+                <SeletorDeTema />
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   className="flex items-center gap-2"

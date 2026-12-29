@@ -23,7 +23,7 @@
   "components/billing/AtalhoDoPlano.tsx": 4,
   "components/billing/TrialBanner.tsx": 29,
   "components/LanguageSwitcher.tsx": 5,
-  "components/onboarding/SetupChecklistWidget.tsx": 7,
+  "components/onboarding/SetupChecklistWidget.tsx": 6,
   "components/quick-create-menu.tsx": 5,
   "components/shared/componentizedImages/LogoColored.tsx": 2,
   "components/shared/componentizedImages/LogoCompactoDynamic.tsx": 4,

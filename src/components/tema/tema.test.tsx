@@ -10,7 +10,6 @@ import { SeletorDeTema } from './SeletorDeTema';
 import { TemaDaAreaLogada } from './TemaDaAreaLogada';
 
 const escuro = () => document.documentElement.classList.contains('dark');
-const entrarComo = (role: string) => localStorage.setItem('user', JSON.stringify({ role }));
 
 let mudarSistema: (matches: boolean) => void;
 
@@ -33,7 +32,6 @@ beforeEach(() => {
 
 describe('TemaDaAreaLogada', () => {
   it('aplica a escolha guardada e devolve o claro ao sair da área logada', () => {
-    entrarComo('superadmin');
     localStorage.setItem(TEMA_STORAGE_KEY, 'escuro');
 
     const { unmount } = render(<TemaDaAreaLogada />);
@@ -43,7 +41,6 @@ describe('TemaDaAreaLogada', () => {
   });
 
   it('em "sistema", acompanha a troca do sistema operacional sem recarregar', () => {
-    entrarComo('superadmin');
     localStorage.setItem(TEMA_STORAGE_KEY, 'sistema');
     render(<TemaDaAreaLogada />);
 
@@ -52,31 +49,29 @@ describe('TemaDaAreaLogada', () => {
     expect(escuro()).toBe(true);
   });
 
-  it('quem não pode escolher fica no claro, mesmo com escuro guardado no navegador', () => {
-    entrarComo('admin');
-    localStorage.setItem(TEMA_STORAGE_KEY, 'escuro');
+  it('quem nunca escolheu fica no claro, mesmo com o sistema no escuro', () => {
+    mudarSistema(true);
     render(<TemaDaAreaLogada />);
     expect(escuro()).toBe(false);
   });
 });
 
 describe('SeletorDeTema', () => {
-  const abrir = (papel: string) =>
+  const abrir = () =>
     render(
       <>
         <TemaDaAreaLogada />
         <DropdownMenu defaultOpen>
           <DropdownMenuTrigger>menu</DropdownMenuTrigger>
           <DropdownMenuContent>
-            <SeletorDeTema papel={papel} />
+            <SeletorDeTema />
           </DropdownMenuContent>
         </DropdownMenu>
       </>,
     );
 
   it('troca o tema na hora, guarda a escolha e mantém o menu aberto', async () => {
-    entrarComo('superadmin');
-    abrir('superadmin');
+    abrir();
     expect(screen.getByRole('menuitemradio', { name: 'theme.claro' }).getAttribute('aria-checked')).toBe('true');
 
     await userEvent.click(screen.getByRole('menuitemradio', { name: 'theme.escuro' }));
@@ -87,14 +82,8 @@ describe('SeletorDeTema', () => {
   });
 
   it('reflete a escolha feita em outro lugar', () => {
-    entrarComo('superadmin');
-    abrir('superadmin');
+    abrir();
     act(() => salvarTema('sistema'));
     expect(screen.getByRole('menuitemradio', { name: 'theme.sistema' }).getAttribute('aria-checked')).toBe('true');
-  });
-
-  it('não aparece para os outros papéis', () => {
-    abrir('admin');
-    expect(screen.queryByRole('menuitemradio')).toBeNull();
   });
 });
