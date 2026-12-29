@@ -90,7 +90,7 @@ export function WhatsappMediaBubble({ message }: { message: WhatsappMessage }) {
 
   if (status === 'expired' || status === 'unavailable') {
     return (
-      <div className="flex items-start gap-2 rounded-md border border-dashed px-2 py-2 text-xs opacity-90">
+      <div className="flex items-start gap-2 rounded-md border border-dashed dark:border-current/30 px-2 py-2 text-xs opacity-90">
         <AlertCircle className="mt-0.5 size-3.5 shrink-0" />
         <span>
           {status === 'expired'
@@ -142,7 +142,7 @@ export function WhatsappMediaBubble({ message }: { message: WhatsappMessage }) {
       )}
 
       {kind === 'document' && (
-        <div className="flex items-center gap-2 rounded-md border px-2 py-2">
+        <div className="flex items-center gap-2 rounded-md border dark:border-current/30 px-2 py-2">
           <FileText className="size-4 shrink-0" />
           <span className="truncate text-xs">{message.media_filename ?? t('whatsappMedia.document')}</span>
         </div>

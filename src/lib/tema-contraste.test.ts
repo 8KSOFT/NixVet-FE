@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { NODE_COLORS_ESCURO, NODE_TEXT_COLORS_ESCURO } from '@/app/(app)/chatbot-workflows/[id]/node-colors';
 
 /** Lê as cores do globals.css de verdade: mudar a paleta passa por aqui. */
 const css = fs
@@ -93,5 +94,13 @@ describe('tema escuro (PV-215)', () => {
 
   it('o menu lateral continua com a cor de ação no tema claro', () => {
     expect(claro.shell).toBe(claro.primary);
+  });
+});
+
+describe('nós do editor de fluxos no escuro', () => {
+  it.each(Object.keys(NODE_COLORS_ESCURO))('%s: rótulo no cartão e etiqueta na cor do nó', (tipo) => {
+    const cor = NODE_COLORS_ESCURO[tipo];
+    expect(contraste(cor, resolver(escuro, 'card'))).toBeGreaterThanOrEqual(4.5);
+    expect(contraste(NODE_TEXT_COLORS_ESCURO[tipo], cor)).toBeGreaterThanOrEqual(4.5);
   });
 });

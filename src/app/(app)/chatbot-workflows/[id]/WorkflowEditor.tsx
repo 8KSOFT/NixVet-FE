@@ -40,21 +40,18 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { toast } from 'sonner';
 import { Loader2, Save, ArrowLeft, Trash2, Play, Square, GitBranch, Zap, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useTemaEscuro } from '@/hooks/useTemaEscuro';
+import { NODE_COLORS, NODE_COLORS_ESCURO, NODE_TEXT_COLORS, NODE_TEXT_COLORS_ESCURO } from './node-colors';
 
-// Brand-aligned node colors (using CSS variables where possible)
-const NODE_COLORS: Record<string, string> = {
-  trigger: '#7fa48e', // brand-green / primary
-  condition: '#d4af37', // brand-gold
-  action: '#0e1e2f', // brand-deep
-  end: '#dc2626', // destructive
-};
-
-const NODE_TEXT_COLORS: Record<string, string> = {
-  trigger: '#fff',
-  condition: '#1a1200',
-  action: '#fff',
-  end: '#fff',
-};
+/** As cores vão em `style` (e em prop do React Flow), onde `dark:` não alcança. */
+function useNodeColors() {
+  const escuro = useTemaEscuro();
+  return {
+    escuro,
+    cores: escuro ? NODE_COLORS_ESCURO : NODE_COLORS,
+    textos: escuro ? NODE_TEXT_COLORS_ESCURO : NODE_TEXT_COLORS,
+  };
+}
 
 function getActionTypes(t: TFunction) {
   return [
@@ -108,8 +105,9 @@ function getNodeConfig(nodeData: unknown): WorkflowNodeConfig {
 }
 
 function NodeChip({ type, label }: { type: string; label: string }) {
-  const bg = NODE_COLORS[type] || '#666';
-  const fg = NODE_TEXT_COLORS[type] || '#fff';
+  const { cores, textos } = useNodeColors();
+  const bg = cores[type] || '#666';
+  const fg = textos[type] || '#fff';
   return (
     <span
       className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold"
@@ -122,15 +120,16 @@ function NodeChip({ type, label }: { type: string; label: string }) {
 
 function TriggerNode({ data }: WorkflowNodeProps) {
   const { t } = useTranslation();
+  const { cores } = useNodeColors();
   return (
     <div
-      className="rounded-xl border-2 shadow-md px-4 py-2.5 min-w-[160px] bg-white"
-      style={{ borderColor: NODE_COLORS.trigger }}
+      className="rounded-xl border-2 shadow-md px-4 py-2.5 min-w-[160px] bg-card"
+      style={{ borderColor: cores.trigger }}
     >
-      <Handle type="source" position={Position.Bottom} style={{ background: NODE_COLORS.trigger }} />
+      <Handle type="source" position={Position.Bottom} style={{ background: cores.trigger }} />
       <div className="flex items-center gap-2">
-        <Play className="w-3.5 h-3.5 shrink-0" style={{ color: NODE_COLORS.trigger }} />
-        <span className="text-xs font-semibold" style={{ color: NODE_COLORS.trigger }}>
+        <Play className="w-3.5 h-3.5 shrink-0" style={{ color: cores.trigger }} />
+        <span className="text-xs font-semibold" style={{ color: cores.trigger }}>
           {getNodeData(data).label || t('chatbotWorkflowEditor.nodeTypes.trigger')}
         </span>
       </div>
@@ -140,23 +139,24 @@ function TriggerNode({ data }: WorkflowNodeProps) {
 
 function ConditionNode({ data }: WorkflowNodeProps) {
   const { t } = useTranslation();
+  const { cores, escuro } = useNodeColors();
   const branches = getNodeConfig(data).branches ?? [];
   return (
     <div
-      className="rounded-xl border-2 shadow-md px-4 py-2.5 min-w-[190px] bg-white"
-      style={{ borderColor: NODE_COLORS.condition }}
+      className="rounded-xl border-2 shadow-md px-4 py-2.5 min-w-[190px] bg-card"
+      style={{ borderColor: cores.condition }}
     >
-      <Handle type="target" position={Position.Top} style={{ background: NODE_COLORS.condition }} />
+      <Handle type="target" position={Position.Top} style={{ background: cores.condition }} />
       <div className="flex items-center gap-2 mb-1">
-        <GitBranch className="w-3.5 h-3.5 shrink-0" style={{ color: NODE_COLORS.condition }} />
-        <span className="text-xs font-semibold" style={{ color: '#8a6d00' }}>
+        <GitBranch className="w-3.5 h-3.5 shrink-0" style={{ color: cores.condition }} />
+        <span className="text-xs font-semibold" style={{ color: escuro ? cores.condition : '#8a6d00' }}>
           {getNodeData(data).label || t('chatbotWorkflowEditor.nodeTypes.condition')}
         </span>
       </div>
       {branches.length > 0 && (
         <div
           className="text-xs text-muted-foreground space-y-0.5 border-t border-dashed pt-1"
-          style={{ borderColor: `${NODE_COLORS.condition}40` }}
+          style={{ borderColor: `${cores.condition}40` }}
         >
           {branches.map((b, i) => (
             <div key={i} className="font-mono">
@@ -165,44 +165,46 @@ function ConditionNode({ data }: WorkflowNodeProps) {
           ))}
         </div>
       )}
-      <Handle type="source" position={Position.Bottom} style={{ background: NODE_COLORS.condition }} />
+      <Handle type="source" position={Position.Bottom} style={{ background: cores.condition }} />
     </div>
   );
 }
 
 function ActionNode({ data }: WorkflowNodeProps) {
   const { t } = useTranslation();
+  const { cores } = useNodeColors();
   const actionType = getNodeConfig(data).action_type || '?';
   const actionDef = getActionTypes(t).find((a) => a.value === actionType);
   return (
     <div
-      className="rounded-xl border-2 shadow-md px-4 py-2.5 min-w-[170px] bg-white"
-      style={{ borderColor: NODE_COLORS.action }}
+      className="rounded-xl border-2 shadow-md px-4 py-2.5 min-w-[170px] bg-card"
+      style={{ borderColor: cores.action }}
     >
-      <Handle type="target" position={Position.Top} style={{ background: NODE_COLORS.action }} />
+      <Handle type="target" position={Position.Top} style={{ background: cores.action }} />
       <div className="flex items-center gap-2">
-        <Zap className="w-3.5 h-3.5 shrink-0" style={{ color: NODE_COLORS.action }} />
-        <span className="text-xs font-semibold" style={{ color: NODE_COLORS.action }}>
+        <Zap className="w-3.5 h-3.5 shrink-0" style={{ color: cores.action }} />
+        <span className="text-xs font-semibold" style={{ color: cores.action }}>
           {getNodeData(data).label || t('chatbotWorkflowEditor.nodeTypes.action')}
         </span>
       </div>
       {actionDef && <div className="text-xs text-muted-foreground mt-0.5">{actionDef.label}</div>}
-      <Handle type="source" position={Position.Bottom} style={{ background: NODE_COLORS.action }} />
+      <Handle type="source" position={Position.Bottom} style={{ background: cores.action }} />
     </div>
   );
 }
 
 function EndNode({ data }: WorkflowNodeProps) {
   const { t } = useTranslation();
+  const { cores } = useNodeColors();
   return (
     <div
-      className="rounded-xl border-2 shadow-md px-4 py-2.5 min-w-[110px] bg-white"
-      style={{ borderColor: NODE_COLORS.end }}
+      className="rounded-xl border-2 shadow-md px-4 py-2.5 min-w-[110px] bg-card"
+      style={{ borderColor: cores.end }}
     >
-      <Handle type="target" position={Position.Top} style={{ background: NODE_COLORS.end }} />
+      <Handle type="target" position={Position.Top} style={{ background: cores.end }} />
       <div className="flex items-center gap-2">
-        <Square className="w-3.5 h-3.5 shrink-0" style={{ color: NODE_COLORS.end }} />
-        <span className="text-xs font-semibold" style={{ color: NODE_COLORS.end }}>
+        <Square className="w-3.5 h-3.5 shrink-0" style={{ color: cores.end }} />
+        <span className="text-xs font-semibold" style={{ color: cores.end }}>
           {getNodeData(data).label || t('chatbotWorkflowEditor.nodeTypes.end')}
         </span>
       </div>
@@ -266,6 +268,7 @@ export default function WorkflowEditor() {
   const { t } = useTranslation();
   const params = useParams();
   const router = useRouter();
+  const { cores, escuro } = useNodeColors();
   const workflowId = typeof params?.id === 'string' ? params.id : '';
 
   const [workflowName, setWorkflowName] = useState('');
@@ -442,9 +445,9 @@ export default function WorkflowEditor() {
                     >
                       <span
                         className="flex size-6 items-center justify-center rounded shrink-0"
-                        style={{ background: `${NODE_COLORS[item.type]}18` }}
+                        style={{ background: `${cores[item.type]}18` }}
                       >
-                        <Icon className="w-3.5 h-3.5" style={{ color: NODE_COLORS[item.type] }} />
+                        <Icon className="w-3.5 h-3.5" style={{ color: cores[item.type] }} />
                       </span>
                       <span className="text-foreground text-xs">{t(`chatbotWorkflowEditor.nodeTypes.${item.type}`)}</span>
                     </button>
@@ -465,7 +468,7 @@ export default function WorkflowEditor() {
           {/* Legend */}
           <div className="space-y-1.5 mt-1">
             <p className="text-xs font-semibold text-muted-foreground px-1">{t('chatbotWorkflowEditor.legend')}</p>
-            {Object.entries(NODE_COLORS).map(([type, color]) => (
+            {Object.entries(cores).map(([type, color]) => (
               <div key={type} className="flex items-center gap-2 px-1">
                 <div className="size-2.5 rounded-sm shrink-0" style={{ background: color }} />
                 <span className="text-xs text-muted-foreground">{t(`chatbotWorkflowEditor.nodeTypes.${type}`)}</span>
@@ -486,11 +489,12 @@ export default function WorkflowEditor() {
             nodeTypes={nodeTypes}
             fitView
             deleteKeyCode="Delete"
+            colorMode={escuro ? 'dark' : 'light'}
           >
-            <Background color="#e0e6ed" gap={18} />
+            <Background color={escuro ? '#34453d' : '#e0e6ed'} gap={18} />
             <Controls />
             <MiniMap
-              nodeColor={(n) => NODE_COLORS[n.type || ''] || '#999'}
+              nodeColor={(n) => cores[n.type || ''] || '#999'}
               className="!bg-card !border !border-border"
             />
           </ReactFlow>
