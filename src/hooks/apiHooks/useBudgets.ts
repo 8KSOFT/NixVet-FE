@@ -65,6 +65,33 @@ export function useCancelBudgetMutation() {
   });
 }
 
+/** Envia o PDF ao responsável pelo WhatsApp oficial. */
+export function useSendBudgetWhatsappMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { data } = await api.post<Budget>(`/budgets/${id}/send-whatsapp`);
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: budgetKeys.all });
+    },
+  });
+}
+
+export function useConvertBudgetMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, ...body }: { id: string; converted_to_id: string; converted_to_type: string }) => {
+      const { data } = await api.patch<Budget>(`/budgets/${id}/convert`, body);
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: budgetKeys.all });
+    },
+  });
+}
+
 /** Baixa o PDF do orçamento — retorna o Blob para o chamador decidir como salvar/abrir. */
 export function useDownloadBudgetPdfMutation() {
   return useMutation({

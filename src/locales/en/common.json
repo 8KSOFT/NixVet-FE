@@ -2093,6 +2093,18 @@
     }
   },
   "financeiroOrcamentos": {
+    "whatsappButton": "Send via WhatsApp",
+    "whatsappSuccess": "Estimate sent to the pet owner.",
+    "whatsappError": "Could not send via WhatsApp",
+    "convertButton": "Convert",
+    "convertTitle": "Convert estimate",
+    "convertTarget": "Convert to",
+    "targetConsultation": "Appointment",
+    "convertWhen": "Date and time",
+    "convertReason": "Reason / notes",
+    "convertFillError": "Fill in date, veterinarian and reason",
+    "convertSuccess": "Estimate converted.",
+    "convertError": "Could not convert the estimate",
     "title": "Budgets",
     "subtitle": "Manage budgets for procedures and hospitalizations",
     "newBudget": "New Budget",

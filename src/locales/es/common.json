@@ -2093,6 +2093,18 @@
     }
   },
   "financeiroOrcamentos": {
+    "whatsappButton": "Enviar por WhatsApp",
+    "whatsappSuccess": "Presupuesto enviado al responsable.",
+    "whatsappError": "Error al enviar por WhatsApp",
+    "convertButton": "Convertir",
+    "convertTitle": "Convertir presupuesto",
+    "convertTarget": "Convertir en",
+    "targetConsultation": "Consulta",
+    "convertWhen": "Fecha y hora",
+    "convertReason": "Motivo / observaciones",
+    "convertFillError": "Complete fecha, veterinario y motivo",
+    "convertSuccess": "Presupuesto convertido.",
+    "convertError": "Error al convertir el presupuesto",
     "title": "Presupuestos",
     "subtitle": "Gestione presupuestos para procedimientos e internaciones",
     "newBudget": "Nuevo Presupuesto",

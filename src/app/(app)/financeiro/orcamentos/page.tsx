@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, FileText, CheckCircle, Eye, Trash2, XCircle } from 'lucide-react';
+import { Plus, FileText, CheckCircle, Eye, Trash2, XCircle, Send, ArrowRightCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -26,6 +26,7 @@ import { CurrencyInput } from '@/components/ui/currency-input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
+import { ConverterOrcamentoDialog } from '@/components/converter-orcamento-dialog';
 import { ProdutoBusca } from '@/components/produto-busca';
 import { ListPagination } from '@/components/list-pagination';
 import { API_PAGE_SIZE } from '@/lib/pagination';
@@ -37,6 +38,7 @@ import {
   useCancelBudgetMutation,
   useCreateBudgetMutation,
   useDownloadBudgetPdfMutation,
+  useSendBudgetWhatsappMutation,
 } from '@/hooks/apiHooks/useBudgets';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import { useCurrencyFormatter } from '@/lib/i18n/currency';
@@ -127,6 +129,8 @@ export default function OrcamentosPage() {
   const approveBudget = useApproveBudgetMutation();
   const cancelBudget = useCancelBudgetMutation();
   const downloadBudgetPdf = useDownloadBudgetPdfMutation();
+  const sendWhatsapp = useSendBudgetWhatsappMutation();
+  const [toConvert, setToConvert] = useState<Budget | null>(null);
 
   const [form, setForm] = useState<BudgetFormValues>({
     patient_id: '',
@@ -231,6 +235,16 @@ export default function OrcamentosPage() {
       URL.revokeObjectURL(url);
     } catch {
       toast.error(t('financeiroOrcamentos.pdfError'));
+    }
+  };
+
+  const handleSendWhatsapp = async (id: string) => {
+    try {
+      await sendWhatsapp.mutateAsync(id);
+      toast.success(t('financeiroOrcamentos.whatsappSuccess'));
+      setSelected(null);
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, t('financeiroOrcamentos.whatsappError')));
     }
   };
 
@@ -750,7 +764,28 @@ export default function OrcamentosPage() {
               })()}
 
               {canCancel(selected.status) && (
-                <div className="flex justify-end border-t pt-3">
+                <div className="flex flex-col gap-2 border-t pt-3 sm:flex-row sm:justify-end">
+                  {['draft', 'sent', 'approved'].includes(selected.status) && (
+                    <Button
+                      variant="outline"
+                      onClick={() => handleSendWhatsapp(selected.id)}
+                      disabled={sendWhatsapp.isPending}
+                    >
+                      <Send className="mr-2 size-4" />
+                      {t('financeiroOrcamentos.whatsappButton')}
+                    </Button>
+                  )}
+                  {selected.status === 'approved' && (
+                    <Button
+                      onClick={() => {
+                        setToConvert(selected);
+                        setSelected(null);
+                      }}
+                    >
+                      <ArrowRightCircle className="mr-2 size-4" />
+                      {t('financeiroOrcamentos.convertButton')}
+                    </Button>
+                  )}
                   <Button variant="outline" className="text-destructive" onClick={() => setToCancel(selected)}>
                     <XCircle className="mr-2 size-4" />
                     {t('financeiroOrcamentos.cancelBudgetButton')}
@@ -760,6 +795,10 @@ export default function OrcamentosPage() {
             </div>
           </DialogContent>
         </Dialog>
+      )}
+
+      {toConvert && (
+        <ConverterOrcamentoDialog budget={toConvert} veterinarians={users} onClose={() => setToConvert(null)} />
       )}
 
       {/* Confirmação de cancelamento */}
