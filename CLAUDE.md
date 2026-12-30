@@ -605,8 +605,8 @@ também bloqueia o deploy. Os testes ficam ao lado do código (`*.test.ts(x)`).
   `useBillingStatus`, `useUnreadNotificationsCount` (regressão do `NaN` de 25/08), `TelefoneInput`,
   `ListPagination`, `EstadoErro` e a paridade dos 3 idiomas.
 - **E2e (`npm run test:e2e`)**: Playwright contra a stack local, com banco próprio (`nixvet_e2e`). Como subir em
-  `e2e/README.md`. Cobre login, esqueci a senha, responsável e paciente, Agenda, celular, permissões, 29 rotas e,
-  direto na API, o encaixe e o reenvio offline do app.
+  `e2e/README.md`. Cobre login, esqueci a senha, responsável e paciente, Agenda, celular, permissões, 29 rotas,
+  financeiro do responsável, desfechos da ocupação e, direto na API, o encaixe e o reenvio offline do app.
   Não roda sozinho em lugar nenhum: rode antes de mexer em login, Agenda ou permissão.
 - **Formulário com senha leva `method="post"`**: sem isso, enviar antes de o JavaScript carregar põe a senha na URL.
 - **Armadilhas que custaram tempo**: `mockReset()` num `beforeEach` junto com mock que lança erro faz o

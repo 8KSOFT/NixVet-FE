@@ -289,7 +289,7 @@ function PatientsContent() {
       }
     } catch (error) {
       logarErroDeApi('Error saving patient:', error);
-      toast.error(t('patients.saveError'));
+      toast.error(getApiErrorMessage(error, t('patients.saveError')));
     }
   };
 

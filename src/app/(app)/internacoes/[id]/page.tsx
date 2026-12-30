@@ -192,7 +192,7 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
           <Plus className="mr-2 size-4" />
           {t('internacaoDetail.costs.addItem')}
         </Button>
-        {status === 'discharged' && (
+        {status !== 'active' && (
           <Button size="sm" onClick={generateInvoice} className="w-full sm:w-auto">
             <Download className="mr-2 size-4" />
             {t('internacaoDetail.costs.generateInvoice')}
