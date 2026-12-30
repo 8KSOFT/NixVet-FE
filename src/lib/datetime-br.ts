@@ -30,6 +30,17 @@ export function formatTimeBr(iso: string | number | Date): string {
   return timeFmt.format(new Date(iso));
 }
 
+/** AAAA-MM-DD no fuso do navegador, para `<input type="date">`. `toISOString()` daria o dia em UTC: amanhã, depois das 21h. */
+export function diaLocal(data: Date = new Date()): string {
+  return data.toLocaleDateString('en-CA');
+}
+
+/** AAAA-MM-DDTHH:mm no fuso do navegador, para `<input type="datetime-local">`. */
+export function dataHoraLocal(data: Date = new Date()): string {
+  const dois = (n: number) => String(n).padStart(2, '0');
+  return `${diaLocal(data)}T${dois(data.getHours())}:${dois(data.getMinutes())}`;
+}
+
 /** Primeira linha do bloco data/hora no detalhe da consulta. */
 export function formatConsultationWeekdayDate(iso: string | number | Date): string {
   return weekdayDateFmt.format(new Date(iso));

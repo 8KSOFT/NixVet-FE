@@ -3,6 +3,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/axios';
 import { listQueryParams, parseListResponse } from '@/lib/pagination';
+import { patientKeys } from './usePatients';
 import type {
   DischargePayload,
   Hospitalization,
@@ -119,6 +120,10 @@ export function useDischargeHospitalizationMutation() {
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: hospitalizationKeys.all });
       queryClient.invalidateQueries({ queryKey: hospitalizationKeys.detail(variables.id) });
+      // O óbito é gravado também no cadastro do paciente.
+      if (variables.payload.discharge_condition === 'deceased') {
+        queryClient.invalidateQueries({ queryKey: patientKeys.all });
+      }
     },
   });
 }
