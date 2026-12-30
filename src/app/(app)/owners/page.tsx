@@ -1,6 +1,7 @@
 'use client';
 
 import { logarErroDeApi } from '@/lib/problem';
+import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -31,7 +32,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 import { formatCepMask } from '@/lib/format-cep';
-import { cepValido, cnhValida, formatarCnh, rgValido } from '@/lib/documentos';
+import { cepValido, cnhValida, cpfValido, formatarCnh, rgValido } from '@/lib/documentos';
 import { API_PAGE_SIZE } from '@/lib/pagination';
 import { ListPagination } from '@/components/list-pagination';
 import type { Tutor, TutorPayload } from '@/app/types/tutor';
@@ -53,7 +54,7 @@ const buildTutorSchema = (t: TFunction) => {
   const obrigatorio = t('owners.validation.required');
   return z.object({
     name: z.string().min(1, obrigatorio),
-    cpf: z.string().min(1, obrigatorio),
+    cpf: z.string().min(1, obrigatorio).refine(cpfValido, t('owners.validation.cpfInvalid')),
     phone: z.string().min(1, obrigatorio).refine(telefoneValido, t('owners.validation.phoneInvalid')),
     email: z.string().email(t('owners.validation.emailInvalid')),
     cep: z.string().min(1, obrigatorio).refine(cepValido, t('owners.validation.cepInvalid')),
@@ -333,7 +334,7 @@ export default function OwnersPage() {
       setEditingRecord(null);
     } catch (error) {
       logarErroDeApi('Error saving tutor:', error);
-      toast.error(t('owners.saveError'));
+      toast.error(getApiErrorMessage(error, t('owners.saveError')));
     }
   };
 
@@ -664,7 +665,11 @@ export default function OwnersPage() {
                   setValue('cpf', formatted);
                 }}
               />
-              {errors.cpf && <p className="text-sm text-destructive">{t('owners.form.requiredField')}</p>}
+              {errors.cpf && (
+                <p className="text-sm text-destructive">
+                  {errors.cpf.type === 'custom' ? t('owners.validation.cpfInvalid') : t('owners.form.requiredField')}
+                </p>
+              )}
             </div>
             <div className="space-y-1">
               <Label htmlFor="phone">{t('owners.form.phoneLabel')}</Label>

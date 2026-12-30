@@ -1769,6 +1769,7 @@
       "required": "Required",
       "phoneInvalid": "Invalid phone",
       "emailInvalid": "Invalid email",
+      "cpfInvalid": "Invalid CPF",
       "rgInvalid": "Invalid ID card number",
       "cnhInvalid": "Invalid driver's license number",
       "cepInvalid": "Invalid postal code"

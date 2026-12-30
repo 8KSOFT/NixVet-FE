@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   cepValido,
   cnhValida,
+  cpfValido,
   formatarCnh,
   formatarMicrochip,
   microchipValido,
@@ -9,6 +10,16 @@ import {
 } from './documentos';
 
 describe('documentos (espelho do backend)', () => {
+  it('CPF: dígito verificador, com ou sem máscara', () => {
+    expect(cpfValido('529.982.247-25')).toBe(true);
+    expect(cpfValido('52998224725')).toBe(true);
+    // Dígito que sai 10 no cálculo e vira 0.
+    expect(cpfValido('100.000.001-08')).toBe(true);
+    expect(cpfValido('529.982.247-26')).toBe(false);
+    expect(cpfValido('111.111.111-11')).toBe(false);
+    expect(cpfValido('529.982.247')).toBe(false);
+  });
+
   it('CNH: dígito verificador, com ou sem máscara', () => {
     expect(cnhValida('02650306461')).toBe(true);
     expect(cnhValida('026.503.064-61')).toBe(true);

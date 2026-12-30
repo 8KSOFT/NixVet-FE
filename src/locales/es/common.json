@@ -1769,6 +1769,7 @@
       "required": "Obligatorio",
       "phoneInvalid": "Teléfono inválido",
       "emailInvalid": "Correo inválido",
+      "cpfInvalid": "CPF inválido",
       "rgInvalid": "Cédula inválida",
       "cnhInvalid": "Licencia de conducir inválida",
       "cepInvalid": "Código postal inválido"
