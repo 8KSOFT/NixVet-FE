@@ -55,4 +55,6 @@ E2E_PASSWORD='a-senha-do-seed' npm run test:e2e -- agenda   # um arquivo só
   (`test.use({ storageState: sessaoDe('recepcao') })`); login pela tela só em `auth.spec.ts`.
 - Antes de digitar no login, espere a tela responder (`abrirLogin`): o que é digitado antes de o JavaScript assumir é
   apagado.
+- O limite geral é de 30 requisições por 10 segundos, por rota e usuário: repetir um teste em sequência
+  (`--repeat-each`) pode dar 429 sem haver defeito.
 - `<label>` de `Select` e de campo com busca não está ligado ao botão: use `escolher()` e `buscarEEscolher()`.
