@@ -1,6 +1,7 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@/hooks/useQuery';
 import api from '@/lib/axios';
 import { fetchAllListPages } from '@/lib/pagination';
 import type { SupportOption, SupportOptionsEnvelope, SupportOptionsListEnvelope } from '@/app/types/patient';

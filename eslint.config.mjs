@@ -82,6 +82,26 @@ const eslintConfig = [
     },
   },
   {
+    // O `useQuery` original lê o cache durante a hidratação e causa o React #418
+    // intermitente. O motivo está em src/hooks/useQuery.ts.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/hooks/useQuery.ts', 'src/hooks/useQuery.test.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@tanstack/react-query',
+              importNames: ['useQuery'],
+              message: "Importe de '@/hooks/useQuery'.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // Script de build em CommonJS: `require` ali é o certo, não um deslize.
     files: ['**/*.cjs'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },

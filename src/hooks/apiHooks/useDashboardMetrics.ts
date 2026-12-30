@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from '@/hooks/useQuery';
 import api from '@/lib/axios';
 import type { DashboardMetrics } from '@/app/types/dashboard-metrics';
 

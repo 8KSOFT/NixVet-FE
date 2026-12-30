@@ -1,6 +1,7 @@
 'use client';
 
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
+import { useQuery } from '@/hooks/useQuery';
 import api from '@/lib/axios';
 import type { AiUsageResponse } from '@/app/types/ai-usage';
 
