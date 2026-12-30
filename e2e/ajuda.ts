@@ -54,7 +54,12 @@ export async function dados<T>(resposta: APIResponse): Promise<T> {
 
 /** POST direto na API com a sessão da página: prepara dado sem depender de outra tela. */
 export async function criarPelaApi<T = { id: string }>(req: APIRequestContext, rota: string, data?: unknown): Promise<T> {
-  return dados<T>(await req.post(`${API}/${rota}`, { headers: await cabecalhos(req), data }));
+  return dados<T>(await postarNaApi(req, rota, data));
+}
+
+/** O mesmo POST com a resposta crua, para conferir uma recusa. */
+export async function postarNaApi(req: APIRequestContext, rota: string, data?: unknown): Promise<APIResponse> {
+  return req.post(`${API}/${rota}`, { headers: await cabecalhos(req), data });
 }
 
 export async function alterarPelaApi<T = unknown>(req: APIRequestContext, rota: string, data?: unknown): Promise<T> {
