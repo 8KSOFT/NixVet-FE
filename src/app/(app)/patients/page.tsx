@@ -13,6 +13,8 @@ import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 
 import { Plus, Pencil, Trash2, History, Stethoscope, Loader2, Search } from 'lucide-react';
 import { toast } from 'sonner';
+import { diaLocal } from '@/lib/datetime-br';
+import { SeloObito } from '@/components/selo-obito';
 
 import { cn } from '@/lib/utils';
 import { API_PAGE_SIZE } from '@/lib/pagination';
@@ -240,7 +242,7 @@ function PatientsContent() {
       weight: record.weight,
       sex: record.sex,
       chip_number: record.chip_number,
-      deceased_at: record.deceased_at ? record.deceased_at.slice(0, 10) : undefined,
+      deceased_at: record.deceased_at ? diaLocal(new Date(record.deceased_at)) : undefined,
       tutor_id: record.tutor_id ?? undefined,
       tutor_choice: hasTutor ? 'yes' : 'no',
       no_tutor_reason: record.no_tutor_reason ?? undefined,
@@ -271,7 +273,10 @@ function PatientsContent() {
             tutor_id: null,
             no_tutor_reason: rest.no_tutor_reason || null,
           };
-    if (obito !== undefined) payload.deceased_at = obito;
+    // Mesmo dia de antes: não reenvia, para não trocar a hora registrada na alta pela meia-noite.
+    const diaRegistrado = editingPatient?.deceased_at ? diaLocal(new Date(editingPatient.deceased_at)) : undefined;
+    const mudouObito = !editingId || (deceased_at || undefined) !== diaRegistrado;
+    if (obito !== undefined && mudouObito) payload.deceased_at = obito;
     try {
       if (editingId) {
         await updatePatient.mutateAsync({ id: editingId, payload });
@@ -400,6 +405,7 @@ function PatientsContent() {
                             <ProfilePhoto url={record.photo_url} name={record.name} className="size-8" />
                             <span className="inline-flex items-center gap-2">
                               {record.name}
+                              <SeloObito data={record.deceased_at} />
                               {creatingRecordFor === record.id && (
                                 <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-primary" />
                               )}
@@ -461,8 +467,9 @@ function PatientsContent() {
                       <div className="flex min-w-0 items-center gap-2">
                         <ProfilePhoto url={record.photo_url} name={record.name} className="size-9 shrink-0" />
                         <div className="min-w-0">
-                          <p className="truncate font-medium flex items-center gap-2">
-                            {record.name}
+                          <p className="flex items-center gap-2 font-medium">
+                            <span className="truncate">{record.name}</span>
+                            <SeloObito data={record.deceased_at} />
                             {creatingRecordFor === record.id && (
                               <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-primary" />
                             )}
@@ -889,13 +896,13 @@ function PatientsContent() {
                 control={control}
                 rules={{
                   validate: (v) =>
-                    !v || v <= new Date().toLocaleDateString('en-CA') || t('patients.form.deceasedFuture'),
+                    !v || v <= diaLocal() || t('patients.form.deceasedFuture'),
                 }}
                 render={({ field }) => (
                   <Input
                     id="deceased_at"
                     type="date"
-                    max={new Date().toLocaleDateString('en-CA')}
+                    max={diaLocal()}
                     {...field}
                     value={field.value ?? ''}
                   />

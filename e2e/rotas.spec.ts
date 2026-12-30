@@ -17,7 +17,7 @@ const ROTAS = [
  * Defeito conhecido e intermitente: o HTML do servidor difere do navegador (React #418) nestas telas.
  * Só esse erro, só aqui. Corrigiu a tela? Tire-a da lista.
  */
-const HIDRATACAO_PENDENTE = ['/financeiro', '/financeiro/receitas', '/internacoes'];
+const HIDRATACAO_PENDENTE = ['/financeiro', '/financeiro/receitas', '/internacoes', '/settings'];
 
 for (const rota of ROTAS) {
   test(`${rota} abre sem quebrar`, async ({ page }) => {

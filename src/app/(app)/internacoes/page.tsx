@@ -20,6 +20,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { dataHoraLocal } from '@/lib/datetime-br';
 import Link from 'next/link';
 import { PlanUpgradeGate } from '@/components/billing/PlanUpgradeGate';
 import {
@@ -117,7 +118,7 @@ function InternacoesPageContent() {
     veterinarian_id: '',
     reason: '',
     diagnosis: '',
-    admission_date: new Date().toISOString().slice(0, 16),
+    admission_date: dataHoraLocal(),
     box_number: '',
     payment_source: 'particular',
     health_plan_id: '',

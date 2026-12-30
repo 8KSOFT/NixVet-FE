@@ -1045,6 +1045,7 @@
       "saveError": "Erro ao salvar ficha"
     },
     "discharge": {
+      "deceasedHint": "A data do óbito vai para o cadastro do paciente e o responsável deixa de receber lembretes automáticos.",
       "title": "Registrar Alta",
       "dateTime": "Data/Hora de Alta",
       "condition": "Condição de Alta",
@@ -1580,6 +1581,8 @@
     }
   },
   "patients": {
+    "deceasedBadge": "Óbito",
+    "deceasedSince": "Óbito em {{date}}",
     "title": "Pacientes",
     "createButton": "Novo Paciente",
     "dropdownLabel": "Responsável",

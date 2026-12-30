@@ -1045,6 +1045,7 @@
       "saveError": "Error saving record"
     },
     "discharge": {
+      "deceasedHint": "The date of death is saved to the patient record and the guardian stops receiving automatic reminders.",
       "title": "Discharge Patient",
       "dateTime": "Discharge Date/Time",
       "condition": "Discharge Condition",
@@ -1580,6 +1581,8 @@
     }
   },
   "patients": {
+    "deceasedBadge": "Deceased",
+    "deceasedSince": "Deceased on {{date}}",
     "title": "Patients",
     "createButton": "New Patient",
     "dropdownLabel": "Guardian",

@@ -8,6 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { usePatientPickerQuery, usePatientQuery } from '@/hooks/apiHooks/usePatients';
 import type { PatientRow } from '@/app/types/patient';
+import { SeloObito } from '@/components/selo-obito';
 import { cn } from '@/lib/utils';
 
 /** "Rex (Canina) — Maria" — o mesmo rótulo que os `Select` de paciente usavam. */
@@ -130,6 +131,7 @@ export function PacienteBusca({
                 >
                   <Check className={cn('size-4', value === p.id ? 'opacity-100' : 'opacity-0')} />
                   <span className="truncate">{rotuloPaciente(p)}</span>
+                  <SeloObito data={p.deceased_at} />
                 </CommandItem>
               ))}
             </CommandGroup>

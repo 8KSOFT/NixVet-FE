@@ -1045,6 +1045,7 @@
       "saveError": "Error al guardar la ficha"
     },
     "discharge": {
+      "deceasedHint": "La fecha de fallecimiento se guarda en la ficha del paciente y el responsable deja de recibir recordatorios automáticos.",
       "title": "Registrar Alta",
       "dateTime": "Fecha/Hora de Alta",
       "condition": "Condición de Alta",
@@ -1580,6 +1581,8 @@
     }
   },
   "patients": {
+    "deceasedBadge": "Fallecido",
+    "deceasedSince": "Fallecido el {{date}}",
     "title": "Pacientes",
     "createButton": "Nuevo Paciente",
     "dropdownLabel": "Responsable",

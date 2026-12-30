@@ -18,6 +18,8 @@ import Link from 'next/link';
 import { patientKeys, usePatientQuery, usePatientTimelineQuery } from '@/hooks/apiHooks/usePatients';
 import { useHasPermission } from '@/hooks/useHasPermission';
 import { ProfilePhotoUploader } from '@/components/shared/profile-photo';
+import { SeloObito } from '@/components/selo-obito';
+import { formatDateBr } from '@/lib/datetime-br';
 
 const RECORD_TYPE_LABEL_KEYS: Record<string, string> = {
   atendimento: 'patientDetail.recordTypes.atendimento',
@@ -112,6 +114,9 @@ export default function PatientDetailPage() {
     { label: t('patientDetail.fields.weight'), value: t('patientDetail.weightValue', { weight: patient.weight }) },
     { label: t('patientDetail.fields.sex'), value: patient.sex },
     { label: t('patientDetail.fields.guardian'), value: patient.tutor?.name ?? '—' },
+    ...(patient.deceased_at
+      ? [{ label: t('patients.form.deceasedLabel'), value: formatDateBr(patient.deceased_at) }]
+      : []),
   ];
 
   return (
@@ -134,7 +139,10 @@ export default function PatientDetailPage() {
               url={patient.photo_url}
               name={patient.name}
             />
-            <CardTitle className="text-foreground">{patient.name}</CardTitle>
+            <CardTitle className="flex flex-wrap items-center gap-2 text-foreground">
+              {patient.name}
+              <SeloObito data={patient.deceased_at} />
+            </CardTitle>
           </div>
           {podeVerProntuario && (
             <Button asChild size="sm" className="w-full bg-primary hover:bg-blue-700 dark:hover:bg-primary/85 sm:w-auto">

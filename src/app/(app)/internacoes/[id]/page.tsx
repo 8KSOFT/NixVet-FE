@@ -20,6 +20,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { getStoredUserRole } from '@/lib/role-permissions';
 import { toast } from 'sonner';
+import { dataHoraLocal, diaLocal } from '@/lib/datetime-br';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import { PlanUpgradeGate } from '@/components/billing/PlanUpgradeGate';
 import { useCurrencyFormatter } from '@/lib/i18n/currency';
@@ -123,7 +124,7 @@ function CustosTab({ hospitalizationId, status }: { hospitalizationId: string; s
   const [openAdd, setOpenAdd] = useState(false);
   const [form, setForm] = useState({
     type: 'procedure',
-    date: new Date().toISOString().slice(0, 10),
+    date: diaLocal(),
     description: '',
     quantity: 1,
     unit_price: 0,
@@ -579,7 +580,7 @@ function MedicacoesTab({ hospitalizationId }: { hospitalizationId: string }) {
     route: 'oral',
     dose: '',
     frequency_hours: 8,
-    start_datetime: new Date().toISOString().slice(0, 16),
+    start_datetime: dataHoraLocal(),
     instructions: '',
   });
 
@@ -753,7 +754,7 @@ function SbarTab({ hospitalizationId, status }: { hospitalizationId: string; sta
   const { data: reports = [], isLoading: loading } = useHospitalizationSbarReportsQuery(hospitalizationId);
   const [reviewingId, setReviewingId] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
-  const emptyForm = () => ({ report_date: new Date().toISOString().slice(0, 10), suspicion: '', brief_history: '', assessment: '', recommendations: '' });
+  const emptyForm = () => ({ report_date: diaLocal(), suspicion: '', brief_history: '', assessment: '', recommendations: '' });
   const [form, setForm] = useState(emptyForm());
 
   const createReportMutation = useCreateHospitalizationSbarReportMutation();
@@ -868,7 +869,7 @@ function SbarTab({ hospitalizationId, status }: { hospitalizationId: string; sta
 function VisitasTab({ hospitalizationId, status }: { hospitalizationId: string; status: string }) {
   const { t } = useTranslation();
   const { data: visits = [], isLoading: loading } = useHospitalizationVisitsQuery(hospitalizationId);
-  const emptyForm = () => ({ visited_at: new Date().toISOString().slice(0, 16), visitor_name: '', notes: '' });
+  const emptyForm = () => ({ visited_at: dataHoraLocal(), visitor_name: '', notes: '' });
   const [form, setForm] = useState(emptyForm());
 
   const createVisitMutation = useCreateHospitalizationVisitMutation();
@@ -1065,7 +1066,7 @@ function HospitalizationDetailPageContent() {
   const setSeverity = useSetSeverityMutation();
   const [openDischarge, setOpenDischarge] = useState(false);
   const [dischargeForm, setDischargeForm] = useState({
-    actual_discharge_date: new Date().toISOString().slice(0, 16),
+    actual_discharge_date: dataHoraLocal(),
     discharge_condition: 'improved',
     discharge_instructions: '',
   });
@@ -1076,14 +1077,26 @@ function HospitalizationDetailPageContent() {
     if (!hospitalizationId) toast.error(t('internacaoDetail.header.invalid'));
   }, [hospitalizationId, t]);
 
+  // A hora sugerida é a de quando a janela abre, não a de quando a página carregou.
+  const abrirAlta = () => {
+    setDischargeForm((f) => ({ ...f, actual_discharge_date: dataHoraLocal() }));
+    setOpenDischarge(true);
+  };
+
   const handleDischarge = async () => {
-    if (!hospitalizationId) return;
+    if (!hospitalizationId || !dischargeForm.actual_discharge_date) return;
 
     try {
-      await dischargeMutation.mutateAsync({ id: hospitalizationId, payload: dischargeForm });
+      await dischargeMutation.mutateAsync({
+        id: hospitalizationId,
+        payload: {
+          ...dischargeForm,
+          actual_discharge_date: new Date(dischargeForm.actual_discharge_date).toISOString(),
+        },
+      });
       setOpenDischarge(false);
-    } catch {
-      toast.error(t('internacaoDetail.discharge.error'));
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, t('internacaoDetail.discharge.error')));
     }
   };
 
@@ -1170,7 +1183,7 @@ function HospitalizationDetailPageContent() {
                   )}
                 </div>
               </div>
-              <Button variant="destructive" onClick={() => setOpenDischarge(true)} className="w-full sm:w-auto">
+              <Button variant="destructive" onClick={abrirAlta} className="w-full sm:w-auto">
                 <LogOut className="mr-2 size-4" />
                 {t('internacaoDetail.header.registerDischarge')}
               </Button>
@@ -1256,7 +1269,11 @@ function HospitalizationDetailPageContent() {
             <Button variant="outline" className="border border-border-strong" onClick={() => setOpenDischarge(false)}>
               {t('internacaoDetail.discharge.cancel')}
             </Button>
-            <Button variant="destructive" onClick={handleDischarge}>
+            <Button
+              variant="destructive"
+              onClick={handleDischarge}
+              disabled={dischargeMutation.isPending || !dischargeForm.actual_discharge_date}
+            >
               {t('internacaoDetail.discharge.confirm')}
             </Button>
           </div>
@@ -1264,20 +1281,21 @@ function HospitalizationDetailPageContent() {
       >
         <div className="space-y-4 md:space-y-6">
           <div className="space-y-2">
-            <Label>{t('internacaoDetail.discharge.dateTime')}</Label>
+            <Label htmlFor="discharge_date">{t('internacaoDetail.discharge.dateTime')}</Label>
             <Input
+              id="discharge_date"
               type="datetime-local"
               value={dischargeForm.actual_discharge_date}
               onChange={(e) => setDischargeForm((f) => ({ ...f, actual_discharge_date: e.target.value }))}
             />
           </div>
           <div className="space-y-2">
-            <Label>{t('internacaoDetail.discharge.condition')}</Label>
+            <Label htmlFor="discharge_condition">{t('internacaoDetail.discharge.condition')}</Label>
             <Select
               value={dischargeForm.discharge_condition}
               onValueChange={(v) => setDischargeForm((f) => ({ ...f, discharge_condition: v }))}
             >
-              <SelectTrigger>
+              <SelectTrigger id="discharge_condition">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -1287,6 +1305,9 @@ function HospitalizationDetailPageContent() {
                 <SelectItem value="deceased">{t('internacaoDetail.discharge.conditionDeceased')}</SelectItem>
               </SelectContent>
             </Select>
+            {dischargeForm.discharge_condition === 'deceased' && (
+              <p className="text-xs text-muted-foreground">{t('internacaoDetail.discharge.deceasedHint')}</p>
+            )}
           </div>
           <div className="space-y-2">
             <Label>{t('internacaoDetail.discharge.instructions')}</Label>

@@ -87,6 +87,8 @@ export interface PatientTimelineEvent {
 
 export interface PatientDetail {
   id: string;
+  /** Data do óbito; null enquanto o paciente está vivo. */
+  deceased_at?: string | null;
   name: string;
   species: string;
   breed: string;
