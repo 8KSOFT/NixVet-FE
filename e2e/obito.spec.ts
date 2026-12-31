@@ -52,6 +52,5 @@ test('alta por óbito marca o paciente', async ({ page, request }) => {
 
   await page.goto(`/patients/${patient_id}`);
   await expect(page.getByText('Data do óbito:')).toBeVisible();
-  // React #418 no detalhe da internação é defeito conhecido e intermitente (ver rotas.spec.ts).
-  expect(falhas.filter((f) => !f.includes('React error #418'))).toEqual([]);
+  expect(falhas).toEqual([]);
 });

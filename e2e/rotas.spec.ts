@@ -13,12 +13,6 @@ const ROTAS = [
   '/settings', '/settings/hours', '/settings/team', '/settings/produtos', '/settings/specialties',
 ];
 
-/**
- * Defeito conhecido e intermitente: o HTML do servidor difere do navegador (React #418) nestas telas.
- * Só esse erro, só aqui. Corrigiu a tela? Tire-a da lista.
- */
-const HIDRATACAO_PENDENTE = ['/financeiro', '/financeiro/receitas', '/internacoes', '/settings'];
-
 for (const rota of ROTAS) {
   test(`${rota} abre sem quebrar`, async ({ page }) => {
     const falhas = vigiarFalhas(page);
@@ -30,7 +24,6 @@ for (const rota of ROTAS) {
     const texto = await page.locator('main').innerText();
     // "patients.form.nameLabel" na tela é chave sem tradução.
     expect(texto).not.toMatch(/\b[a-z][A-Za-z]+\.[a-z][A-Za-z]+\.[a-zA-Z]+\b/);
-    const conhecida = (f: string) => HIDRATACAO_PENDENTE.includes(rota) && f.includes('React error #418');
-    expect(falhas.filter((f) => !conhecida(f))).toEqual([]);
+    expect(falhas).toEqual([]);
   });
 }

@@ -1,6 +1,7 @@
 'use client';
 
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@/hooks/useQuery';
 import api from '@/lib/axios';
 import { listQueryParams, parseListResponse } from '@/lib/pagination';
 import type { Material, MaterialPayload } from '@/app/types/material';
