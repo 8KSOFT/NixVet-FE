@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import Link from 'next/link';
 import {
   Minus,

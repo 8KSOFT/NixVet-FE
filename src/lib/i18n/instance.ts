@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import {
+  IDIOMA_DO_SERVIDOR,
   carregarIdioma,
   resources,
   STORAGE_KEY,
@@ -8,11 +9,11 @@ import {
   type AppLanguage,
 } from './resources';
 
-/** Sempre `pt` no init (SSR + hidratação iguais). Preferência do usuário em `AppProviders` via `changeLanguage`. */
+/** Sempre `pt` no init (SSR + hidratação iguais). Preferência do usuário em `AppProviders` via `trocarIdioma`. */
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({
     resources,
-    lng: 'pt',
+    lng: IDIOMA_DO_SERVIDOR,
     fallbackLng: 'pt',
     supportedLngs: [...SUPPORTED_LANGUAGES],
     ns: ['common'],

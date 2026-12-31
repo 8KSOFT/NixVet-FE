@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import TurnstileWidget from '@/components/security/TurnstileWidget';
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/hooks/useTranslation";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";

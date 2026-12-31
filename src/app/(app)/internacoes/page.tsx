@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import type { HospitalizationCreatePayload, HospitalizationFormValues } from '@/app/types/hospitalization';
 import { Plus, Clock, ChevronRight, PawPrint } from 'lucide-react';
 import { DashboardCreateFormDialog } from '@/components/dashboard-create-form-dialog';

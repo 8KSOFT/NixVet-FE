@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Trans, useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "@/hooks/useTranslation";
 import { FAQ_ITEMS, GOOGLE_PLAY_URL } from "./faq-items";
 
 function FaqItems() {

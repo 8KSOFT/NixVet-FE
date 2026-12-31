@@ -52,7 +52,7 @@ import {
   Ban,
 } from 'lucide-react';
 import { formatTimeBr, formatConsultationWeekdayDate, formatDiaPorExtenso, formatTimeRangeBr } from '@/lib/datetime-br';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { useCurrencyFormatter } from '@/lib/i18n/currency';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import type { AvailabilitySlot, Consultation } from '@/app/types/consultation';

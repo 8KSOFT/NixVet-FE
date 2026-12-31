@@ -82,10 +82,11 @@ const eslintConfig = [
     },
   },
   {
-    // O `useQuery` original lê o cache durante a hidratação e causa o React #418
-    // intermitente. O motivo está em src/hooks/useQuery.ts.
+    // Os originais leem o cache (`useQuery`) ou o idioma salvo (`useTranslation`,
+    // `Trans`) durante a hidratação e causam o React #418. O motivo está em
+    // src/hooks/useQuery.ts e src/hooks/useTranslation.tsx.
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/hooks/useQuery.ts', 'src/hooks/useQuery.test.tsx'],
+    ignores: ['src/hooks/useQuery.*', 'src/hooks/useTranslation.*'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -95,6 +96,11 @@ const eslintConfig = [
               name: '@tanstack/react-query',
               importNames: ['useQuery'],
               message: "Importe de '@/hooks/useQuery'.",
+            },
+            {
+              name: 'react-i18next',
+              importNames: ['useTranslation', 'Trans'],
+              message: "Importe de '@/hooks/useTranslation'.",
             },
           ],
         },

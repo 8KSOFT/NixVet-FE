@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from 'react';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import type { FollowupFormValues } from '@/app/types/exam-followup';
 import type { ExamRequest } from '@/app/types/exam-request';

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import Link from 'next/link';
-import { Trans, useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from '@/hooks/useTranslation';
 import type { ThreadStatus } from '@/app/types/whatsapp-conversation';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';

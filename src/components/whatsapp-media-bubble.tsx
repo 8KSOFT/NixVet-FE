@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { AlertCircle, Download, FileText, Loader2 } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { baixarMidiaWhatsapp } from '@/hooks/apiHooks/useWhatsappConversations';
 import { Button } from '@/components/ui/button';
 import type { WhatsappMessage } from '@/app/types/whatsapp-conversation';

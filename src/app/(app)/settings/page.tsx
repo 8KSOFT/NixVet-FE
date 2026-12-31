@@ -3,7 +3,7 @@
 import { logarErroDeApi } from '@/lib/problem';
 import React from 'react';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { getApiMessage } from '@/app/types/api-response';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

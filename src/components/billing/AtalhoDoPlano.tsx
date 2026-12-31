@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { ChevronRight, CreditCard } from 'lucide-react';
 import { usePodeGerirAssinatura } from '@/hooks/usePodeGerirAssinatura';
 import { usePlanText } from '@/lib/i18n/plans';

@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { formatDateBr } from '@/lib/datetime-br';
 
 /** Selo ao lado do nome do paciente falecido, com a data na dica. Não mostra nada para paciente vivo. */

@@ -1,7 +1,7 @@
 'use client';
 
 import { X } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 
 import type { DashboardCreateFormDialogProps } from '@/app/types/dashboard-create-form-dialog';
 import { Button } from '@/components/ui/button';

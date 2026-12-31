@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Trans, useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from '@/hooks/useTranslation';
 // Renderiza fora do AppProviders (ver app/layout.tsx): garante a instância global do i18n.
 import '@/lib/i18n/instance';
 import { Button } from '@/components/ui/button';
