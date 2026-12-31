@@ -18,6 +18,7 @@ import {
 import { DashboardCreateFormDialog } from '@/components/dashboard-create-form-dialog';
 import { toast } from 'sonner';
 import { useCurrencyFormatter } from '@/lib/i18n/currency';
+import { diaLocal } from '@/lib/datetime-br';
 import type { Product, StockEntryExpenseCategory, StockEntryPayload, Supplier } from '@/app/types/product';
 import { useCreateStockEntryMutation } from '@/hooks/apiHooks/useStock';
 
@@ -47,7 +48,7 @@ export function StockEntryFormDialog({ open, onOpenChange, products, suppliers }
 
   const [supplierId, setSupplierId] = useState<string | null>(null);
   const [invoiceNumber, setInvoiceNumber] = useState('');
-  const [entryDate, setEntryDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [entryDate, setEntryDate] = useState(() => diaLocal());
   const [notes, setNotes] = useState('');
   const [paymentStatus, setPaymentStatus] = useState<'paid' | 'pending'>('pending');
   const [expenseCategory, setExpenseCategory] = useState<StockEntryExpenseCategory>('material_purchase');
@@ -58,7 +59,7 @@ export function StockEntryFormDialog({ open, onOpenChange, products, suppliers }
   const reset = () => {
     setSupplierId(null);
     setInvoiceNumber('');
-    setEntryDate(new Date().toISOString().slice(0, 10));
+    setEntryDate(diaLocal());
     setNotes('');
     setPaymentStatus('pending');
     setExpenseCategory('material_purchase');
