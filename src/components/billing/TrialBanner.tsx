@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Trans, useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from '@/hooks/useTranslation';
 import { AlertTriangle, CreditCard, Info, Gift, Lock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { BillingStatusData } from '@/hooks/useBillingStatus';

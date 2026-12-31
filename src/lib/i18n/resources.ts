@@ -23,6 +23,9 @@ export type AppLanguage = 'pt' | 'en' | 'es';
 
 export const SUPPORTED_LANGUAGES: AppLanguage[] = ['pt', 'en', 'es'];
 
+/** Idioma do HTML gerado no servidor e do primeiro render no navegador. */
+export const IDIOMA_DO_SERVIDOR: AppLanguage = 'pt';
+
 export const STORAGE_KEY = 'nixvet-lang';
 
 /**

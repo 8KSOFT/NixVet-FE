@@ -9,7 +9,7 @@ import { toast } from 'sonner';
 import { useForm, Controller } from 'react-hook-form';
 import { SpecialtyField } from '@/components/shared/specialty-field';
 import { Loader2, User } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import { useProfileQuery, useUpdateProfileMutation, userKeys } from '@/hooks/apiHooks/useUsers';
 import { ProfilePhotoUploader } from '@/components/shared/profile-photo';

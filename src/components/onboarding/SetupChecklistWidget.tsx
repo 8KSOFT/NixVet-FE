@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { CheckCircle2, Circle, ChevronUp, ClipboardCheck, Star, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { GA_EVENTS, trackEvent } from '@/lib/analytics';

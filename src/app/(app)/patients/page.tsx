@@ -6,7 +6,7 @@ import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import type { PatientFormValues, PatientRow } from '@/app/types/patient';
 import { useForm, Controller } from 'react-hook-form';
 import React, { Suspense, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import type { TFunction } from 'i18next';
 import Link from 'next/link';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';

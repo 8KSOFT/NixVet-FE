@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Trans, useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from '@/hooks/useTranslation';
 import { toast } from 'sonner';
 import { Lock, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';

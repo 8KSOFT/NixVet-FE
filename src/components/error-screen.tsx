@@ -3,7 +3,7 @@
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 // global-error.tsx renderiza fora do AppProviders: sem isto o `t` devolveria a chave.
 import '@/lib/i18n/instance';
 import { Button } from '@/components/ui/button';

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { ListPagination } from '@/components/list-pagination';
 import { API_PAGE_SIZE } from '@/lib/pagination';
 import { AlertTriangle, CheckCircle, CircleDollarSign, FileWarning } from 'lucide-react';

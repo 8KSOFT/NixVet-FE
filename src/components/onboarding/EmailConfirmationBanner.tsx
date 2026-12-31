@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Mail } from 'lucide-react';
-import { Trans, useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from '@/hooks/useTranslation';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';

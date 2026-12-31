@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { AlertTriangle, CheckCircle2, Loader2, RefreshCw, Save } from 'lucide-react';
 import { toast } from 'sonner';
 import type { ConfigNfse, ResultadoAplicacaoNfse } from '@/app/types/superadmin-finance';

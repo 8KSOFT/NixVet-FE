@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { DashboardCreateFormDialog } from '@/components/dashboard-create-form-dialog';

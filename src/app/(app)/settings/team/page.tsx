@@ -50,7 +50,7 @@ import { CheckboxMultiSelect } from '@/components/checkbox-multi-select';
 import { ListPagination } from '@/components/list-pagination';
 import { getStoredUserRole } from '@/lib/role-permissions';
 import { cn } from '@/lib/utils';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 
 const ASSIGNABLE_ROLES = [
   { value: 'veterinarian', labelKey: 'roles.veterinarian' },

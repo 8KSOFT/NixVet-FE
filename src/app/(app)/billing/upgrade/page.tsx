@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { CentralDePlano } from '@/components/billing/CentralDePlano';
 import { useBillingStatusQuery } from '@/hooks/apiHooks/useBilling';
 import { statusBloqueado } from '@/lib/billing-block';

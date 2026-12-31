@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { toast } from 'sonner';
 import {
   ArrowLeft, ShieldCheck, ShieldOff, Loader2, Save, KeyRound,

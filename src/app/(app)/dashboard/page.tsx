@@ -13,7 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/hooks/useTranslation";
 import { CURRENCY_BY_LANGUAGE, resolveAppLanguage } from "@/lib/i18n/currency";
 import { cn } from "@/lib/utils";
 import { MenuIconsColored } from "@/components/MenuIconsColored";

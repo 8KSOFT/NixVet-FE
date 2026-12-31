@@ -2,7 +2,7 @@
 
 import React, { useLayoutEffect, useState, useEffect, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "@/hooks/useTranslation";
 import type { TFunction } from "i18next";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";

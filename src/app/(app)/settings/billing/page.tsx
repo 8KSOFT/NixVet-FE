@@ -2,7 +2,7 @@
 
 import { reservarAbaDePagamento, urlDePagamentoSegura } from '@/lib/url-pagamento';
 import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import {
   CreditCard,
   CheckCircle2,

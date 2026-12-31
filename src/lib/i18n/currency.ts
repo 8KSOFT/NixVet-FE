@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import type { AppLanguage } from '@/lib/i18n/resources';
 
 /**

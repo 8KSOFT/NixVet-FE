@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import type { SituacaoNfse as Situacao } from '@/app/types/billing';
 import { cn } from '@/lib/utils';
 

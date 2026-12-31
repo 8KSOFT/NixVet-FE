@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { getApiErrorMessage } from '@/app/utils/api-error-message';
-import { Trans, useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "@/hooks/useTranslation";
 import { toast } from "sonner";
 import {
   Loader2,
