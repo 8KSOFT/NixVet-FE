@@ -22,6 +22,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useCurrencyFormatter } from '@/lib/i18n/currency';
+import { diaLocal } from '@/lib/datetime-br';
 import type { Product } from '@/app/types/product';
 import { useCostHistoryQuery, useCostVariationsQuery } from '@/hooks/apiHooks/useStock';
 
@@ -41,7 +42,7 @@ export function CostHistoryTab({ products }: CostHistoryTabProps) {
     const end = new Date();
     const start = new Date();
     start.setDate(start.getDate() - periodDays);
-    return { startDate: start.toISOString().slice(0, 10), endDate: end.toISOString().slice(0, 10) };
+    return { startDate: diaLocal(start), endDate: diaLocal(end) };
   }, [periodDays]);
 
   const { data: history = [], isLoading } = useCostHistoryQuery(productId, startDate, endDate);

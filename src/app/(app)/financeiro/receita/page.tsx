@@ -17,19 +17,16 @@ import { useRevenueAnalysisQuery } from '@/hooks/apiHooks/useFinancialReports';
 import { useHealthPlansListQuery } from '@/hooks/apiHooks/useHealthPlans';
 import { PlanUpgradeGate } from '@/components/billing/PlanUpgradeGate';
 import { useCurrencyFormatter, CURRENCY_BY_LANGUAGE, resolveAppLanguage } from '@/lib/i18n/currency';
+import { diaLocal } from '@/lib/datetime-br';
 
 const RevenueByPeriodChart = dynamic(() => import('./RevenueByPeriodChart'), {
   ssr: false,
   loading: () => <div className="h-60 animate-pulse rounded-md bg-muted" />,
 });
 
-function today() {
-  return new Date().toISOString().substring(0, 10);
-}
-
 function firstOfMonth() {
   const d = new Date();
-  return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().substring(0, 10);
+  return diaLocal(new Date(d.getFullYear(), d.getMonth(), 1));
 }
 
 function ReceitaLiquidaPageContent() {
@@ -37,9 +34,9 @@ function ReceitaLiquidaPageContent() {
   const fmt = useCurrencyFormatter();
   const currencySymbol = CURRENCY_BY_LANGUAGE[resolveAppLanguage(i18n.language)].symbol;
   const [from, setFrom] = useState(firstOfMonth());
-  const [to, setTo] = useState(today());
+  const [to, setTo] = useState(diaLocal());
   const [healthPlanId, setHealthPlanId] = useState('all');
-  const [appliedFilters, setAppliedFilters] = useState({ from: firstOfMonth(), to: today(), healthPlanId: 'all' });
+  const [appliedFilters, setAppliedFilters] = useState({ from: firstOfMonth(), to: diaLocal(), healthPlanId: 'all' });
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
 
   const { data: plans = [] } = useHealthPlansListQuery();
